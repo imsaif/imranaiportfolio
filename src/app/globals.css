@@ -909,17 +909,4 @@ p {
   The centre comes from --mx/--my, set once on pointer enter so the circle
   does not chase the cursor around the card while it expands.
 */
-/* Homepage work cards: a soft light that follows the pointer and fades out on
-   leave. Opacity only, so nothing grows or drains across the card. */
-.card-spotlight {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.85), transparent 65%);
-  opacity: 0;
-  transition: opacity 250ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-@media (hover: hover) {
-  .group:hover .card-spotlight {
-    opacity: 1;
-  }
-}
+
