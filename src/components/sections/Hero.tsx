@@ -8,7 +8,7 @@ import TerminalDemo from '@/components/ui/TerminalDemo';
 import TerminalPill from '@/components/ui/TerminalPill';
 
 import DraggableTile from './hero/DraggableTile';
-import LivePortrait from './hero/LivePortrait';
+import DotPortrait from './hero/DotPortrait';
 
 // Each link opens the plugin's page in Claude, where it can be added.
 const PLUGINS = [
@@ -132,8 +132,8 @@ const Hero = () => {
                 }
                 className="mb-5 md:mb-6"
               >
-                {/* Eyes follow the pointer; the head stays still so they read clearly. */}
-                <LivePortrait className="h-32 w-[100px] md:h-44 md:w-[137px]" />
+                {/* Dots near the pointer push away and spring back. */}
+                <DotPortrait width={168} height={216} />
               </motion.div>
               <h1
                 className="tracking-tight leading-[1.6] max-w-4xl"
@@ -155,7 +155,7 @@ const Hero = () => {
               </h1>
               <div className="mt-8 md:mt-10 flex flex-col items-center">
                 {/* Listed in Claude's plugin directory as of 17 Dec 2026. Aiux is still in review, so it stays off. */}
-                <p className="text-sm text-text-secondary">Live in Claude&rsquo;s plugin directory</p>
+                <p className="text-base font-semibold text-text-primary">Live in Claude&rsquo;s plugin directory</p>
                 <ul className="mt-3 mb-8 grid w-full max-w-3xl grid-cols-1 gap-3 px-4 text-left sm:grid-cols-3">
                   {PLUGINS.map(p => (
                     <DraggableTile key={p.name} bounds={heroRef}>
