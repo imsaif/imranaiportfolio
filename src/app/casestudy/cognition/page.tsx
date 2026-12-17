@@ -262,6 +262,29 @@ export default function CognitionCaseStudy() {
         </p>
       </Section>
 
+      {/* Before and after, from the build itself. The early answer is a real UAT capture with test data; the error state is the design that replaced it. */}
+      <StagedTwoUp
+        variant="bare"
+        stacked
+        caption="An early build ran its own debugging in front of the reader: failed queries, retries and the name of the database, all inside the thought trace. The designed version says something went wrong and offers the same question again."
+        items={[
+          {
+            src: '/images/casestudy/cognition/error-before-leak.png',
+            alt: 'An early answer whose thought trace lists failed database queries and retries before the result',
+            label: 'Early build: the retries shown as the answer',
+            width: 1530,
+            height: 330,
+          },
+          {
+            src: '/images/casestudy/cognition/error-after-retry.png',
+            alt: 'A red-outlined message reading Something went wrong on our end. Please try again, with a Retry button',
+            label: 'Designed: one line and a retry',
+            width: 1180,
+            height: 170,
+          },
+        ]}
+      />
+
       {/* ---------- 06 ---------- */}
       <Section index="06" title="What a good answer looks like">
         <p>
@@ -349,6 +372,30 @@ export default function CognitionCaseStudy() {
         caption="Pro, once it has finished. The working is folded to a single line saying how long it thought and how many steps, above the comparison it was asked for."
       />
 
+      {/* The wait in Pro, frame by frame from the design file. */}
+      <StagedTwoUp
+        variant="frame"
+        size="wide"
+        sizes="(max-width: 640px) 100vw, 340px"
+        caption="Pro takes longer, so the wait was designed in steps. For the first second it only says it is reading the question. By seven it lists the steps it is working through, and by ten the reasoning is open for anyone who wants it. It folds away once the answer lands."
+        items={[
+          {
+            src: '/images/casestudy/cognition/pro-thinking-7s.png',
+            alt: 'The thinking panel open with three steps, the third still in progress',
+            label: '7 seconds',
+            width: 660,
+            height: 340,
+          },
+          {
+            src: '/images/casestudy/cognition/pro-thinking-10s.png',
+            alt: 'The thinking panel with all three steps done and the reasoning text visible',
+            label: '10 seconds',
+            width: 660,
+            height: 340,
+          },
+        ]}
+      />
+
       {/* ---------- 08 ---------- */}
       <Section index="08" title="Getting it used">
         <p>
@@ -411,6 +458,68 @@ export default function CognitionCaseStudy() {
             label: 'Sidebar as a drawer',
             width: 1200,
             height: 1848,
+          },
+        ]}
+      />
+
+      {/* The same opening screen drawn at three of the sizes it was designed for. The Figma annotations beside each set the rules: 48dp minimum targets, 52 to 56dp on primary actions at the larger sizes for arm's-length use. */}
+      <StagedTwoUp
+        variant="bare"
+        size="full"
+        sizes="(max-width: 640px) 100vw, 340px"
+        caption="Every screen was drawn from a 360 pixel budget Android phone up to an iPad, with notes beside each size. Tablets get larger touch targets than phones because they are used at arm's length, and the install hint on iPad reads Share, then Add to Home Screen, because iOS has no install button."
+        items={[
+          {
+            src: '/images/casestudy/cognition/device-360.png',
+            alt: 'The opening screen at 360 by 800, a budget Android phone',
+            label: '360 × 800 budget Android',
+            width: 436,
+            height: 876,
+          },
+          {
+            src: '/images/casestudy/cognition/device-600.png',
+            alt: 'The opening screen at 600 by 960, a small Android tablet',
+            label: '600 × 960 Android tablet',
+            width: 676,
+            height: 1036,
+          },
+          {
+            src: '/images/casestudy/cognition/device-820.png',
+            alt: 'The opening screen at 820 by 1180, an iPad, with an install hint above the composer',
+            label: '820 × 1180 iPad',
+            width: 896,
+            height: 1256,
+          },
+        ]}
+      />
+
+      {/* Three versions of the home-screen icon from the design file. */}
+      <StagedTwoUp
+        variant="bare"
+        size="narrow"
+        sizes="(max-width: 640px) 60vw, 220px"
+        caption="Three rounds of the home-screen icon, the first thing an official sees of Cognition on a crowded tablet."
+        items={[
+          {
+            src: '/images/casestudy/cognition/icon-v1.png',
+            alt: 'App icon: a teal C with a dot on dark blue',
+            label: 'Round 1',
+            width: 512,
+            height: 512,
+          },
+          {
+            src: '/images/casestudy/cognition/icon-v2.png',
+            alt: 'App icon: a white C with a dot on dark blue',
+            label: 'Round 2',
+            width: 512,
+            height: 512,
+          },
+          {
+            src: '/images/casestudy/cognition/icon-v3.png',
+            alt: 'App icon: a dark blue C with a dot on white',
+            label: 'Round 3',
+            width: 512,
+            height: 512,
           },
         ]}
       />
@@ -548,6 +657,29 @@ export default function CognitionCaseStudy() {
           renaming a conversation came out of the loop too, designed and not built before I left.
         </p>
       </Section>
+
+      {/* The feedback control from the design file: labelled on hover, and a clear marked state once used. */}
+      <StagedTwoUp
+        variant="bare"
+        stacked
+        caption="The feedback control that carried the first release. Hovering names it, so nobody has to guess what a thumb means, and a marked answer stays marked so the reviewer can see what they already flagged."
+        items={[
+          {
+            src: '/images/casestudy/cognition/feedback-hover.png',
+            alt: 'A chart answer with the thumbs-up control showing a Good response label',
+            label: 'Hover: the control says what it does',
+            width: 1240,
+            height: 420,
+          },
+          {
+            src: '/images/casestudy/cognition/feedback-marked.png',
+            alt: 'The same answer with the thumbs-down filled in red',
+            label: 'Marked: the flag stays visible',
+            width: 1240,
+            height: 420,
+          },
+        ]}
+      />
 
       <Section index="11" title="What shipped, and what did not">
         <p>
