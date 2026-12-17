@@ -3,7 +3,7 @@
 import { Lightbox, type LightboxImage } from '@/components/case-studies/Lightbox';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { useRise } from './sections';
 
@@ -488,6 +488,98 @@ export function FileWindow({
             </motion.div>
           </div>
         </button>
+      </div>
+      <figcaption className={CAPTION}>{caption}</figcaption>
+      <Lightbox images={images} index={open} onClose={() => setOpen(null)} onNavigate={setOpen} />
+    </figure>
+  );
+}
+
+/**
+ * A row of screens that runs edge to edge and drifts sideways as the page
+ * scrolls past it. Every screen keeps a fixed display height, chosen so it is
+ * never drawn larger than its own pixels, so the row can fill a wide screen
+ * without anything going soft. With reduced motion the row sits still and
+ * scrolls sideways by hand instead.
+ */
+export function ScrollStrip({
+  items,
+  caption,
+  framed = true,
+}: {
+  items: Item[];
+  caption: string;
+  /** Card behind each screen. Off for exports that draw their own device body. */
+  framed?: boolean;
+}) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const [overflow, setOverflow] = useState(0);
+  const [open, setOpen] = useState<number | null>(null);
+  const images: LightboxImage[] = items.map(({ src, alt, width, height }) => ({ src, alt, width, height }));
+
+  useEffect(() => {
+    const measure = () => {
+      if (!ref.current || !track.current) return;
+      setOverflow(track.current.scrollWidth - ref.current.clientWidth);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, []);
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  // Centred at mid-scroll. A row that already fits still drifts a little, so
+  // every strip moves the same way; one that overflows travels its full excess.
+  const travel = Math.max(overflow, 0) + 240;
+  // A row that fits is already centred by its auto margins; one that overflows starts centred.
+  const centre = -Math.max(overflow, 0) / 2;
+  const x = useTransform(scrollYProgress, [0, 1], [centre + travel / 2, centre - travel / 2]);
+
+  return (
+    <figure className="w-full pb-10 pt-4">
+      <div ref={ref} className={`flex ${reduce ? 'overflow-x-auto' : 'overflow-hidden'}`}>
+        <motion.div
+          ref={track}
+          style={reduce ? {} : { x }}
+          className="mx-auto flex w-max shrink-0 items-start gap-8 px-6 py-6 md:gap-12"
+        >
+          {items.map((item, i) => (
+            <div key={item.src} className="flex shrink-0 flex-col">
+              <button
+                type="button"
+                onClick={() => setOpen(i)}
+                aria-label={item.alt}
+                className={`group block cursor-zoom-in ${framed ? CARD : ''}`}
+              >
+                {item.tag ? (
+                  <span className="mb-3 block w-fit rounded-full bg-gray-100 px-2.5 py-0.5 text-[13px] font-medium text-gray-700">
+                    {item.tag}
+                  </span>
+                ) : null}
+                <div
+                  className="overflow-hidden rounded-[6px]"
+                  // Fixed height across the row, never taller than the screen's own pixels.
+                  style={{
+                    height: `min(${item.height}px, clamp(340px, 62vh, 620px))`,
+                    aspectRatio: `${item.width} / ${item.height}`,
+                  }}
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    sizes="400px"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+              </button>
+              <p className={LABEL}>{item.label}</p>
+            </div>
+          ))}
+        </motion.div>
       </div>
       <figcaption className={CAPTION}>{caption}</figcaption>
       <Lightbox images={images} index={open} onClose={() => setOpen(null)} onNavigate={setOpen} />

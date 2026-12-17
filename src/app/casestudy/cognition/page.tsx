@@ -1,7 +1,7 @@
 'use client';
 
 import { Pull, Readers, Section, Shipped, Steps } from './sections';
-import { FileWindow, StagedEmbed, StagedTwoUp } from './visuals';
+import { FileWindow, ScrollStrip, StagedEmbed, StagedTwoUp } from './visuals';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 
@@ -416,11 +416,8 @@ export default function CognitionCaseStudy() {
       {/* These three exports carry their own tablet bodies, so they sit straight on
           the stage. A white card behind them would be a frame around a frame. All
           three are the same size, so nothing needs forcing to make the row align. */}
-      <StagedTwoUp
-        variant="bare"
-        outline={false}
-        size="full"
-        sizes="(max-width: 640px) 100vw, 340px"
+      <ScrollStrip
+        framed={false}
         caption="The whole reason it is a PWA. These officials work from Android tablets, where an app means an icon on the home screen rather than a URL in a browser. Below tablet width the sidebar stops being a rail and becomes a drawer."
         items={[
           {
@@ -448,10 +445,7 @@ export default function CognitionCaseStudy() {
       />
 
       {/* The same opening screen drawn at three of the sizes it was designed for. The Figma annotations beside each set the rules: 48dp minimum targets, 52 to 56dp on primary actions at the larger sizes for arm's-length use. */}
-      <StagedTwoUp
-        variant="bare"
-        size="full"
-        sizes="(max-width: 640px) 100vw, 340px"
+      <ScrollStrip
         caption="Every screen was drawn from a 360 pixel budget Android phone up to an iPad, with notes beside each size. Tablets get larger touch targets than phones because they are used at arm's length, and the install hint on iPad reads Share, then Add to Home Screen, because iOS has no install button."
         items={[
           {
@@ -479,10 +473,7 @@ export default function CognitionCaseStudy() {
       />
 
       {/* Two of the smaller sizes in use: typing on a phone, and the install prompt on a tablet. */}
-      <StagedTwoUp
-        variant="bare"
-        size="full"
-        sizes="(max-width: 640px) 100vw, 400px"
+      <ScrollStrip
         caption="On a phone, a question typed with the keyboard up: the suggestions and the composer stay above it. On a tablet, the install prompt sits above the composer instead of covering the conversation."
         items={[
           {
