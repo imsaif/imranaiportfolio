@@ -5,7 +5,6 @@ import localFont from 'next/font/local';
 
 import Hotjar from '../components/analytics/Hotjar';
 import ClientProviders from '../components/ClientProviders';
-import { SmoothScrollProvider } from '../components/core/SmoothScrollProvider';
 import Header from '../components/layout/Header';
 import './globals.css';
 
@@ -53,12 +52,13 @@ export default function RootLayout({
       </head>
       <body className="bg-background text-foreground font-sans">
         <ClientProviders>
-          <SmoothScrollProvider>
-            <div className="flex flex-col min-h-screen">
-              <Header />
-              <main className="flex-grow pt-14 md:pt-16">{children}</main>
-            </div>
-          </SmoothScrollProvider>
+          {/* Native scrolling. The Lenis smooth-scroll wrapper was removed (Dec 2026):
+              its glide cut out and restarted whenever the pointer crossed an
+              embedded demo, which read as a twitch. */}
+          <div className="flex flex-col min-h-screen">
+            <Header />
+            <main className="flex-grow pt-14 md:pt-16">{children}</main>
+          </div>
         </ClientProviders>
         <SpeedInsights />
         <Analytics />

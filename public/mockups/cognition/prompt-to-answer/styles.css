@@ -265,7 +265,9 @@ body {
   flex: 1;
   min-height: 0;
   padding: 1.6em 0;
-  overflow-y: auto;
+  /* Hidden, not auto: the thread scrolls itself as the demo plays, and a
+     scrollable frame here caught the page's own scroll on its way past. */
+  overflow-y: hidden;
   /* The scrollbar is chrome the real product has too, but in a small embedded
      frame it reads as a rendering fault. The thread keeps itself at the bottom
      instead. */

@@ -39,7 +39,7 @@ export function useRise() {
 export function Section({ index, title, children }: { index: string; title: string; children: ReactNode }) {
   const rise = useRise();
   return (
-    <motion.section {...rise} className="mx-auto w-full max-w-[820px] px-6 py-16 md:py-24">
+    <motion.section {...rise} className="mx-auto w-full max-w-[820px] px-6 pb-8 pt-16 md:pb-10 md:pt-24">
       <div className="mb-8 flex items-baseline gap-4">
         <span className="font-mono text-sm tabular-nums text-text-tertiary">{index}</span>
         <h2 className="text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[32px]">{title}</h2>
@@ -82,7 +82,7 @@ export function Figure({
           sizes="(max-width: 1024px) 100vw, 1024px"
         />
       </div>
-      <figcaption className="mx-auto mt-3 max-w-2xl text-center text-sm text-gray-500">{caption}</figcaption>
+      <figcaption className="mx-auto mt-3 max-w-2xl text-center text-base leading-relaxed text-gray-600">{caption}</figcaption>
     </motion.figure>
   );
 }
@@ -123,11 +123,11 @@ export function TwoUp({
                 sizes="(max-width: 640px) 100vw, 512px"
               />
             </div>
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-text-tertiary">{item.label}</p>
+            <p className="mt-2 text-sm text-gray-600">{item.label}</p>
           </div>
         ))}
       </div>
-      <figcaption className="mx-auto mt-4 max-w-2xl text-center text-sm text-gray-500">{caption}</figcaption>
+      <figcaption className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-gray-600">{caption}</figcaption>
     </motion.figure>
   );
 }
@@ -143,7 +143,7 @@ export function Pull({ children, cite }: { children: ReactNode; cite?: string })
         {children}
       </p>
       {cite ? (
-        <cite className="mt-5 block font-mono text-[11px] uppercase not-italic tracking-wider text-text-tertiary">
+        <cite className="mt-5 block text-sm not-italic text-gray-600">
           {cite}
         </cite>
       ) : null}
@@ -166,7 +166,7 @@ export function Readers({ items }: { items: { who: string; need: string; constra
           <span className="text-[16px] leading-[1.6] tracking-[-0.01em] text-text-secondary md:text-[17px]">
             {item.need}
           </span>
-          <span className="mt-auto pt-4 font-mono text-[11px] uppercase tracking-wider text-text-tertiary">
+          <span className="mt-auto pt-4 text-sm text-gray-600">
             {item.constraint}
           </span>
         </li>
@@ -202,7 +202,7 @@ export function Shipped({ built, notBuilt }: { built: string[]; notBuilt?: strin
   return (
     <div className={notBuilt?.length ? 'grid gap-8 sm:grid-cols-2' : ''}>
       <div>
-        <h3 className="mb-3 font-mono text-xs uppercase tracking-wider text-gray-500">Built</h3>
+        <h3 className="mb-3 text-sm font-medium text-gray-600">Built</h3>
         <ul className="space-y-2">
           {built.map(b => (
             <li key={b} className="flex gap-2 text-[15px] text-gray-700">
@@ -216,7 +216,7 @@ export function Shipped({ built, notBuilt }: { built: string[]; notBuilt?: strin
       </div>
       {notBuilt?.length ? (
         <div>
-          <h3 className="mb-3 font-mono text-xs uppercase tracking-wider text-gray-500">Scoped, and next</h3>
+          <h3 className="mb-3 text-sm font-medium text-gray-600">Scoped, and next</h3>
           <ul className="space-y-2">
             {notBuilt.map(b => (
               <li key={b} className="flex gap-2 text-[15px] text-gray-500">

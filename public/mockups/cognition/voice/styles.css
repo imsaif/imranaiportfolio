@@ -85,7 +85,9 @@ body {
 .canvas {
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
+  /* Hidden, not auto: the thread scrolls itself as the demo plays, and a
+     scrollable frame here caught the page's own scroll on its way past. */
+  overflow-y: hidden;
   padding: 0.8em 1.3em 1em;
   scrollbar-width: none;
 }
