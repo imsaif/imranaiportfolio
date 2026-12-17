@@ -13,6 +13,8 @@ import LivePortrait from './hero/LivePortrait';
 const PLUGINS = [
   {
     name: 'dwic',
+    // Directory usage page, through 15 Dec 2026: 50+ organisations, 266 installs.
+    proof: 'Used by 50+ orgs worldwide',
     what: 'Audits a design system, then fixes what it finds with 50 design skills.',
     icon: '/images/logos/dwic-icon.svg',
     href: 'https://claude.ai/customize/plugins/id/2a816308-8cd9-4bee-948a-ed2d13277ec9%40anthropic-plugin-directory?via=directory',
@@ -164,6 +166,9 @@ const Hero = () => {
                           <Image src={p.icon} alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
                           <span className="font-semibold text-text-primary">{p.name}</span>
                         </span>
+                        {'proof' in p && p.proof ? (
+                          <span className="mt-2 w-fit rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-text-primary">{p.proof}</span>
+                        ) : null}
                         <span className="mt-2 text-sm leading-snug text-text-secondary">{p.what}</span>
                         <span className="mt-auto pt-3 text-sm font-medium text-text-primary">
                           Add to Claude <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">&rarr;</span>
