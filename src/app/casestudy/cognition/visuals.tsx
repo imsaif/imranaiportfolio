@@ -456,7 +456,7 @@ export function FileWindow({
           type="button"
           onClick={() => setOpen(0)}
           aria-label={alt}
-          className="mx-auto block w-full max-w-4xl cursor-zoom-in"
+          className="mx-auto block w-full max-w-6xl cursor-zoom-in"
         >
           <div
             ref={ref}
@@ -464,7 +464,7 @@ export function FileWindow({
             style={{ aspectRatio: '16 / 9' }}
           >
             <motion.div style={reduce ? {} : { y }} className="absolute inset-x-0 top-0">
-              <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 1024px) 100vw, 896px" className="h-auto w-full" />
+              <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 1200px) 100vw, 1152px" className="h-auto w-full" />
             </motion.div>
           </div>
         </button>

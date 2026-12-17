@@ -154,30 +154,6 @@ export default function CognitionCaseStudy() {
         </p>
       </Section>
 
-      {/* History, from the design file: it belongs to the person who asked. */}
-      <StagedTwoUp
-        variant="bare"
-        size="narrow"
-        sizes="(max-width: 640px) 100vw, 360px"
-        caption="History belongs to the person who asked. Each conversation can be renamed, starred or deleted from its own menu, and starred conversations sit above the rest."
-        items={[
-          {
-            src: '/images/casestudy/cognition/history-menu.png',
-            alt: 'A conversation in the history list with its menu open: Rename, Star and Delete',
-            label: 'Each conversation has its own menu',
-            width: 506,
-            height: 508,
-          },
-          {
-            src: '/images/casestudy/cognition/history-starred.png',
-            alt: 'A Starred group above History, holding two starred conversations',
-            label: 'Starred conversations sit above history',
-            width: 474,
-            height: 468,
-          },
-        ]}
-      />
-
       <Pull>
         A conversation was not a familiar form for this audience either. It is why the opening screen leads with
         example questions instead of an empty box: the blank prompt is the part of chat they cannot use.
