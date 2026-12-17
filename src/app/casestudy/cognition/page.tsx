@@ -29,8 +29,8 @@ export default function CognitionCaseStudy() {
           A quiet interface for asking hard questions.
         </h1>
         <p className="mt-6 text-[20px] leading-[1.6] tracking-[-0.01em] text-text-secondary md:text-[22px]">
-          Conversational AI for the officials who run a national education programme, and answer to ministers for it. The
-          screens here report on Bayelsa State, Nigeria, covering 222 schools and 41,000 pupils.{' '}
+          Conversational AI for officials who run a national education programme and answer to ministers for it. These
+          screens report on Bayelsa State, Nigeria: 222 schools, 41,000 pupils.{' '}
           <a
             href="https://newglobe.education/enterprise-ai.html"
             target="_blank"
@@ -48,9 +48,8 @@ export default function CognitionCaseStudy() {
           >
             Education World Forum
           </a>{' '}
-          in London, where it drew applause from an audience of education ministers from more than 100 nations. I led
-          the design from problem framing through to the shipped interface, working with a product director, a solution
-          architect and the engineering team.
+          in London, to applause from education ministers of more than 100 nations. I led the design from problem
+          framing to the shipped interface.
         </p>
 
       </header>
