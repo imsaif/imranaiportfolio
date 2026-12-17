@@ -132,13 +132,13 @@ const Hero = () => {
                 <DotPortrait width={168} height={216} />
               </motion.div>
               <h1
-                className="tracking-tight leading-[1.6] max-w-4xl"
+                className="tracking-tight max-w-4xl"
                 style={{ color: 'var(--text-hero)' }}
               >
-                <span className="block text-[11px] xs:text-xs md:text-sm font-bold uppercase tracking-[0.08em] text-text-secondary">
-                  Senior Product Designer and Design Engineer
+                <span className="block text-sm md:text-base font-normal tracking-normal text-text-secondary">
+                  Senior product designer and design engineer
                 </span>
-                <span className="mt-5 md:mt-7 block text-balance text-3xl xs:text-4xl md:text-5xl lg:text-6xl font-bold">
+                <span className="mt-4 md:mt-5 block text-balance text-3xl xs:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15]">
                   I design and build
                 </span>
                 {/* Cycling text sits last so nothing downstream can reflow as it types. */}
@@ -146,12 +146,12 @@ const Hero = () => {
                   text={['audit tools', 'MCP servers', 'design systems']}
                   typingSpeed={90}
                   pauseDuration={1800}
-                  className="mt-4 md:mt-6 block text-base xs:text-lg md:text-xl font-medium uppercase tracking-[0.08em] text-text-secondary min-h-[1.8em]"
+                  className="block text-3xl xs:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15] text-gray-400 min-h-[1.15em]"
                 />
               </h1>
               <div className="mt-8 md:mt-10 flex flex-col items-center">
                 {/* Listed in Claude's plugin directory as of 17 Dec 2026. Aiux is still in review, so it stays off. */}
-                <p className="text-base font-semibold text-text-primary">Live in Claude&rsquo;s plugin directory</p>
+                <p className="text-sm text-text-secondary">Live in Claude&rsquo;s plugin directory</p>
                 <ul className="mt-3 mb-12 grid w-full max-w-4xl grid-cols-1 gap-4 px-4 text-left sm:grid-cols-3">
                   {PLUGINS.map(p => (
                     <DraggableTile key={p.name} bounds={heroRef}>
