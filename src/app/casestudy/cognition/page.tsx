@@ -29,8 +29,8 @@ export default function CognitionCaseStudy() {
           A quiet interface for asking hard questions.
         </h1>
         <p className="mt-6 text-[20px] leading-[1.6] tracking-[-0.01em] text-text-secondary md:text-[22px]">
-          Conversational AI for officials who run a national education programme and answer to ministers for it. These
-          screens report on Bayelsa State, Nigeria: 222 schools, 41,000 pupils.{' '}
+          Conversational AI for officials who run a national education programme and answer to ministers for it. In
+          Bayelsa State, Nigeria, it reports on 222 schools and 41,000 pupils.{' '}
           <a
             href="https://newglobe.education/enterprise-ai.html"
             target="_blank"
