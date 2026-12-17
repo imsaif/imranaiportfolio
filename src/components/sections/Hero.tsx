@@ -2,10 +2,36 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import TerminalDemo from '@/components/ui/TerminalDemo';
-import TerminalPill from '@/components/ui/TerminalPill';
+
+import DraggableTile from './hero/DraggableTile';
+import DotPortrait from './hero/DotPortrait';
+import { ChalkTrail, IntroIcon, IntroReveal, usePluginIntro } from './hero/PluginIntro';
+
+// Each link opens the plugin's page in Claude, where it can be added.
+const PLUGINS = [
+  {
+    name: 'dwic',
+    // Directory usage page, through 15 Dec 2026: 50+ organisations, 266 installs.
+    proof: 'Used by 50+ orgs worldwide',
+    what: 'Audits a design system, then fixes what it finds with 50 design skills.',
+    icon: '/images/logos/dwic-icon.svg',
+    href: 'https://claude.ai/customize/plugins/id/2a816308-8cd9-4bee-948a-ed2d13277ec9%40anthropic-plugin-directory?via=directory',
+  },
+  {
+    name: 'gist',
+    what: 'Writes a .gist file so AI coding tools describe your product correctly.',
+    icon: '/images/logos/llmsgist-icon.svg',
+    href: 'https://claude.ai/customize/plugins/id/1eb57ce5-8e99-42c0-89bc-5d49157309f9%40anthropic-plugin-directory?via=directory',
+  },
+  {
+    name: 'kalam',
+    what: 'Short, phone-friendly teaching help for village teachers, in their own language.',
+    icon: '/images/logos/kalam-chalk-2.svg',
+    href: 'https://claude.ai/customize/plugins/id/4428b4e9-d985-4cde-8103-a96f65bf1ccd%40anthropic-plugin-directory?via=directory',
+  },
+];
 
 interface TextTypeProps {
   text: string[];
@@ -68,31 +94,29 @@ const TextType = ({
 };
 
 const Hero = () => {
-  const [showDemo, setShowDemo] = useState(false);
+  // Plugin tiles can be dragged anywhere inside the hero.
+  const heroRef = useRef<HTMLElement>(null);
+  const intro = usePluginIntro();
   const reduceMotion = useReducedMotion();
 
+  // overflow-x clip: the plugin icons fly in from past the screen edges.
   return (
-    <section className="relative w-full px-4 xs:px-5 sm:px-6 md:px-8">
+    <section ref={heroRef} style={{ overflowX: 'clip' }} className="relative w-full px-4 xs:px-5 sm:px-6 md:px-8">
       <div className="container mx-auto max-w-5xl">
         <div className="relative flex min-h-[calc(100vh-53px)] flex-col items-center justify-center text-center py-16">
-          {showDemo ? (
-            <TerminalDemo onClose={() => setShowDemo(false)} />
-          ) : (
-            <>
               {/*
                 Above the fold, so it is the likely LCP element: priority skips
                 the lazy-load wait. The source is a 1024px square with no alpha,
                 and the hero is white, so it sits on the page without a cutout.
               */}
               <motion.div
-                // Entrance is quick; the idle float is ambient, so it is allowed
-                // to be slow. Both are transform/opacity only, and reduced
-                // motion drops straight to the resting state.
-                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.96 }}
+                // A quick fade in, then the portrait holds still: only the eyes
+                // move. Reduced motion drops straight to the resting state.
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
                 animate={
                   reduceMotion
                     ? { opacity: 1 }
-                    : { opacity: 1, y: [0, -6, 0], scale: 1 }
+                    : { opacity: 1, scale: 1 }
                 }
                 transition={
                   reduceMotion
@@ -100,29 +124,21 @@ const Hero = () => {
                     : {
                         opacity: { duration: 0.45, ease: [0.23, 1, 0.32, 1] },
                         scale: { duration: 0.45, ease: [0.23, 1, 0.32, 1] },
-                        y: { duration: 5.5, ease: 'easeInOut', repeat: Infinity, delay: 0.45 },
                       }
                 }
-                {...(reduceMotion ? {} : { whileHover: { scale: 1.05, rotate: -1.5 } })}
-                className="mb-8 md:mb-10"
+                className="mb-5 md:mb-6"
               >
-                <Image
-                  src="/images/profile/imranlineart.png"
-                  alt="Line drawing of Imran Mohammed"
-                  width={160}
-                  height={160}
-                  priority
-                  className="h-28 w-28 md:h-36 md:w-36"
-                />
+                {/* Dots near the pointer push away and spring back. */}
+                <DotPortrait width={168} height={216} />
               </motion.div>
               <h1
-                className="tracking-tight leading-[1.6] max-w-4xl"
+                className="tracking-tight max-w-4xl"
                 style={{ color: 'var(--text-hero)' }}
               >
-                <span className="block text-[11px] xs:text-xs md:text-sm font-bold uppercase tracking-[0.08em] text-text-secondary">
-                  Senior Product Designer and Design Engineer
+                <span className="block text-sm md:text-base font-normal tracking-normal text-text-secondary">
+                  Senior product designer and design engineer
                 </span>
-                <span className="mt-8 md:mt-12 block text-balance text-3xl xs:text-4xl md:text-5xl lg:text-6xl font-bold">
+                <span className="mt-4 md:mt-5 block text-balance text-3xl xs:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15]">
                   I design and build
                 </span>
                 {/* Cycling text sits last so nothing downstream can reflow as it types. */}
@@ -130,18 +146,55 @@ const Hero = () => {
                   text={['audit tools', 'MCP servers', 'design systems']}
                   typingSpeed={90}
                   pauseDuration={1800}
-                  className="mt-8 md:mt-12 block text-base xs:text-lg md:text-xl font-medium uppercase tracking-[0.08em] text-text-secondary min-h-[1.8em]"
+                  className="mt-5 md:mt-6 block text-lg md:text-2xl font-semibold uppercase tracking-[0.12em] text-gray-400 min-h-[1.5em]"
                 />
               </h1>
-              <div className="mt-14 md:mt-20 flex flex-col items-center">
-                <TerminalPill command="imran --work" onClick={() => setShowDemo(true)} />
+              <div className="mt-8 md:mt-10 flex flex-col items-center">
+                {/* Listed in Claude's plugin directory as of 17 Dec 2026. Aiux is still in review, so it stays off. */}
+                <p className="text-sm text-text-secondary">Live in Claude&rsquo;s plugin directory</p>
+                <ul className="mt-3 mb-12 grid w-full max-w-4xl grid-cols-1 gap-4 px-4 text-left sm:grid-cols-3">
+                  {PLUGINS.map(p => (
+                    <DraggableTile key={p.name} bounds={heroRef}>
+                      {onClickCapture => (
+                        <a
+                        onClickCapture={onClickCapture}
+                        draggable={false}
+                        href={p.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative flex h-full flex-col rounded-xl border border-gray-200 bg-white px-5 py-6 transition-[border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-[0_10px_24px_-12px_rgba(16,24,40,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        {p.name === 'kalam' && <ChalkTrail phase={intro} />}
+                        <span className="flex items-center gap-3">
+                          <IntroIcon name={p.name} phase={intro}>
+                            <Image src={p.icon} alt="" width={32} height={32} draggable={false} className="h-8 w-8 rounded-lg" />
+                          </IntroIcon>
+                          <IntroReveal name={p.name} phase={intro} className="font-semibold text-text-primary">
+                            {p.name}
+                          </IntroReveal>
+                        </span>
+                        <IntroReveal name={p.name} phase={intro} className="flex flex-1 flex-col">
+                        {'proof' in p && p.proof ? (
+                          <span className="mt-3 w-fit rounded-full bg-text-primary px-2.5 py-0.5 text-xs font-medium text-white">{p.proof}</span>
+                        ) : null}
+                        <span className="mt-3 text-sm leading-relaxed text-text-secondary">{p.what}</span>
+                        <span className="mt-auto pt-5 text-sm font-medium text-text-primary">
+                          Get the plugin <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </span>
+                        </IntroReveal>
+                      </a>
+                      )}
+                    </DraggableTile>
+                  ))}
+                </ul>
               </div>
 
               {/*
                 The hero owns a full screen, so nothing below it peeks through.
                 This cue says there is more, and is a real link so keyboard and
                 screen-reader users get the same affordance. Arrow only: the
-                word "work" already appears in the hero command and the strip
+                word "work" already appears in the strip
                 heading just below, and three in a column read as a stutter. motion-safe keeps
                 it still for anyone who asked for reduced motion.
               */}
@@ -173,8 +226,6 @@ const Hero = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </a>
-            </>
-          )}
         </div>
       </div>
     </section>

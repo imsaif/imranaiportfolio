@@ -33,6 +33,10 @@ export interface Project {
   decisionsUrl?: string;
   /** Short factual number shown as a label on the card. Omit when there isn't one worth showing. */
   statLabel?: string;
+  /** Role and team, as the case study states them. One quiet line under the description. */
+  role?: string;
+  /** Scale at a glance: large figures along the foot of a big card. Published facts only. */
+  figures?: { value: string; label: string }[];
   /** Tools that cite this product, shown as small marks under the stat label. */
   citedBy?: string[];
   /**
@@ -94,11 +98,22 @@ export const projects: Project[] = [
     ctaLabel: 'Visit site',
     tagline: 'AI PRODUCT DESIGN, CONVERSATIONAL UX',
     statLabel: 'Unveiled at the Education World Forum, London 2026',
+    // Role and team exactly as the case study's facts table gives them.
+    role: 'Design lead, with a product director, solution architect and engineers',
+    // Same figures as the case study's opening paragraph.
+    figures: [
+      { value: '222', label: 'schools' },
+      { value: '41,000', label: 'pupils' },
+      { value: 'Bayelsa', label: 'State, Nigeria' },
+    ],
     detail: {
       problem:
         'Officials who answer to ministers had dashboards, but a dashboard hands back numbers to interpret, not an answer they can say out loud in the next meeting.',
-      chose: 'An assistant scoped strictly to programme data, which declines out loud and says why',
-      over: 'A capable general assistant that answers whatever it is asked',
+      // Imran's own call, in the case study's words (section 07). Scoping to
+      // programme data was an executive decision, so it is not claimed here.
+      chose:
+        'Two modes named for the question, not the machine: Lite for a question you can sanity-check yourself, Pro for one you intend to act on.',
+      over: "The solution architect's three modes (fast, medium and deep), which told an official nothing.",
       moreHref: '/casestudy/cognition',
       moreLabel: 'Read how I designed it',
     },
@@ -135,7 +150,8 @@ export const projects: Project[] = [
     slug: 'aiex',
     title: 'aiuxdesign.guide',
     description:
-      'A free AI UX audit built on 38 patterns. Upload a screenshot, see what is missing, and take each gap away as a Claude skill.',
+      // Follows the live homepage (checked 17 Dec 2026): skills lead, the audit follows.
+      '38 AI UX patterns as skills for Claude, Cursor, Copilot and Codex, so they build AI features people trust. Plus a free audit that scores a screenshot against the same patterns.',
     statLabel: '3,000+ designers using',
     citedBy: ['Claude', 'Perplexity'],
     detail: {
@@ -194,7 +210,7 @@ export const projects: Project[] = [
     liveUrl: '/projects',
     githubUrl: '',
     images: [],
-    featured: true,
+    featured: false, // Cognition and aiuxdesign.guide already link their case studies above.
     external: false,
     // No summary line either. Three named links are the clearest thing this card
     // can say about itself.
@@ -277,6 +293,7 @@ export const projects: Project[] = [
       { label: 'GitHub', href: 'https://github.com/imsaif' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/imsaif/' },
       { label: 'Medium', href: 'https://medium.com/@imsaif' },
+      { label: 'Join my daily newsletter', href: 'https://www.aiuxdesign.guide/news' },
     ],
     logo: { type: 'icon', name: 'mail' },
     tagline: 'CONTACT',

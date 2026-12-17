@@ -1,29 +1,14 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { getFeaturedProjects, type Project } from '@/data/projects';
 
 const projects = getFeaturedProjects();
 
-/** How far the strip pulls back across the scroll. Subtle on purpose. */
-const MAX_ZOOM_OUT = 0.07;
-
-/**
- * The strip holds still for the first slice of the scroll, so the first panel
- * is settled and readable when you arrive instead of already travelling.
- */
-const LEAD_IN = 0.12;
-/**
- * And a matching hold at the end. Without it the indicator marks the last
- * panel active while the strip is still travelling, so you stop scrolling
- * with that panel still cut off at the edge.
- */
-const LEAD_OUT = 0.12;
-const travelProgress = (p: number) => Math.min(1, Math.max(0, (p - LEAD_IN) / (1 - LEAD_IN - LEAD_OUT)));
 
 const Arrow = () => (
   <svg
@@ -125,7 +110,7 @@ const PanelIcon = ({ project }: { project: Project }) => {
 };
 
 const LINK_CLASS =
-  'inline-flex items-center gap-1.5 text-sm font-medium text-text-primary hover:text-accent transition-colors';
+  'relative z-10 inline-flex items-center gap-1.5 text-sm font-medium text-text-primary hover:text-accent transition-colors';
 
 const PrimaryLink = ({ project }: { project: Project }) => {
   const label = project.ctaLabel ?? 'Visit site';
@@ -156,23 +141,22 @@ const PrimaryLink = ({ project }: { project: Project }) => {
 const Panel = ({ project }: { project: Project }) => {
   const detail = project.detail;
   /**
-   * Record where the pointer crossed the edge, as a percentage of the card, so
-   * the fill can bloom from that point. Set on enter only: re-setting it on
-   * every move would drag the circle's centre around mid-transition.
+   * Track the pointer inside the card so a faint spotlight can sit under it.
+   * Written straight to CSS variables, so moving the light never re-renders.
    */
-  const markEntryPoint = (event: React.PointerEvent<HTMLElement>) => {
+  const trackPointer = (event: React.PointerEvent<HTMLElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty('--mx', `${((event.clientX - box.left) / box.width) * 100}%`);
-    event.currentTarget.style.setProperty('--my', `${((event.clientY - box.top) / box.height) * 100}%`);
+    event.currentTarget.style.setProperty('--mx', `${event.clientX - box.left}px`);
+    event.currentTarget.style.setProperty('--my', `${event.clientY - box.top}px`);
   };
 
   return (
     <article
-      onPointerEnter={markEntryPoint}
-      onPointerLeave={markEntryPoint}
-      className="group relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-border-secondary bg-background-grain p-5 transition-colors duration-200 sm:p-8 [@media(hover:hover)]:hover:border-text-tertiary md:p-10"
+      onPointerEnter={trackPointer}
+      onPointerMove={trackPointer}
+      className="group relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-border-secondary bg-white p-5 transition-colors duration-200 sm:p-8 [@media(hover:hover)]:hover:border-text-tertiary md:p-10"
     >
-      <span aria-hidden="true" className="cursor-fill pointer-events-none -z-10 bg-background-primary" />
+      <span aria-hidden="true" className="card-spotlight pointer-events-none -z-10" />
       <div className="flex items-start gap-3">
         <PanelIcon project={project} />
         <h3 className="text-xl font-semibold leading-snug tracking-tight text-text-primary md:text-2xl">{project.title}</h3>
@@ -210,6 +194,9 @@ const Panel = ({ project }: { project: Project }) => {
           {project.description}
         </p>
       )}
+      {project.role && (
+        <p className="mt-3 text-sm text-text-tertiary">{project.role}</p>
+      )}
 
       <div className="mt-5 flex-grow sm:mt-7">
         {detail?.problem && (
@@ -233,6 +220,22 @@ const Panel = ({ project }: { project: Project }) => {
                 Over: {detail.over}
               </p>
             )}
+          </div>
+        )}
+
+        {/* The case study is the main action, placed right after the reasoning
+            it expands on. Its ::after stretches over the whole card, so a click
+            anywhere on the card opens it; Visit site sits above on its own. */}
+        {detail?.moreHref && (
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link
+              href={detail.moreHref}
+              className="inline-flex items-center gap-2 rounded-full bg-text-primary px-5 py-2.5 text-[15px] font-medium text-white transition-colors after:absolute after:inset-0 after:rounded-3xl after:content-[''] hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            >
+              Read the case study
+              <Arrow />
+            </Link>
+            <PrimaryLink project={project} />
           </div>
         )}
 
@@ -280,17 +283,22 @@ const Panel = ({ project }: { project: Project }) => {
         ) : null}
       </div>
 
+      {project.figures?.length ? (
+        <dl className="mt-8 grid max-w-xl grid-cols-3 gap-6 border-t border-border-secondary pt-6">
+          {project.figures.map(f => (
+            <div key={f.label}>
+              <dt className="sr-only">{f.label}</dt>
+              <dd className="text-lg font-medium tracking-tight text-text-primary md:text-xl">{f.value}</dd>
+              <dd className="mt-0.5 text-[13px] text-text-tertiary">{f.label}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+
+      {!detail?.moreHref && (
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 sm:mt-8">
         <PrimaryLink project={project} />
-        {detail?.moreHref && (
-          <Link
-            href={detail.moreHref}
-            className="text-sm font-medium text-text-secondary transition-colors hover:text-accent"
-          >
-            {detail.moreLabel ?? 'Read more'}
-          </Link>
-        )}
-        {project.decisionsUrl && !detail?.moreHref && (
+        {project.decisionsUrl && (
           <Link
             href={project.decisionsUrl}
             className="text-sm font-medium text-text-secondary transition-colors hover:text-accent"
@@ -299,272 +307,60 @@ const Panel = ({ project }: { project: Project }) => {
           </Link>
         )}
       </div>
+      )}
     </article>
   );
 };
 
-type StripMode = 'stacked' | 'scroller' | 'pinned';
-
-/**
- * Phones get a plain vertical stack: sideways content is content some people
- * never find, and a thumb already knows how to scroll down. Pinning is opt-in
- * on wide screens with motion allowed, never the fallback. Everything between
- * keeps the swipe strip, where there is room for a card to peek in from the
- * edge and say there is more.
- */
-const useStripMode = (): StripMode => {
-  const [mode, setMode] = useState<StripMode>('stacked');
-  useEffect(() => {
-    const phone = window.matchMedia('(max-width: 767px)');
-    const wide = window.matchMedia('(min-width: 1024px)');
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => {
-      if (phone.matches) setMode('stacked');
-      else if (wide.matches && !still.matches) setMode('pinned');
-      else setMode('scroller');
-    };
-    update();
-    [phone, wide, still].forEach(query => query.addEventListener('change', update));
-    return () => {
-      [phone, wide, still].forEach(query => query.removeEventListener('change', update));
-    };
-  }, []);
-  return mode;
-};
-
-/** Panels use h3; without an h2 the heading order jumps from the hero's h1. */
+/** Cards use h3; without an h2 the heading order jumps from the hero's h1. */
 const StripHeading = () => (
-  <h2 className="mb-4 text-center font-mono text-xs uppercase tracking-[0.14em] text-text-tertiary">Selected work</h2>
+  <h2 className="mb-6 text-center font-mono text-xs uppercase tracking-[0.14em] text-text-tertiary">Selected work</h2>
 );
-
-const Ticks = ({ activeIndex, onSelect }: { activeIndex: number; onSelect: (i: number) => void }) => (
-  <div className="mb-6 flex items-center justify-center gap-1.5">
-    {projects.map((project, index) => (
-      <button
-        key={project.id}
-        type="button"
-        onClick={() => onSelect(index)}
-        aria-label={`Go to ${project.title}`}
-        aria-current={index === activeIndex}
-        className="group flex min-h-[24px] min-w-[24px] items-center justify-center rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      >
-        <span
-          className={`block h-3 rounded-full transition-all duration-300 ${
-            index === activeIndex ? 'w-8 bg-text-primary' : 'w-1 bg-border-secondary group-hover:bg-text-tertiary'
-          }`}
-        />
-      </button>
-    ))}
-  </div>
-);
-
-/** Desktop: the section pins and vertical scroll drives the strip sideways. */
-const PinnedStrip = () => {
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const stickyRef = useRef<HTMLDivElement>(null);
-  const stripRef = useRef<HTMLDivElement>(null);
-  const [metrics, setMetrics] = useState({ stripWidth: 0, viewportWidth: 0 });
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const measure = () => {
-      const strip = stripRef.current;
-      if (!strip) return;
-      setMetrics({ stripWidth: strip.scrollWidth, viewportWidth: window.innerWidth });
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, []);
-
-  useEffect(() => {
-    const sticky = stickyRef.current;
-    if (!sticky) return;
-    const reset = () => {
-      if (sticky.scrollLeft !== 0) sticky.scrollLeft = 0;
-    };
-    sticky.addEventListener('scroll', reset);
-    return () => sticky.removeEventListener('scroll', reset);
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    offset: ['start start', 'end end'],
-  });
-
-  // Pull back to reveal more of the strip, then hold, the way rauno.me does.
-  const scaleAt = (p: number) => 1 - MAX_ZOOM_OUT * Math.min(1, travelProgress(p) / 0.5);
-  const scale = useTransform(scrollYProgress, p => scaleAt(p));
-
-  // Translation is computed against the SCALED width, so the last panel still
-  // reaches the edge once the strip has shrunk.
-  const x = useTransform(scrollYProgress, p => {
-    const t = travelProgress(p);
-    const scaledWidth = scaleAt(p) * metrics.stripWidth;
-    const travel = Math.max(0, scaledWidth - metrics.viewportWidth + 64);
-    return -travel * t;
-  });
-
-  useEffect(() => {
-    const unsubscribe = scrollYProgress.on('change', value => {
-      setActiveIndex(Math.min(projects.length - 1, Math.round(travelProgress(value) * (projects.length - 1))));
-    });
-    return unsubscribe;
-  }, [scrollYProgress]);
-
-  const scrollToIndex = useCallback((index: number, behavior: ScrollBehavior = 'smooth') => {
-    const wrapper = wrapperRef.current;
-    if (!wrapper) return;
-    const ratio = LEAD_IN + (index / Math.max(1, projects.length - 1)) * (1 - LEAD_IN - LEAD_OUT);
-    // Document position, not offsetTop: offsetTop is relative to the offset
-    // parent, which left the scroll landing short and the indicator a panel behind.
-    const documentTop = window.scrollY + wrapper.getBoundingClientRect().top;
-    const top = documentTop + ratio * (wrapper.offsetHeight - window.innerHeight);
-    window.scrollTo({ top, behavior });
-  }, []);
-
-  /**
-   * Keyboard focus lands on links in panels that are translated off-screen.
-   * The browser tries to reveal them by scrolling the overflow-hidden
-   * container, which desyncs it from the scroll-driven transform. Undo that
-   * and move the page instead, so transform, indicator and focus agree.
-   * No smooth scroll here: keyboard-initiated moves should be instant.
-   *
-   * Mouse focus must be left alone. A click focuses the link on mousedown, so
-   * repositioning here slid the link out from under the cursor before mouseup
-   * and the click never landed — the panel's links were unopenable by mouse.
-   * :focus-visible is exactly the keyboard-vs-pointer distinction we want.
-   */
-  const handleFocusIn = useCallback(
-    (event: React.FocusEvent<HTMLDivElement>) => {
-      const strip = stripRef.current;
-      if (!strip) return;
-      const target = event.target as HTMLElement;
-      if (typeof target.matches === 'function' && !target.matches(':focus-visible')) return;
-      const panels = Array.from(strip.children) as HTMLElement[];
-      const index = panels.findIndex(panel => panel.contains(event.target as Node));
-      if (index >= 0) {
-        // Set the indicator from focus directly. Deriving it from scroll maths
-        // leaves it a panel behind, since the scroll lands mid-range.
-        setActiveIndex(index);
-        scrollToIndex(index, 'auto');
-      }
-    },
-    [scrollToIndex]
-  );
-
-  return (
-    <div ref={wrapperRef} style={{ height: `${projects.length * 90}vh` }}>
-      <div
-        ref={stickyRef}
-        onFocus={handleFocusIn}
-        className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-20 [@media(max-height:820px)]:pt-10"
-      >
-        <StripHeading />
-        <Ticks activeIndex={activeIndex} onSelect={scrollToIndex} />
-        <motion.div
-          ref={stripRef}
-          style={{
-            x,
-            scale,
-            transformOrigin: 'left center',
-            // Inset so the first panel sits centred at rest. Flush to the left
-            // edge reads as "already scrolled past the start".
-            paddingLeft: 'max(2rem, calc((100vw - 46rem) / 2))',
-          }}
-          className="flex items-stretch gap-5 will-change-transform"
-        >
-          {projects.map(project => (
-            <div key={project.id} className="min-h-[30rem] w-[46rem] max-w-[85vw] shrink-0">
-              <Panel project={project} />
-            </div>
-          ))}
-        </motion.div>
-        <p className="mt-4 text-center text-xs text-text-tertiary">Keep scrolling</p>
-      </div>
-    </div>
-  );
-};
-
-/** Touch and reduced-motion: a plain horizontal scroller, no hijacking. */
-const NativeStrip = () => {
-  const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const index = panelRefs.current.indexOf(entry.target as HTMLDivElement);
-            if (index !== -1) setActiveIndex(index);
-          }
-        });
-      },
-      { root: scroller, threshold: 0.6 }
-    );
-    panelRefs.current.forEach(el => el && observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  const scrollToIndex = useCallback((index: number) => {
-    panelRefs.current[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-  }, []);
-
-  return (
-    <>
-      <StripHeading />
-      <Ticks activeIndex={activeIndex} onSelect={scrollToIndex} />
-      <div
-        ref={scrollerRef}
-        tabIndex={0}
-        role="region"
-        aria-label="Selected work, scroll horizontally"
-        className="flex snap-x snap-mandatory items-stretch gap-5 overflow-x-auto px-4 pb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent xs:px-5 sm:px-6 md:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {projects.map((project, index) => (
-          <div
-            key={project.id}
-            ref={el => {
-              panelRefs.current[index] = el;
-            }}
-            className="min-h-[30rem] w-[85vw] max-w-3xl shrink-0 snap-center"
-          >
-            <Panel project={project} />
-          </div>
-        ))}
-      </div>
-    </>
-  );
-};
 
 /**
- * Phones: one card after another down the page. No ticks, because there is no
- * strip to be at a position in, and nothing sits off-screen to be missed.
+ * Size carries meaning: the lead case study is the big card, the live product
+ * is tall, and the index cards are small. On phones everything is one column.
  */
-const StackedStrip = () => (
-  <div className="px-4 xs:px-5 sm:px-6">
-    <StripHeading />
-    <div className="flex flex-col gap-4">
-      {projects.map(project => (
-        <Panel key={project.id} project={project} />
-      ))}
-    </div>
-  </div>
-);
+const SIZE: Record<string, string> = {
+  cognition: 'md:col-span-4 md:row-span-2',
+  aiex: 'md:col-span-2 md:row-span-2',
+};
+const SMALL = 'md:col-span-3';
 
+
+/**
+ * Each card fades in and rises a little as it reaches the screen, a beat
+ * after its neighbour, then stays put so it reads like any other content. No pinning, no scroll hijack:
+ * the page scrolls normally. Reduced motion skips the flight entirely.
+ */
 const Projects = () => {
-  const mode = useStripMode();
+  const [still, setStill] = useState(false);
+  useEffect(() => {
+    setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
+
   return (
-    // scroll-mt clears the sticky header, which otherwise covers the heading
+    // overflow-x clip: nothing in the cards may ever make the page scroll
+    // sideways. scroll-mt clears the sticky header, which otherwise covers the heading
     // when the hero cue jumps here.
-    <section id="work" className="relative w-full scroll-mt-20 pb-8 md:pb-10">
-      {mode === 'pinned' && <PinnedStrip />}
-      {mode === 'scroller' && <NativeStrip />}
-      {mode === 'stacked' && <StackedStrip />}
+    <section id="work" style={{ overflowX: 'clip' }} className="relative w-full scroll-mt-20 px-4 pb-16 pt-10 xs:px-5 sm:px-6 md:pb-24">
+      <StripHeading />
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 md:auto-rows-[minmax(15rem,auto)] md:grid-cols-6 md:gap-5">
+        {projects.map((project, index) => {
+          return (
+            <motion.div
+              key={project.id}
+              className={SIZE[project.slug] ?? SMALL}
+              initial={still ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: [0.23, 1, 0.32, 1] }}
+            >
+              <Panel project={project} />
+            </motion.div>
+          );
+        })}
+      </div>
     </section>
   );
 };
