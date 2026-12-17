@@ -312,21 +312,10 @@ const SIZE: Record<string, string> = {
 };
 const SMALL = 'md:col-span-2';
 
-/**
- * Where each card flies in from, by position. Fixed rather than random so the
- * entrance is the same on every visit and never lands differently on reload.
- */
-const FROM = [
-  { x: -140, y: 160, rotate: -7 },
-  { x: 160, y: 120, rotate: 6 },
-  { x: -120, y: 180, rotate: 5 },
-  { x: 40, y: 220, rotate: -4 },
-  { x: 150, y: 170, rotate: 7 },
-];
 
 /**
- * The cards fly in once as the section reaches the screen, settle, and then
- * stay put so they read like any other content. No pinning, no scroll hijack:
+ * Each card fades in and rises a little as it reaches the screen, a beat
+ * after its neighbour, then stays put so it reads like any other content. No pinning, no scroll hijack:
  * the page scrolls normally. Reduced motion skips the flight entirely.
  */
 const Projects = () => {
@@ -336,22 +325,21 @@ const Projects = () => {
   }, []);
 
   return (
-    // overflow-x clip: cards wait off to the side before flying in, and must
+    // overflow-x clip: nothing in the cards may ever make the page scroll
     // not make the page scroll sideways. scroll-mt clears the sticky header, which otherwise covers the heading
     // when the hero cue jumps here.
     <section id="work" style={{ overflowX: 'clip' }} className="relative w-full scroll-mt-20 px-4 pb-16 pt-10 xs:px-5 sm:px-6 md:pb-24">
       <StripHeading />
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 md:auto-rows-[minmax(15rem,auto)] md:grid-cols-6 md:gap-5">
         {projects.map((project, index) => {
-          const from = FROM[index % FROM.length]!;
           return (
             <motion.div
               key={project.id}
               className={SIZE[project.slug] ?? SMALL}
-              initial={still ? false : { opacity: 0, x: from.x, y: from.y, rotate: from.rotate, scale: 0.86 }}
-              whileInView={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ type: 'spring', stiffness: 120, damping: 18, mass: 0.9, delay: index * 0.09 }}
+              initial={still ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: [0.23, 1, 0.32, 1] }}
             >
               <Panel project={project} />
             </motion.div>
