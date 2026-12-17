@@ -110,7 +110,7 @@ const PanelIcon = ({ project }: { project: Project }) => {
 };
 
 const LINK_CLASS =
-  'inline-flex items-center gap-1.5 text-sm font-medium text-text-primary hover:text-accent transition-colors';
+  'relative z-10 inline-flex items-center gap-1.5 text-sm font-medium text-text-primary hover:text-accent transition-colors';
 
 const PrimaryLink = ({ project }: { project: Project }) => {
   const label = project.ctaLabel ?? 'Visit site';
@@ -220,6 +220,22 @@ const Panel = ({ project }: { project: Project }) => {
           </div>
         )}
 
+        {/* The case study is the main action, placed right after the reasoning
+            it expands on. Its ::after stretches over the whole card, so a click
+            anywhere on the card opens it; Visit site sits above on its own. */}
+        {detail?.moreHref && (
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link
+              href={detail.moreHref}
+              className="inline-flex items-center gap-2 rounded-full bg-text-primary px-5 py-2.5 text-[15px] font-medium text-white transition-colors after:absolute after:inset-0 after:rounded-3xl after:content-[''] hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            >
+              Read the case study
+              <Arrow />
+            </Link>
+            <PrimaryLink project={project} />
+          </div>
+        )}
+
         {detail?.inside && (
           <p className="max-w-2xl text-[15px] leading-[1.55] sm:text-[16px] sm:leading-relaxed text-text-secondary">
             {detail.inside}
@@ -264,17 +280,10 @@ const Panel = ({ project }: { project: Project }) => {
         ) : null}
       </div>
 
+      {!detail?.moreHref && (
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 sm:mt-8">
         <PrimaryLink project={project} />
-        {detail?.moreHref && (
-          <Link
-            href={detail.moreHref}
-            className="text-sm font-medium text-text-secondary transition-colors hover:text-accent"
-          >
-            {detail.moreLabel ?? 'Read more'}
-          </Link>
-        )}
-        {project.decisionsUrl && !detail?.moreHref && (
+        {project.decisionsUrl && (
           <Link
             href={project.decisionsUrl}
             className="text-sm font-medium text-text-secondary transition-colors hover:text-accent"
@@ -283,6 +292,7 @@ const Panel = ({ project }: { project: Project }) => {
           </Link>
         )}
       </div>
+      )}
     </article>
   );
 };
