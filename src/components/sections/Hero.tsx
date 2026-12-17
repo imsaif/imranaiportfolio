@@ -175,7 +175,7 @@ const Hero = () => {
                         </span>
                         <IntroReveal name={p.name} phase={intro} className="flex flex-1 flex-col">
                         {'proof' in p && p.proof ? (
-                          <span className="mt-3 w-fit rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-text-primary">{p.proof}</span>
+                          <span className="mt-3 w-fit rounded-full bg-text-primary px-2.5 py-0.5 text-xs font-medium text-white">{p.proof}</span>
                         ) : null}
                         <span className="mt-3 text-sm leading-relaxed text-text-secondary">{p.what}</span>
                         <span className="mt-auto pt-5 text-sm font-medium text-text-primary">
