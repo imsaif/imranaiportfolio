@@ -360,6 +360,30 @@ export default function CognitionCaseStudy() {
         />
       </Section>
 
+      {/* The switch itself, from the design file: each mode explains itself on hover, in terms of the job rather
+          than the model. */}
+      <StagedTwoUp
+        variant="bare"
+        sizes="(max-width: 640px) 100vw, 480px"
+        caption="The switch sits in the composer, and each side says what it is for when you hover it. Lite is for quick answers and everyday questions. Pro is for briefs, reports and anything complex. Neither label mentions the model."
+        items={[
+          {
+            src: '/images/casestudy/cognition/mode-lite-tooltip.png',
+            alt: 'The Lite and Pro switch with a tooltip over Lite reading Quick answers and short summaries. Best for everyday questions.',
+            label: 'Lite',
+            width: 520,
+            height: 195,
+          },
+          {
+            src: '/images/casestudy/cognition/mode-pro-tooltip.png',
+            alt: 'The same switch with a tooltip over Pro reading Deeper analysis and longer responses. Best for briefs, reports, and complex questions.',
+            label: 'Pro',
+            width: 520,
+            height: 195,
+          },
+        ]}
+      />
+
       <Pull>Show the working when someone asks for it. Hide it when they don&rsquo;t.</Pull>
 
       {/* The Pro half, running. It opens with the Lite exchange already on screen,
