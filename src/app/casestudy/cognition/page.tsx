@@ -154,6 +154,30 @@ export default function CognitionCaseStudy() {
         </p>
       </Section>
 
+      {/* History, from the design file: it belongs to the person who asked. */}
+      <StagedTwoUp
+        variant="bare"
+        size="narrow"
+        sizes="(max-width: 640px) 100vw, 360px"
+        caption="History belongs to the person who asked. Each conversation can be renamed, starred or deleted from its own menu, and starred conversations sit above the rest."
+        items={[
+          {
+            src: '/images/casestudy/cognition/history-menu.png',
+            alt: 'A conversation in the history list with its menu open: Rename, Star and Delete',
+            label: 'Each conversation has its own menu',
+            width: 506,
+            height: 508,
+          },
+          {
+            src: '/images/casestudy/cognition/history-starred.png',
+            alt: 'A Starred group above History, holding two starred conversations',
+            label: 'Starred conversations sit above history',
+            width: 474,
+            height: 468,
+          },
+        ]}
+      />
+
       <Pull>
         A conversation was not a familiar form for this audience either. It is why the opening screen leads with
         example questions instead of an empty box: the blank prompt is the part of chat they cannot use.
@@ -375,6 +399,23 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
+      {/* The composer while an answer is being worked on. */}
+      <StagedTwoUp
+        variant="bare"
+        stacked
+        sizes="(max-width: 1024px) 100vw, 1024px"
+        caption="While an answer is being worked on, send turns into stop, so a long answer to the wrong question can be cut short. The mode it is running in stays visible beside it."
+        items={[
+          {
+            src: '/images/casestudy/cognition/composer-stop.png',
+            alt: 'The composer with a red stop button in place of send, and Pro selected',
+            label: 'Stop, while an answer is in progress',
+            width: 2168,
+            height: 184,
+          },
+        ]}
+      />
+
       {/* ---------- 08 ---------- */}
       <Section index="08" title="Getting it used">
         <p>
@@ -455,6 +496,31 @@ export default function CognitionCaseStudy() {
             label: '820 × 1180 iPad',
             width: 820,
             height: 1180,
+          },
+        ]}
+      />
+
+      {/* Two of the smaller sizes in use: typing on a phone, and the install prompt on a tablet. */}
+      <StagedTwoUp
+        variant="bare"
+        size="inset"
+        sizes="(max-width: 640px) 100vw, 400px"
+        aspect="1038 / 1662"
+        caption="On a phone, a question typed with the keyboard up: the suggestions and the composer stay above it. On a tablet, the install prompt sits above the composer instead of covering the conversation."
+        items={[
+          {
+            src: '/images/casestudy/cognition/phone-typing.png',
+            alt: 'The opening screen on a phone with the keyboard open and a question typed into the composer',
+            label: 'Phone, typing',
+            width: 732,
+            height: 1626,
+          },
+          {
+            src: '/images/casestudy/cognition/tablet-install.png',
+            alt: 'The opening screen on a tablet with an Install Cognition prompt above the composer',
+            label: 'Tablet, install prompt',
+            width: 1038,
+            height: 1662,
           },
         ]}
       />
@@ -594,25 +660,26 @@ export default function CognitionCaseStudy() {
         </p>
       </Section>
 
-      {/* The feedback control from the design file: labelled on hover, and a clear marked state once used. */}
+      {/* The feedback control, from the design file at full size. */}
       <StagedTwoUp
         variant="bare"
-        stacked
+        size="inset"
+        sizes="(max-width: 640px) 100vw, 420px"
         caption="The feedback control that carried the first release. Hovering names it, so nobody has to guess what a thumb means, and a marked answer stays marked so the reviewer can see what they already flagged."
         items={[
           {
-            src: '/images/casestudy/cognition/feedback-hover-line.png',
-            alt: 'A chart answer with the thumbs-up control showing a Good response label',
+            src: '/images/casestudy/cognition/feedback-good-hover.png',
+            alt: 'Under an answer, the thumbs-up control with a Good response label above it',
             label: 'Hover: the control says what it does',
-            width: 1170,
-            height: 114,
+            width: 596,
+            height: 296,
           },
           {
-            src: '/images/casestudy/cognition/feedback-marked-line.png',
-            alt: 'The same answer with the thumbs-down filled in red',
+            src: '/images/casestudy/cognition/feedback-bad-marked.png',
+            alt: 'The thumbs-down filled in red, with a Bad response label above it',
             label: 'Marked: the flag stays visible',
-            width: 1170,
-            height: 114,
+            width: 596,
+            height: 296,
           },
         ]}
       />
