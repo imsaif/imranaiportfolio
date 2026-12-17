@@ -110,10 +110,9 @@ const Hero = () => {
                         y: { duration: 5.5, ease: 'easeInOut', repeat: Infinity, delay: 0.45 },
                       }
                 }
-                {...(reduceMotion ? {} : { whileHover: { scale: 1.05, rotate: -1.5 } })}
                 className="mb-8 md:mb-10"
               >
-                {/* Eyes follow the pointer; the head turns slightly towards it. */}
+                {/* Eyes follow the pointer; the head stays still so they read clearly. */}
                 <LivePortrait className="h-36 w-28 md:h-56 md:w-[174px]" />
               </motion.div>
               <h1

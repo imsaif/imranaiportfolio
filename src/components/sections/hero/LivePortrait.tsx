@@ -4,8 +4,8 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { useEffect, useRef } from 'react';
 
 /**
- * The line-art portrait, with eyes that follow the pointer and a slight turn of
- * the head towards it.
+ * The line-art portrait, with eyes that follow the pointer. The head stays still
+ * on purpose, so the eyes are the only thing that moves and read clearly.
  *
  * The drawing is one flat image, so the eyes are not separate artwork. Each eye
  * is a second copy of the same image, shifted a few pixels and shown only
@@ -25,7 +25,7 @@ const EYES = [
 const RX = 27;
 const RY = 7.5;
 // How far the iris can travel inside the eye, in image pixels.
-const REACH_X = 4.5;
+const REACH_X = 5.5;
 const REACH_Y = 1.6;
 
 export default function LivePortrait({ className = '' }: { className?: string }) {
@@ -38,8 +38,6 @@ export default function LivePortrait({ className = '' }: { className?: string })
   const sy = useSpring(ny, spring);
   const eyeX = useTransform(sx, (v) => v * REACH_X);
   const eyeY = useTransform(sy, (v) => v * REACH_Y);
-  const turnY = useTransform(sx, (v) => v * 9);
-  const turnX = useTransform(sy, (v) => v * -6);
 
   useEffect(() => {
     if (reduce) return;
@@ -67,13 +65,12 @@ export default function LivePortrait({ className = '' }: { className?: string })
   }, [reduce, nx, ny]);
 
   return (
-    <div ref={box} className={className} style={{ perspective: 700 }}>
-      <motion.svg
+    <div ref={box} className={className}>
+      <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label="Line drawing of Imran Mohammed"
         className="h-full w-full"
-        style={reduce ? {} : { rotateY: turnY, rotateX: turnX }}
       >
         <defs>
           <radialGradient id="eye-fade">
@@ -93,7 +90,7 @@ export default function LivePortrait({ className = '' }: { className?: string })
               <motion.image href={SRC} width={W} height={H} style={{ x: eyeX, y: eyeY }} />
             </g>
           ))}
-      </motion.svg>
+      </svg>
     </div>
   );
 }
