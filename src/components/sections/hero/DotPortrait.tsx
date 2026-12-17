@@ -15,8 +15,8 @@ import { useEffect, useRef } from 'react';
 const SRC = '/images/profile/imran-face.png';
 const STEP = 6; // source pixels per dot
 const COLOR = '#162036';
-const RADIUS = 46; // CSS px around the pointer that feel the push
-const PUSH = 16; // CSS px of the strongest push
+const RADIUS = 38; // CSS px around the pointer that feel the push
+const PUSH = 8; // CSS px of the strongest push
 const SPRING = 0.12;
 const DAMPING = 0.78;
 
