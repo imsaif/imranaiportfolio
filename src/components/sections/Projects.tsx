@@ -280,6 +280,18 @@ const Panel = ({ project }: { project: Project }) => {
         ) : null}
       </div>
 
+      {project.figures?.length ? (
+        <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-border-secondary pt-8">
+          {project.figures.map(f => (
+            <div key={f.label}>
+              <dt className="sr-only">{f.label}</dt>
+              <dd className="text-3xl font-semibold tracking-tight text-text-primary md:text-4xl">{f.value}</dd>
+              <dd className="mt-1 text-sm text-text-secondary">{f.label}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+
       {!detail?.moreHref && (
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 sm:mt-8">
         <PrimaryLink project={project} />

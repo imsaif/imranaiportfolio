@@ -33,6 +33,8 @@ export interface Project {
   decisionsUrl?: string;
   /** Short factual number shown as a label on the card. Omit when there isn't one worth showing. */
   statLabel?: string;
+  /** Scale at a glance: large figures along the foot of a big card. Published facts only. */
+  figures?: { value: string; label: string }[];
   /** Tools that cite this product, shown as small marks under the stat label. */
   citedBy?: string[];
   /**
@@ -94,6 +96,12 @@ export const projects: Project[] = [
     ctaLabel: 'Visit site',
     tagline: 'AI PRODUCT DESIGN, CONVERSATIONAL UX',
     statLabel: 'Unveiled at the Education World Forum, London 2026',
+    // Same figures as the case study's opening paragraph.
+    figures: [
+      { value: '222', label: 'schools' },
+      { value: '41,000', label: 'pupils' },
+      { value: 'Bayelsa', label: 'State, Nigeria' },
+    ],
     detail: {
       problem:
         'Officials who answer to ministers had dashboards, but a dashboard hands back numbers to interpret, not an answer they can say out loud in the next meeting.',
