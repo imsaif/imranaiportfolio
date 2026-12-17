@@ -152,7 +152,7 @@ const Hero = () => {
               <div className="mt-8 md:mt-10 flex flex-col items-center">
                 {/* Listed in Claude's plugin directory as of 17 Dec 2026. Aiux is still in review, so it stays off. */}
                 <p className="text-base font-semibold text-text-primary">Live in Claude&rsquo;s plugin directory</p>
-                <ul className="mt-3 mb-12 grid w-full max-w-3xl grid-cols-1 gap-3 px-4 text-left sm:grid-cols-3">
+                <ul className="mt-3 mb-12 grid w-full max-w-4xl grid-cols-1 gap-4 px-4 text-left sm:grid-cols-3">
                   {PLUGINS.map(p => (
                     <DraggableTile key={p.name} bounds={heroRef}>
                       {onClickCapture => (
@@ -162,7 +162,7 @@ const Hero = () => {
                         href={p.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group relative flex h-full flex-col rounded-xl border border-gray-200 bg-white p-4 transition-[border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-[0_10px_24px_-12px_rgba(16,24,40,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        className="group relative flex h-full flex-col rounded-xl border border-gray-200 bg-white px-5 py-6 transition-[border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-[0_10px_24px_-12px_rgba(16,24,40,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       >
                         {p.name === 'kalam' && <ChalkTrail phase={intro} />}
                         <span className="flex items-center gap-3">
@@ -175,10 +175,10 @@ const Hero = () => {
                         </span>
                         <IntroReveal name={p.name} phase={intro} className="flex flex-1 flex-col">
                         {'proof' in p && p.proof ? (
-                          <span className="mt-2 w-fit rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-text-primary">{p.proof}</span>
+                          <span className="mt-3 w-fit rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-text-primary">{p.proof}</span>
                         ) : null}
-                        <span className="mt-2 text-sm leading-snug text-text-secondary">{p.what}</span>
-                        <span className="mt-auto pt-3 text-sm font-medium text-text-primary">
+                        <span className="mt-3 text-sm leading-relaxed text-text-secondary">{p.what}</span>
+                        <span className="mt-auto pt-5 text-sm font-medium text-text-primary">
                           Get the plugin <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">&rarr;</span>
                           <span className="sr-only"> (opens in a new tab)</span>
                         </span>
