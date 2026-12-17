@@ -84,18 +84,10 @@ export default function CognitionCaseStudy() {
       {/* ---------- 01 ---------- */}
       <Section index="01" title="Data, not answers">
         <p>
-          NewGlobe held one of the richest education datasets anywhere: attendance, lesson delivery and assessment
-          captured daily across every school in the programme. The dashboards on top of it were real, and people used
-          them.
+          NewGlobe held one of the richest education datasets anywhere, captured daily across every school, and the dashboards on top of it were real and used. They answered a different question. A dashboard leaves the interpretation to you: pick the filters, cross-reference two views, work out which district moved and why. That is analyst work, and this audience has no time for it.
         </p>
         <p>
-          They just answered a different question. A dashboard shows you the numbers and leaves the interpretation to
-          you: pick the filters, cross-reference two views, work out which of the three districts moved and why. That is
-          analyst work, and it takes time nobody in this audience has.
-        </p>
-        <p>
-          The people using them had a specific question, a meeting in an hour, and a phone in their hand. The gap was
-          never access to the data. It was the distance between a chart and a sentence they could say out loud.
+          They had a specific question, a meeting in an hour and a phone in hand. The gap was never access to the data. It was the distance between a chart and a sentence they could say out loud.
         </p>
       </Section>
 
@@ -106,18 +98,10 @@ export default function CognitionCaseStudy() {
       {/* ---------- 02 ---------- */}
       <Section index="02" title="Three readers, one accountability">
         <p>
-          Every design decision traced back to who was holding the phone. All three answer upward, none of them are
-          analysts, and none of them have time to learn a tool.
+          Every decision traced back to who was holding the phone: senior people in their forties and fifties whose expertise is education policy, not software. All three groups answer upward, none are analysts, and none have time to learn a tool. The unfamiliarity sits with the tool, not with them.
         </p>
         <p>
-          They are senior people in their forties and fifties whose expertise is education policy, not software.
-          Conversational AI is not part of how they already work, and nothing about their job has required it to be.
-          The unfamiliarity sits with the tool, not with them.
-        </p>
-        <p>
-          NewGlobe held extensive persona research on this audience already, and I ran a further round of interviews on
-          top of it. The three below came out of that work, which is why the shape of the product was settled before
-          anything was built.
+          NewGlobe already held extensive persona research on this audience, and I ran a further round of interviews on top of it. The three below came out of that work, so the shape of the product was settled before anything was built.
         </p>
       </Section>
 
@@ -150,15 +134,15 @@ export default function CognitionCaseStudy() {
           items={[
             {
               label: 'A smarter dashboard',
-              body: 'The cheapest thing to build on what already existed, and it kept the original problem intact: the numbers are still somewhere you have to go and find. A minister in a government office does not apply filters, and should not have to.',
+              body: 'The cheapest to build, and it kept the original problem: the numbers are still somewhere you have to go and find. A minister does not apply filters, and should not have to.',
             },
             {
               label: 'A WhatsApp bot',
-              body: 'It met the audience where they already were, phone in hand, between visits. It also put a government system inside a teacher\u2019s personal WhatsApp. Neither the privacy exposure nor the question of who owned that thread had a good answer.',
+              body: 'It met officials where they already were, phone in hand. It also put a government system inside a teacher\u2019s personal WhatsApp, and neither the privacy exposure nor who owned that thread had a good answer.',
             },
             {
               label: 'A desktop app built around a teacher\u2019s persona',
-              body: 'The closest to a product with a personality. It ran into a fear we could not design around: that anything installed and always running was NewGlobe, or the government, watching. Rather than try to mitigate a suspicion that was reasonable, we dropped the shape that provoked it.',
+              body: 'The closest to a product with a personality. It ran into a reasonable fear that anything installed and always running was NewGlobe, or the government, watching. We dropped the shape rather than argue with the suspicion.',
             },
           ]}
         />
@@ -167,11 +151,7 @@ export default function CognitionCaseStudy() {
           identity, which answers the ownership and surveillance questions the other three shapes could not.
         </p>
         <p>
-          That login carries the access rules with it. Programme isolation is absolute: a user cannot retrieve data for
-          a programme they are not cleared for, under any phrasing of any question, and asking sideways returns a
-          refusal that names the programmes they do have rather than hinting at ones they do not. An official in one
-          state never sees another state&rsquo;s numbers, and never sees a control suggesting they might. Chat history
-          is scoped to the individual, not the programme, so nobody browses a colleague&rsquo;s questions.
+          That login carries the access rules. A user cannot retrieve data for a programme they are not cleared for, under any phrasing, and asking sideways returns a refusal that names the programmes they do have. No official sees another state&rsquo;s numbers, or a control hinting they might. Chat history belongs to the individual, so nobody browses a colleague&rsquo;s questions.
         </p>
       </Section>
 
@@ -223,15 +203,10 @@ export default function CognitionCaseStudy() {
       {/* ---------- 05 ---------- */}
       <Section index="05" title="When it does not know">
         <p>
-          Declining a question it was never for is the easy half. The harder half is a fair question it cannot
-          answer well, because that is the answer an official repeats to a minister without knowing anything went
-          wrong.
+          Declining a question it was never for is the easy half. The harder half is a fair question it cannot answer well, because that is the answer an official repeats to a minister.
         </p>
         <p>
-          The rule underneath the product is closed-loop grounding. Cognition does not search the open internet,
-          speculate or fabricate. Every answer is generated from authorised programme data, and where there is no data
-          to answer with, it says so plainly rather than guess. Internet access was ruled out of the release for exactly
-          this reason: an ungrounded answer is worse than no answer to someone who has to repeat it in a meeting.
+          Cognition does not search the open internet, speculate or fabricate. Every answer comes from authorised programme data, and where there is none, it says so. Internet access was left out of the release for exactly this reason.
         </p>
         <Steps
           items={[
@@ -254,11 +229,7 @@ export default function CognitionCaseStudy() {
           ]}
         />
         <p>
-          The sharpest version of this was a decision to carry less. Assessment and teacher observation data existed,
-          but it had not been prepared in a form Cognition could answer accurately, and assessment is the highest-stakes
-          thing this audience asks about. Both were switched off before launch on the grounds that they were doing more
-          harm than good. Shipping a narrower product was cheaper than shipping a confident wrong answer about a
-          child&rsquo;s learning.
+          The sharpest version was carrying less. Assessment and teacher observation data existed, but had not been prepared well enough to answer accurately, and assessment is the highest-stakes thing this audience asks about. Both were switched off before launch. A narrower product was cheaper than a confident wrong answer about a child&rsquo;s learning.
         </p>
       </Section>
 
@@ -298,28 +269,13 @@ export default function CognitionCaseStudy() {
       {/* ---------- 06 ---------- */}
       <Section index="06" title="What a good answer looks like">
         <p>
-          Answers are set as prose at a comfortable measure. A chart where the question is about a trend, a table where
-          the content is genuinely tabular, and a sentence after either one saying what it means. No chat bubbles, no
-          gradients, no chrome signalling &ldquo;AI&rdquo;. The register borrows from a well-set annual report, because
-          that is the document this audience already trusts.
+          Answers are set as prose at a comfortable measure: a chart for a trend, a table for genuinely tabular content, and a sentence after either saying what it means. No chat bubbles, gradients or chrome signalling &ldquo;AI&rdquo;. The register borrows from a well-set annual report, the document this audience already trusts.
         </p>
         <p>
-          The voice was mine to set. I read what good practice actually looked like for assistants of this kind, and
-          wrote the guidelines the answers are held to: what it calls things, how much it hedges, how it declines,
-          and how long an answer runs before it stops being useful.
+          The voice was mine to set. I read what good practice looked like for assistants of this kind and wrote the guidelines the answers are held to: what it calls things, how much it hedges, how it declines, and how long it runs.
         </p>
         <p>
-          What it calls things is not one decision, though, because the same words do not mean the same thing across
-          programmes. Streams in one place are arms in another. Pupils in one are students in another. Head teacher,
-          head master and school leader are three names for a single role, and last term resolves against a different
-          calendar in each state. Cognition normalises what you type to a canonical term before it goes anywhere near
-          the data, then answers back in the vocabulary of your own programme. None of the mapping is visible: you ask
-          in your words and the answer arrives in them.
-        </p>
-        <p>
-          That mapping is doing real work. Without it, every official outside whichever programme happened to set the
-          canonical terms would be translating their own vocabulary into somebody else&rsquo;s before they could ask a
-          question, and reading the answer back the same way.
+          What it calls things changes by programme. Streams in one are arms in another, pupils in one are students in another, and head teacher, head master and school leader name a single role. Cognition maps what you type to a canonical term before it reaches the data, then answers in your own programme&rsquo;s vocabulary. Without that, everyone outside the programme that set the terms would translate twice: once to ask, and again to read the answer.
         </p>
       </Section>
 
@@ -331,26 +287,16 @@ export default function CognitionCaseStudy() {
       {/* ---------- 06 ---------- */}
       <Section index="07" title="The second decision: two modes, not three">
         <p>
-          The solution architect&rsquo;s model was three modes of thinking: fast, medium and deep. It described the
-          system accurately. It told an official nothing, because how hard a model is working is not something a user
-          has any way to judge, or any reason to care about.
+          The solution architect&rsquo;s model was three modes: fast, medium and deep. It described the system accurately and told an official nothing, because they have no way to judge how hard a model is working.
         </p>
         <p>
-          I argued for two, named for the question rather than the machine, and sat down with the product director and
-          the solution architect until we agreed on it. The difference between them is not how long the model thinks.
-          It is whether the answer is checked before anyone sees it. Lite returns what it generates, which suits
-          the arithmetic most of this audience asks for: how many teachers, how many pupils, how many schools. Pro
-          takes a further pass to verify the answer before showing it. The budgets we designed against were 30
-          seconds for Lite and 60 to 90 for Pro. Lite is for a question you can sanity-check yourself. Pro is for one you intend to act on.
+          I argued for two, named for the question rather than the machine, and sat down with the product director and the solution architect until we agreed. The difference is whether the answer is checked before anyone sees it. Lite returns what it generates, which suits the arithmetic most officials ask for. Pro takes a further pass to verify it first. We designed against 30 seconds for Lite and 60 to 90 for Pro. Lite is for a question you can sanity-check yourself; Pro is for one you intend to act on.
         </p>
         <p>
-          The system picks the mode itself, and we instrumented that switch so we would find out which one people
-          actually used. Lite was the default in practice.
+          The system picks the mode itself, and we instrumented the switch to see which one people used. Lite was the default in practice.
         </p>
         <p>
-          Every answer carries the mode that produced it, so the reader knows which of the two they are holding. Pro
-          shows the working: what was compared, against which baseline, in what order, and the extra step where it
-          checks itself. Deciding how much of that to show, and when, took three attempts.
+          Every answer carries the mode that produced it. Pro shows its working: what was compared, against which baseline, and the step where it checks itself. How much of that to show, and when, took three attempts.
         </p>
         <Steps
           items={[
@@ -433,33 +379,19 @@ export default function CognitionCaseStudy() {
       {/* ---------- 08 ---------- */}
       <Section index="08" title="Getting it used">
         <p>
-          The officials work from Android tablets. For that audience an app is an icon on the home screen, not a URL in
-          a browser, so Cognition ships as an installable PWA rather than a native app or a plain responsive site.
+          The officials work from Android tablets, where an app is an icon on the home screen rather than a URL, so Cognition ships as an installable PWA.
         </p>
         <p>
-          It did not need inventing. NewGlobe already ran a PWA for Spotlight, the dashboard product this one answers
-          back to, so Cognition took the same shell. The work was everything around it: 15 icon sizes, splash
-          screens held to a 3.0-second cold start and a 1.8-second warm start, breakpoints from 360 pixels up to
-          tablet, and a sidebar that becomes a drawer below 1024 rather than a rail.
+          NewGlobe already ran a PWA for Spotlight, its dashboard product, so Cognition took the same shell. The work was everything around it: 15 icon sizes, splash screens held to a 3.0-second cold start and a 1.8-second warm start, breakpoints from 360 pixels to tablet, and a sidebar that becomes a drawer below 1024. It still needs a connection.
         </p>
         <p>
-          It still needs a connection. Installed, it opens like an app; away from signal it does not work.
+          Voice lands in the composer as editable text instead of sending straight away. Speech recognition is trained mostly on other accents, and a misheard question returns a confident answer about a district nobody asked about. Showing the transcript first puts the correction in the user&rsquo;s hands.
         </p>
         <p>
-          Voice input follows the same logic. Speech lands in the composer as editable text rather than firing off as a
-          query. Speech recognition is trained overwhelmingly on accents that are not these officials&rsquo;, and a
-          mis-heard question returns a confident answer about a district nobody asked about. Showing the transcript
-          first puts the correction in the user&rsquo;s hands instead of making them argue with the machine.
+          An in-product tour would have cost time we did not have, for an audience unlikely to follow one. So we taught it outside the product: Marketing ran live online training on what Cognition is, what it is not and what to ask it. I made the material they taught from.
         </p>
         <p>
-          The tool had to be in officials&rsquo; hands quickly, and an in-product tour was the wrong instrument twice
-          over: it would have cost time we did not have, and this was not an audience likely to follow one. So we
-          taught it outside the product. Marketing ran live online training sessions for the officials on what
-          Cognition is, what it is not, and what to ask it. I made the material they taught from.
-        </p>
-        <p>
-          That framing came straight out of the scope decision. A tool defined as much by what it declines as by what
-          it answers is a tool you can teach in a single session, because the boundary is the lesson.
+          The scope decision made that possible. A tool defined as much by what it declines as by what it answers can be taught in one session, because the boundary is the lesson.
         </p>
       </Section>
 
@@ -584,21 +516,13 @@ export default function CognitionCaseStudy() {
       {/* ---------- 08 ---------- */}
       <Section index="09" title="Where the research ran out">
         <p>
-          Two things about this audience were settled before any of it was built. The persona research inside NewGlobe,
-          and the interviews I ran on top of it, said these officials would not meet a blank chat box halfway. So the
-          opening screen was never a blank box. I proposed leading with example questions, and the team agreed there
-          should be handholding rather than an empty screen with no direction. That call held.
+          The persona research, and the interviews I ran on top of it, said these officials would not meet a blank chat box halfway. I proposed leading with example questions, and the team agreed. That call held.
         </p>
         <p>
-          What the research did not catch was smaller and more ordinary. An early version put logout behind a click,
-          the way most current interfaces do. Watching officials use it, nobody found it: this is an audience whose
-          habits were formed when logout was always on screen. It is permanently visible now.
+          What the research missed was more ordinary. An early version put logout behind a click, as most interfaces do. Watching officials use it, nobody found it: their habits formed when logout was always on screen. It is permanently visible now.
         </p>
         <p>
-          The same thing turned out to be true of two more controls in that corner of the screen. The theme switch was
-          a sun and a moon, which is the convention everywhere and meant nothing here, so it became the words Light and
-          Dark under a heading that says Theme. The control that collapses the sidebar was doing the same quiet
-          disappearing act, and was made explicit alongside them.
+          Two neighbouring controls had the same problem. The sun-and-moon theme switch meant nothing here, so it became the words Light and Dark under a heading that says Theme, and the control that collapses the sidebar was made explicit alongside them.
         </p>
         <p>
           The parts I had reasoned about hardest held. What broke was the conventional furniture around them.
@@ -634,50 +558,29 @@ export default function CognitionCaseStudy() {
       {/* ---------- 10 ---------- */}
       <Section index="10" title="How accurate it had to be">
         <p>
-          The floor was 80% accuracy measured against Spotlight, the dashboard product this audience
-          already treats as the record, with 85% as the number we were aiming at. The test was not whether an answer read well. It was whether it
-          matched the number the organisation had already agreed on.
+          The floor was 80% accuracy against Spotlight, the dashboard this audience already treats as the record, with 85% as the aim. The test was whether an answer matched the number the organisation had already agreed on.
         </p>
         <p>
-          It was calibrated before any official saw it. The first release went to about 25 people inside
-          NewGlobe. 10 came from the executive and commercial side, asking the questions they would
-          really ask. 15 came from the technology and Cognition teams, whose job was to check answers
-          against Spotlight and file the ones that did not match. Staff attendance took the longest to
-          come up to standard. Officials followed in a staged rollout, roughly 20 per programme across
-          Bayelsa and Jigawa states in Nigeria, and Liberia.
+          The first release went to about 25 people inside NewGlobe: 10 from the executive and commercial side asking the questions they would really ask, and 15 from the technology and Cognition teams checking answers against Spotlight and filing the ones that did not match. Staff attendance took longest to reach standard. Officials followed in a staged rollout, roughly 20 per programme across Bayelsa and Jigawa states in Nigeria, and Liberia.
         </p>
         <p>
-          80% also means 1 answer in 5 is wrong, and the interface has to carry that honestly. So every answer shows which mode produced it. Every answer can be marked useful or
-          not. Pro exists for the questions where being right matters more than being quick. Nothing on
-          screen claims more confidence than the system has earned.
+          80% means 1 answer in 5 is wrong, and the interface has to carry that honestly. Every answer shows its mode and can be marked useful or not, and nothing on screen claims more confidence than the system has earned. The feedback control was the point of that first release: without it, wrong answers arrive as screenshots in chat threads, stripped of which question, mode and session produced them.
         </p>
         <p>
-          The feedback control was the whole point of that first release rather than a courtesy. Without
-          a way to flag a wrong answer inside the product, accuracy problems arrive as screenshots in
-          chat threads, stripped of the one thing that makes them fixable: which question, in which mode,
-          in which session.
+          Those 25 people were also the usability test. There is no clean protocol for an interface around an answer that differs every run, so we ran a weekly loop: the group met, what they hit became tickets, and fixes went into the next build. My job was to turn that hour into design fast enough to be in it. Underneath ran a daily conversation with the solution architect and the product director about what went out next and what waited.
         </p>
         <p>
-          Those 25 people were also how the design got tested. There is no clean usability protocol for
-          an interface wrapped around an answer that differs every run, so we ran it as a weekly loop
-          instead. The group met each week, what they hit became tickets, and the fixes went into the
-          next build. My job was to turn what came out of that hour into design fast enough to be in it.
-          Underneath that ran a daily conversation with the solution architect and the product director, where we
-          decided what went out next and what waited.
-        </p>
-        <p>
-          Most of what the product became came out of those weeks rather than out of a document. Three
-          of the larger ones:
+          Most of what the product became came out of those weeks. Three of the larger changes:
         </p>
         <Steps
           items={[
             {
               label: 'Search, and how history is grouped',
-              body: 'Whether past conversations should be grouped by day, week or month, and what search across them needed to match, were both settled by watching people fail to find something they had asked before.',
+              body: 'Grouping history by day, week or month, and what search needed to match, were both settled by watching people fail to find something they had asked before.',
             },
             {
               label: 'The programme selector, removed',
-              body: 'I had designed Cognition in every programme\u2019s brand colours, NewGlobe\u2019s included, and put a selector in a modal at the start. The loop killed it. The programme belongs in the URL, and each person is sent to the one they are assigned to, so most users never see a control at all.',
+              body: 'I had designed Cognition in every programme\u2019s brand colours, NewGlobe\u2019s included, with a selector in a modal at the start. The loop killed it. The programme now lives in the URL and each person is sent to theirs, so most users never see a control.',
             },
             {
               label: 'Dark mode, argued down',
@@ -686,9 +589,7 @@ export default function CognitionCaseStudy() {
           ]}
         />
         <p>
-          The same weeks produced the smaller things that make it usable: the feedback control itself, and
-          tooltips on the controls for people meeting these options for the first time. Starring and
-          renaming a conversation came out of the loop too, designed and not built before I left.
+          The same weeks produced the smaller fixes: the feedback control itself, and tooltips for people meeting these options for the first time. Starring and renaming a conversation came out of the loop too, designed and not built before I left.
         </p>
       </Section>
 
