@@ -26,7 +26,7 @@ const PLUGINS = [
   {
     name: 'kalam',
     what: 'Short, phone-friendly teaching help for village teachers, in their own language.',
-    icon: '/images/logos/kalam-chalk.svg',
+    icon: '/images/logos/kalam-chalk-2.svg',
     href: 'https://github.com/imsaif/kalam',
   },
 ];
