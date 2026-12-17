@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
 import TerminalDemo from '@/components/ui/TerminalDemo';
@@ -8,10 +9,26 @@ import TerminalPill from '@/components/ui/TerminalPill';
 
 import LivePortrait from './hero/LivePortrait';
 
+// Links go to each plugin's public repository until the directory listing links are in.
 const PLUGINS = [
-  { name: 'Design With Claude', href: 'https://github.com/imsaif/design-with-claude' },
-  { name: 'gist-design', href: 'https://github.com/imsaif/gist' },
-  { name: 'Kalam', href: 'https://github.com/imsaif/kalam' },
+  {
+    name: 'Design With Claude',
+    what: 'Audits a design system, then fixes what it finds with 50 design skills.',
+    icon: '/images/logos/dwic-icon.svg',
+    href: 'https://github.com/imsaif/design-with-claude',
+  },
+  {
+    name: 'gist-design',
+    what: 'Writes a .gist file so AI coding tools describe your product correctly.',
+    icon: '/images/logos/llmsgist-icon.svg',
+    href: 'https://github.com/imsaif/gist',
+  },
+  {
+    name: 'Kalam',
+    what: 'Short, phone-friendly teaching help for village teachers, in their own language.',
+    icon: '/images/logos/kalam-icon.png',
+    href: 'https://github.com/imsaif/kalam',
+  },
 ];
 
 interface TextTypeProps {
@@ -110,10 +127,10 @@ const Hero = () => {
                         y: { duration: 5.5, ease: 'easeInOut', repeat: Infinity, delay: 0.45 },
                       }
                 }
-                className="mb-8 md:mb-10"
+                className="mb-5 md:mb-6"
               >
                 {/* Eyes follow the pointer; the head stays still so they read clearly. */}
-                <LivePortrait className="h-36 w-28 md:h-56 md:w-[174px]" />
+                <LivePortrait className="h-32 w-[100px] md:h-44 md:w-[137px]" />
               </motion.div>
               <h1
                 className="tracking-tight leading-[1.6] max-w-4xl"
@@ -122,7 +139,7 @@ const Hero = () => {
                 <span className="block text-[11px] xs:text-xs md:text-sm font-bold uppercase tracking-[0.08em] text-text-secondary">
                   Senior Product Designer and Design Engineer
                 </span>
-                <span className="mt-8 md:mt-12 block text-balance text-3xl xs:text-4xl md:text-5xl lg:text-6xl font-bold">
+                <span className="mt-5 md:mt-7 block text-balance text-3xl xs:text-4xl md:text-5xl lg:text-6xl font-bold">
                   I design and build
                 </span>
                 {/* Cycling text sits last so nothing downstream can reflow as it types. */}
@@ -130,29 +147,35 @@ const Hero = () => {
                   text={['audit tools', 'MCP servers', 'design systems']}
                   typingSpeed={90}
                   pauseDuration={1800}
-                  className="mt-8 md:mt-12 block text-base xs:text-lg md:text-xl font-medium uppercase tracking-[0.08em] text-text-secondary min-h-[1.8em]"
+                  className="mt-4 md:mt-6 block text-base xs:text-lg md:text-xl font-medium uppercase tracking-[0.08em] text-text-secondary min-h-[1.8em]"
                 />
               </h1>
-              <div className="mt-14 md:mt-20 flex flex-col items-center">
-                <TerminalPill command="imran --work" onClick={() => setShowDemo(true)} />
+              <div className="mt-8 md:mt-10 flex flex-col items-center">
                 {/* Listed in Claude's plugin directory as of 17 Dec 2026. Aiux is still in review, so it stays off. */}
-                <p className="mt-8 text-sm text-text-secondary">
-                  Live in Claude&rsquo;s plugin directory:{' '}
-                  {PLUGINS.map((p, i) => (
-                    <span key={p.name}>
-                      {i > 0 ? ', ' : ''}
+                <p className="text-sm text-text-secondary">Live in Claude&rsquo;s plugin directory</p>
+                <ul className="mt-3 mb-8 grid w-full max-w-3xl grid-cols-1 gap-3 px-4 text-left sm:grid-cols-3">
+                  {PLUGINS.map(p => (
+                    <li key={p.name}>
                       <a
                         href={p.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-medium text-text-primary underline decoration-gray-300 underline-offset-4 transition-colors hover:decoration-current"
+                        className="group flex h-full flex-col rounded-xl border border-gray-200 bg-white p-4 transition-[border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-[0_10px_24px_-12px_rgba(16,24,40,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       >
-                        {p.name}
-                        <span className="sr-only"> (opens in a new tab)</span>
+                        <span className="flex items-center gap-3">
+                          <Image src={p.icon} alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
+                          <span className="font-semibold text-text-primary">{p.name}</span>
+                        </span>
+                        <span className="mt-2 text-sm leading-snug text-text-secondary">{p.what}</span>
+                        <span className="mt-3 text-sm font-medium text-text-primary">
+                          Add to Claude <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </span>
                       </a>
-                    </span>
+                    </li>
                   ))}
-                </p>
+                </ul>
+                <TerminalPill command="imran --work" onClick={() => setShowDemo(true)} />
               </div>
 
               {/*
