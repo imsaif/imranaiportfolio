@@ -642,23 +642,23 @@ export default function CognitionCaseStudy() {
       {/* The feedback control, from the design file at full size. */}
       <StagedTwoUp
         variant="bare"
-        size="inset"
-        sizes="(max-width: 640px) 100vw, 420px"
+        size="narrow"
+        sizes="(max-width: 640px) 100vw, 320px"
         caption="The feedback control that carried the first release. Hovering names it, so nobody has to guess what a thumb means, and a marked answer stays marked so the reviewer can see what they already flagged."
         items={[
           {
             src: '/images/casestudy/cognition/feedback-good-hover.png',
             alt: 'Under an answer, the thumbs-up control with a Good response label above it',
             label: 'Hover: the control says what it does',
-            width: 596,
-            height: 296,
+            width: 320,
+            height: 159,
           },
           {
             src: '/images/casestudy/cognition/feedback-bad-marked.png',
             alt: 'The thumbs-down filled in red, with a Bad response label above it',
             label: 'Marked: the flag stays visible',
-            width: 596,
-            height: 296,
+            width: 320,
+            height: 159,
           },
         ]}
       />

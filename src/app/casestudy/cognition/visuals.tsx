@@ -21,13 +21,13 @@ import { useRise } from './sections';
  * the edges of white screens against white.
  */
 
-const STAGE = 'px-6 py-6 sm:px-8 md:px-14';
+const STAGE = 'px-6 py-4 sm:px-8 md:px-14';
 
 /**
  * Full-bleed stages run edge to edge, so they carry less side padding — the
  * point of the width is the screenshot, not the ground around it.
  */
-const STAGE_FULL = 'px-6 py-6 sm:px-8 md:px-10';
+const STAGE_FULL = 'px-6 py-4 sm:px-8 md:px-10';
 
 /**
  * The ground runs edge to edge; the screenshot does not. Filling the full width
@@ -72,7 +72,7 @@ const WIDTH: Record<Size, string> = {
  * page's centred column.
  */
 function shell(size: Size) {
-  return `mx-auto w-full ${WIDTH[size]} ${size === 'full' ? '' : 'px-6'} py-10`;
+  return `mx-auto w-full ${WIDTH[size]} ${size === 'full' ? '' : 'px-6'} pb-10 pt-4`;
 }
 
 type Item = {
@@ -470,7 +470,7 @@ export function FileWindow({
   const images: LightboxImage[] = [{ src, alt, width, height }];
 
   return (
-    <figure className="w-full py-10">
+    <figure className="w-full pb-10 pt-4">
       <div className="px-6 py-6 sm:px-8">
         <button
           type="button"

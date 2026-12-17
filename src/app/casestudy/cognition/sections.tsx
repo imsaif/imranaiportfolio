@@ -39,7 +39,7 @@ export function useRise() {
 export function Section({ index, title, children }: { index: string; title: string; children: ReactNode }) {
   const rise = useRise();
   return (
-    <motion.section {...rise} className="mx-auto w-full max-w-[820px] px-6 py-16 md:py-24">
+    <motion.section {...rise} className="mx-auto w-full max-w-[820px] px-6 pb-8 pt-16 md:pb-10 md:pt-24">
       <div className="mb-8 flex items-baseline gap-4">
         <span className="font-mono text-sm tabular-nums text-text-tertiary">{index}</span>
         <h2 className="text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[32px]">{title}</h2>
