@@ -281,12 +281,12 @@ const Panel = ({ project }: { project: Project }) => {
       </div>
 
       {project.figures?.length ? (
-        <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-border-secondary pt-8">
+        <dl className="mt-8 grid max-w-xl grid-cols-3 gap-6 border-t border-border-secondary pt-6">
           {project.figures.map(f => (
             <div key={f.label}>
               <dt className="sr-only">{f.label}</dt>
-              <dd className="text-3xl font-semibold tracking-tight text-text-primary md:text-4xl">{f.value}</dd>
-              <dd className="mt-1 text-sm text-text-secondary">{f.label}</dd>
+              <dd className="text-lg font-medium tracking-tight text-text-primary md:text-xl">{f.value}</dd>
+              <dd className="mt-0.5 text-[13px] text-text-tertiary">{f.label}</dd>
             </div>
           ))}
         </dl>
