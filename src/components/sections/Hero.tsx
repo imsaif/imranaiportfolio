@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import DraggableTile from './hero/DraggableTile';
 import DotPortrait from './hero/DotPortrait';
+import { ChalkTrail, IntroIcon, IntroReveal, usePluginIntro } from './hero/PluginIntro';
 
 // Each link opens the plugin's page in Claude, where it can be added.
 const PLUGINS = [
@@ -95,10 +96,12 @@ const TextType = ({
 const Hero = () => {
   // Plugin tiles can be dragged anywhere inside the hero.
   const heroRef = useRef<HTMLElement>(null);
+  const intro = usePluginIntro();
   const reduceMotion = useReducedMotion();
 
+  // overflow-x clip: the plugin icons fly in from past the screen edges.
   return (
-    <section ref={heroRef} className="relative w-full px-4 xs:px-5 sm:px-6 md:px-8">
+    <section ref={heroRef} style={{ overflowX: 'clip' }} className="relative w-full px-4 xs:px-5 sm:px-6 md:px-8">
       <div className="container mx-auto max-w-5xl">
         <div className="relative flex min-h-[calc(100vh-53px)] flex-col items-center justify-center text-center py-16">
               {/*
@@ -159,12 +162,18 @@ const Hero = () => {
                         href={p.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex h-full flex-col rounded-xl border border-gray-200 bg-white p-4 transition-[border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-[0_10px_24px_-12px_rgba(16,24,40,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        className="group relative flex h-full flex-col rounded-xl border border-gray-200 bg-white p-4 transition-[border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-[0_10px_24px_-12px_rgba(16,24,40,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       >
+                        {p.name === 'kalam' && <ChalkTrail phase={intro} />}
                         <span className="flex items-center gap-3">
-                          <Image src={p.icon} alt="" width={32} height={32} draggable={false} className="h-8 w-8 rounded-lg" />
-                          <span className="font-semibold text-text-primary">{p.name}</span>
+                          <IntroIcon name={p.name} phase={intro}>
+                            <Image src={p.icon} alt="" width={32} height={32} draggable={false} className="h-8 w-8 rounded-lg" />
+                          </IntroIcon>
+                          <IntroReveal name={p.name} phase={intro} className="font-semibold text-text-primary">
+                            {p.name}
+                          </IntroReveal>
                         </span>
+                        <IntroReveal name={p.name} phase={intro} className="flex flex-1 flex-col">
                         {'proof' in p && p.proof ? (
                           <span className="mt-2 w-fit rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-text-primary">{p.proof}</span>
                         ) : null}
@@ -173,6 +182,7 @@ const Hero = () => {
                           Get the plugin <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">&rarr;</span>
                           <span className="sr-only"> (opens in a new tab)</span>
                         </span>
+                        </IntroReveal>
                       </a>
                       )}
                     </DraggableTile>

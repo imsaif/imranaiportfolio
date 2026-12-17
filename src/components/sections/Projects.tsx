@@ -336,9 +336,10 @@ const Projects = () => {
   }, []);
 
   return (
-    // scroll-mt clears the sticky header, which otherwise covers the heading
+    // overflow-x clip: cards wait off to the side before flying in, and must
+    // not make the page scroll sideways. scroll-mt clears the sticky header, which otherwise covers the heading
     // when the hero cue jumps here.
-    <section id="work" className="relative w-full scroll-mt-20 px-4 pb-16 pt-10 xs:px-5 sm:px-6 md:pb-24">
+    <section id="work" style={{ overflowX: 'clip' }} className="relative w-full scroll-mt-20 px-4 pb-16 pt-10 xs:px-5 sm:px-6 md:pb-24">
       <StripHeading />
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 md:auto-rows-[minmax(15rem,auto)] md:grid-cols-6 md:gap-5">
         {projects.map((project, index) => {
