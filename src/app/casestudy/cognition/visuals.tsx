@@ -535,7 +535,12 @@ export function DeviceStrip({ groups }: { groups: StripGroup[] }) {
   }, []);
 
   const { scrollYProgress } = useScroll({ target: outer, offset: ['start start', 'end end'] });
-  const x = useTransform(scrollYProgress, (p) => -p * travel);
+  // Distance read live from the row, so a stale measurement can never leave the
+  // last screen short of the window.
+  const x = useTransform(scrollYProgress, (p) => {
+    const live = view.current && track.current ? track.current.scrollWidth - view.current.clientWidth : travel;
+    return -p * Math.max(live, 0);
+  });
 
   // Which set sits nearest the middle of the window.
   const pick = () => {
