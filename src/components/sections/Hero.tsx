@@ -109,14 +109,13 @@ const Hero = () => {
                 and the hero is white, so it sits on the page without a cutout.
               */}
               <motion.div
-                // Entrance is quick; the idle float is ambient, so it is allowed
-                // to be slow. Both are transform/opacity only, and reduced
-                // motion drops straight to the resting state.
-                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.96 }}
+                // A quick fade in, then the portrait holds still: only the eyes
+                // move. Reduced motion drops straight to the resting state.
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
                 animate={
                   reduceMotion
                     ? { opacity: 1 }
-                    : { opacity: 1, y: [0, -6, 0], scale: 1 }
+                    : { opacity: 1, scale: 1 }
                 }
                 transition={
                   reduceMotion
@@ -124,7 +123,6 @@ const Hero = () => {
                     : {
                         opacity: { duration: 0.45, ease: [0.23, 1, 0.32, 1] },
                         scale: { duration: 0.45, ease: [0.23, 1, 0.32, 1] },
-                        y: { duration: 5.5, ease: 'easeInOut', repeat: Infinity, delay: 0.45 },
                       }
                 }
                 className="mb-5 md:mb-6"
