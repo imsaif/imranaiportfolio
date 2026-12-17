@@ -4,8 +4,6 @@ import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
-import TerminalDemo from '@/components/ui/TerminalDemo';
-import TerminalPill from '@/components/ui/TerminalPill';
 
 import DraggableTile from './hero/DraggableTile';
 import DotPortrait from './hero/DotPortrait';
@@ -97,17 +95,12 @@ const TextType = ({
 const Hero = () => {
   // Plugin tiles can be dragged anywhere inside the hero.
   const heroRef = useRef<HTMLElement>(null);
-  const [showDemo, setShowDemo] = useState(false);
   const reduceMotion = useReducedMotion();
 
   return (
     <section ref={heroRef} className="relative w-full px-4 xs:px-5 sm:px-6 md:px-8">
       <div className="container mx-auto max-w-5xl">
         <div className="relative flex min-h-[calc(100vh-53px)] flex-col items-center justify-center text-center py-16">
-          {showDemo ? (
-            <TerminalDemo onClose={() => setShowDemo(false)} />
-          ) : (
-            <>
               {/*
                 Above the fold, so it is the likely LCP element: priority skips
                 the lazy-load wait. The source is a 1024px square with no alpha,
@@ -156,7 +149,7 @@ const Hero = () => {
               <div className="mt-8 md:mt-10 flex flex-col items-center">
                 {/* Listed in Claude's plugin directory as of 17 Dec 2026. Aiux is still in review, so it stays off. */}
                 <p className="text-base font-semibold text-text-primary">Live in Claude&rsquo;s plugin directory</p>
-                <ul className="mt-3 mb-8 grid w-full max-w-3xl grid-cols-1 gap-3 px-4 text-left sm:grid-cols-3">
+                <ul className="mt-3 mb-12 grid w-full max-w-3xl grid-cols-1 gap-3 px-4 text-left sm:grid-cols-3">
                   {PLUGINS.map(p => (
                     <DraggableTile key={p.name} bounds={heroRef}>
                       {onClickCapture => (
@@ -185,14 +178,13 @@ const Hero = () => {
                     </DraggableTile>
                   ))}
                 </ul>
-                <TerminalPill command="imran --work" onClick={() => setShowDemo(true)} />
               </div>
 
               {/*
                 The hero owns a full screen, so nothing below it peeks through.
                 This cue says there is more, and is a real link so keyboard and
                 screen-reader users get the same affordance. Arrow only: the
-                word "work" already appears in the hero command and the strip
+                word "work" already appears in the strip
                 heading just below, and three in a column read as a stutter. motion-safe keeps
                 it still for anyone who asked for reduced motion.
               */}
@@ -224,8 +216,6 @@ const Hero = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </a>
-            </>
-          )}
         </div>
       </div>
     </section>
