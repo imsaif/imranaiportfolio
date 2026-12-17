@@ -9,25 +9,25 @@ import TerminalPill from '@/components/ui/TerminalPill';
 
 import LivePortrait from './hero/LivePortrait';
 
-// Links go to each plugin's public repository until the directory listing links are in.
+// Each link opens the plugin's page in Claude, where it can be added.
 const PLUGINS = [
   {
     name: 'dwic',
     what: 'Audits a design system, then fixes what it finds with 50 design skills.',
     icon: '/images/logos/dwic-icon.svg',
-    href: 'https://github.com/imsaif/design-with-claude',
+    href: 'https://claude.ai/customize/plugins/id/2a816308-8cd9-4bee-948a-ed2d13277ec9%40anthropic-plugin-directory?via=directory',
   },
   {
     name: 'gist',
     what: 'Writes a .gist file so AI coding tools describe your product correctly.',
     icon: '/images/logos/llmsgist-icon.svg',
-    href: 'https://github.com/imsaif/gist',
+    href: 'https://claude.ai/customize/plugins/id/1eb57ce5-8e99-42c0-89bc-5d49157309f9%40anthropic-plugin-directory?via=directory',
   },
   {
     name: 'kalam',
     what: 'Short, phone-friendly teaching help for village teachers, in their own language.',
     icon: '/images/logos/kalam-chalk-2.svg',
-    href: 'https://github.com/imsaif/kalam',
+    href: 'https://claude.ai/customize/plugins/id/4428b4e9-d985-4cde-8103-a96f65bf1ccd%40anthropic-plugin-directory?via=directory',
   },
 ];
 
