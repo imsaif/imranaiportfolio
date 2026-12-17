@@ -24,7 +24,7 @@ export default function CognitionCaseStudy() {
     <main className="bg-white pb-8 pt-28 md:pt-32">
       {/* ---------- Opening ---------- */}
       <header className="mx-auto w-full max-w-[820px] px-6">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-gray-500">Cognition &middot; NewGlobe</p>
+        <p className="text-sm font-medium text-gray-600">Cognition &middot; NewGlobe</p>
         <h1 className="mt-5 text-[40px] font-bold leading-[1.05] tracking-[-0.03em] text-text-primary md:text-[56px]">
           A quiet interface for asking hard questions.
         </h1>
@@ -57,7 +57,7 @@ export default function CognitionCaseStudy() {
       <dl className="mx-auto mt-14 grid w-full max-w-6xl grid-cols-2 gap-x-14 gap-y-10 border-t border-gray-200 px-6 pt-10 sm:grid-cols-4">
         {META.map(({ label, value }) => (
           <div key={label}>
-            <dt className="font-mono text-[12px] uppercase tracking-wider text-text-tertiary">{label}</dt>
+            <dt className="text-sm text-gray-600">{label}</dt>
             <dd className="mt-2 text-[17px] font-medium leading-[1.45] tracking-[-0.01em] text-text-primary md:text-[18px]">
               {value}
             </dd>
@@ -431,31 +431,30 @@ export default function CognitionCaseStudy() {
       {/* The same opening screen drawn at three of the sizes it was designed for. The Figma annotations beside each set the rules: 48dp minimum targets, 52 to 56dp on primary actions at the larger sizes for arm's-length use. */}
       <StagedTwoUp
         variant="bare"
-        outline={false}
         size="full"
         sizes="(max-width: 640px) 100vw, 340px"
         caption="Every screen was drawn from a 360 pixel budget Android phone up to an iPad, with notes beside each size. Tablets get larger touch targets than phones because they are used at arm's length, and the install hint on iPad reads Share, then Add to Home Screen, because iOS has no install button."
         items={[
           {
-            src: '/images/casestudy/cognition/device-360.png',
+            src: '/images/casestudy/cognition/screen-360.png',
             alt: 'The opening screen at 360 by 800, a budget Android phone',
             label: '360 × 800 budget Android',
-            width: 436,
-            height: 876,
+            width: 360,
+            height: 800,
           },
           {
-            src: '/images/casestudy/cognition/device-600.png',
+            src: '/images/casestudy/cognition/screen-600.png',
             alt: 'The opening screen at 600 by 960, a small Android tablet',
             label: '600 × 960 Android tablet',
-            width: 676,
-            height: 1036,
+            width: 600,
+            height: 960,
           },
           {
-            src: '/images/casestudy/cognition/device-820.png',
+            src: '/images/casestudy/cognition/screen-820.png',
             alt: 'The opening screen at 820 by 1180, an iPad, with an install hint above the composer',
             label: '820 × 1180 iPad',
-            width: 896,
-            height: 1256,
+            width: 820,
+            height: 1180,
           },
         ]}
       />
@@ -602,14 +601,14 @@ export default function CognitionCaseStudy() {
         caption="The feedback control that carried the first release. Hovering names it, so nobody has to guess what a thumb means, and a marked answer stays marked so the reviewer can see what they already flagged."
         items={[
           {
-            src: '/images/casestudy/cognition/feedback-hover.png',
+            src: '/images/casestudy/cognition/feedback-hover-line.png',
             alt: 'A chart answer with the thumbs-up control showing a Good response label',
             label: 'Hover: the control says what it does',
             width: 1170,
             height: 114,
           },
           {
-            src: '/images/casestudy/cognition/feedback-marked.png',
+            src: '/images/casestudy/cognition/feedback-marked-line.png',
             alt: 'The same answer with the thumbs-down filled in red',
             label: 'Marked: the flag stays visible',
             width: 1170,
@@ -660,7 +659,7 @@ export default function CognitionCaseStudy() {
       </Section>
 
       <div className="mx-auto w-full max-w-[820px] px-6 pb-8">
-        <p className="border-t border-gray-200 pt-8 text-sm leading-relaxed text-gray-500">
+        <p className="border-t border-gray-200 pt-8 text-base leading-relaxed text-gray-600">
           Every figure in these screens is synthetic, and the screens are the design files rather than a running
           build. The partner data behind them is not mine to publish.
         </p>

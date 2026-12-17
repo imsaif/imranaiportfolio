@@ -48,8 +48,8 @@ const FRAME_HOVER =
   'transition-shadow duration-300 group-hover:shadow-[0_2px_4px_rgba(16,24,40,0.05),0_16px_36px_-6px_rgba(16,24,40,0.12),0_36px_72px_-16px_rgba(16,24,40,0.10)]';
 const SCREEN = 'overflow-hidden rounded-[6px] bg-white';
 
-const CAPTION = 'mx-auto mt-4 max-w-2xl px-6 text-center text-sm text-gray-500';
-const LABEL = 'mt-3 font-mono text-[11px] uppercase tracking-wider text-text-tertiary';
+const CAPTION = 'mx-auto mt-4 max-w-2xl px-6 text-center text-base leading-relaxed text-gray-600';
+const LABEL = 'mt-3 text-sm text-gray-600';
 
 type Size = 'narrow' | 'inset' | 'default' | 'wide' | 'full';
 
