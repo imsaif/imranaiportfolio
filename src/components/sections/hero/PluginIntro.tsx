@@ -18,6 +18,9 @@ export type IntroPhase = 'pending' | 'run' | 'done';
 
 const SEEN_KEY = 'plugin-intro-seen';
 
+/** Stretches every timing below. 1 = the first, quicker cut. */
+const PACE = 1.6;
+
 export const usePluginIntro = (): IntroPhase => {
   const [phase, setPhase] = useState<IntroPhase>('pending');
 
@@ -44,7 +47,7 @@ export const usePluginIntro = (): IntroPhase => {
       }
       setPhase('done');
     };
-    const timer = window.setTimeout(finish, 3200);
+    const timer = window.setTimeout(finish, 3200 * PACE);
     const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
     events.forEach(e => window.addEventListener(e, finish, { once: true, passive: true }));
     return () => {
@@ -67,8 +70,8 @@ const ACTS: Record<string, Act> = {
       y: [0, 0, -10, 0, -6, 0, 0],
       rotate: [0, 0, -16, 14, -10, 6, 0],
     },
-    iconT: { duration: 1.15, delay: 0.15, times: [0, 0.38, 0.52, 0.64, 0.76, 0.88, 1], ease: 'easeOut' },
-    reveal: 1.05,
+    iconT: { duration: 1.15 * PACE, delay: 0.15 * PACE, times: [0, 0.38, 0.52, 0.64, 0.76, 0.88, 1], ease: 'easeOut' },
+    reveal: 1.05 * PACE,
   },
   gist: {
     // Comes in from the right chomping: the squash is its mouth working.
@@ -78,8 +81,8 @@ const ACTS: Record<string, Act> = {
       scaleY: [1, 0.72, 1, 0.72, 1, 0.8, 1],
       scaleX: [1, 1.12, 1, 1.12, 1, 1.08, 1],
     },
-    iconT: { duration: 1.1, delay: 0.75, times: [0, 0.18, 0.36, 0.54, 0.72, 0.86, 1], ease: 'linear' },
-    reveal: 1.6,
+    iconT: { duration: 1.1 * PACE, delay: 0.75 * PACE, times: [0, 0.18, 0.36, 0.54, 0.72, 0.86, 1], ease: 'linear' },
+    reveal: 1.6 * PACE,
   },
   kalam: {
     // Zigzags across the card as if writing, then settles in its slot.
@@ -89,8 +92,8 @@ const ACTS: Record<string, Act> = {
       y: [70, 54, 44, 34, 26, 14, 0],
       rotate: [0, -12, 10, -12, 10, -6, 0],
     },
-    iconT: { duration: 1.0, delay: 1.25, times: [0, 0.16, 0.32, 0.48, 0.64, 0.82, 1], ease: 'easeInOut' },
-    reveal: 2.05,
+    iconT: { duration: 1.0 * PACE, delay: 1.25 * PACE, times: [0, 0.16, 0.32, 0.48, 0.64, 0.82, 1], ease: 'easeInOut' },
+    reveal: 2.05 * PACE,
   },
 };
 
@@ -133,7 +136,7 @@ export const IntroReveal = ({
       className={className}
       initial={{ opacity: 0, y: 6 }}
       animate={phase === 'pending' ? { opacity: 0, y: 6 } : { opacity: 1, y: 0 }}
-      transition={phase === 'run' && act ? { duration: 0.35, delay: act.reveal, ease: [0.23, 1, 0.32, 1] } : INSTANT}
+      transition={phase === 'run' && act ? { duration: 0.35 * PACE, delay: act.reveal, ease: [0.23, 1, 0.32, 1] } : INSTANT}
     >
       {children}
     </motion.span>
@@ -155,7 +158,7 @@ export const ChalkTrail = ({ phase }: { phase: IntroPhase }) => {
         strokeDasharray="2 3"
         initial={{ pathLength: 0, opacity: 0.9 }}
         animate={{ pathLength: [0, 1, 1], opacity: [0.9, 0.9, 0] }}
-        transition={{ duration: 1.5, delay: 1.25, times: [0, 0.66, 1] }}
+        transition={{ duration: 1.5 * PACE, delay: 1.25 * PACE, times: [0, 0.66, 1] }}
       />
     </svg>
   );
