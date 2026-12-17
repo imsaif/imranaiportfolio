@@ -2,11 +2,12 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import TerminalDemo from '@/components/ui/TerminalDemo';
 import TerminalPill from '@/components/ui/TerminalPill';
 
+import DraggableTile from './hero/DraggableTile';
 import LivePortrait from './hero/LivePortrait';
 
 // Each link opens the plugin's page in Claude, where it can be added.
@@ -94,11 +95,13 @@ const TextType = ({
 };
 
 const Hero = () => {
+  // Plugin tiles can be dragged anywhere inside the hero.
+  const heroRef = useRef<HTMLElement>(null);
   const [showDemo, setShowDemo] = useState(false);
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="relative w-full px-4 xs:px-5 sm:px-6 md:px-8">
+    <section ref={heroRef} className="relative w-full px-4 xs:px-5 sm:px-6 md:px-8">
       <div className="container mx-auto max-w-5xl">
         <div className="relative flex min-h-[calc(100vh-53px)] flex-col items-center justify-center text-center py-16">
           {showDemo ? (
@@ -155,15 +158,18 @@ const Hero = () => {
                 <p className="text-sm text-text-secondary">Live in Claude&rsquo;s plugin directory</p>
                 <ul className="mt-3 mb-8 grid w-full max-w-3xl grid-cols-1 gap-3 px-4 text-left sm:grid-cols-3">
                   {PLUGINS.map(p => (
-                    <li key={p.name}>
-                      <a
+                    <DraggableTile key={p.name} bounds={heroRef}>
+                      {onClickCapture => (
+                        <a
+                        onClickCapture={onClickCapture}
+                        draggable={false}
                         href={p.href}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group flex h-full flex-col rounded-xl border border-gray-200 bg-white p-4 transition-[border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-[0_10px_24px_-12px_rgba(16,24,40,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       >
                         <span className="flex items-center gap-3">
-                          <Image src={p.icon} alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
+                          <Image src={p.icon} alt="" width={32} height={32} draggable={false} className="h-8 w-8 rounded-lg" />
                           <span className="font-semibold text-text-primary">{p.name}</span>
                         </span>
                         {'proof' in p && p.proof ? (
@@ -175,7 +181,8 @@ const Hero = () => {
                           <span className="sr-only"> (opens in a new tab)</span>
                         </span>
                       </a>
-                    </li>
+                      )}
+                    </DraggableTile>
                   ))}
                 </ul>
                 <TerminalPill command="imran --work" onClick={() => setShowDemo(true)} />
