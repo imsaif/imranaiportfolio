@@ -293,7 +293,7 @@ export const projects: Project[] = [
       { label: 'GitHub', href: 'https://github.com/imsaif' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/imsaif/' },
       { label: 'Medium', href: 'https://medium.com/@imsaif' },
-      { label: 'Daily AI UX newsletter', href: 'https://www.aiuxdesign.guide/news' },
+      { label: 'Join my daily newsletter', href: 'https://www.aiuxdesign.guide/news' },
     ],
     logo: { type: 'icon', name: 'mail' },
     tagline: 'CONTACT',
