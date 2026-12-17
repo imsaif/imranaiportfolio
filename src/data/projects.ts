@@ -33,6 +33,8 @@ export interface Project {
   decisionsUrl?: string;
   /** Short factual number shown as a label on the card. Omit when there isn't one worth showing. */
   statLabel?: string;
+  /** Role and team, as the case study states them. One quiet line under the description. */
+  role?: string;
   /** Scale at a glance: large figures along the foot of a big card. Published facts only. */
   figures?: { value: string; label: string }[];
   /** Tools that cite this product, shown as small marks under the stat label. */
@@ -96,6 +98,8 @@ export const projects: Project[] = [
     ctaLabel: 'Visit site',
     tagline: 'AI PRODUCT DESIGN, CONVERSATIONAL UX',
     statLabel: 'Unveiled at the Education World Forum, London 2026',
+    // Role and team exactly as the case study's facts table gives them.
+    role: 'Design lead, with a product director, solution architect and engineers',
     // Same figures as the case study's opening paragraph.
     figures: [
       { value: '222', label: 'schools' },

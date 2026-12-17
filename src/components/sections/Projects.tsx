@@ -194,6 +194,9 @@ const Panel = ({ project }: { project: Project }) => {
           {project.description}
         </p>
       )}
+      {project.role && (
+        <p className="mt-3 text-sm text-text-tertiary">{project.role}</p>
+      )}
 
       <div className="mt-5 flex-grow sm:mt-7">
         {detail?.problem && (
