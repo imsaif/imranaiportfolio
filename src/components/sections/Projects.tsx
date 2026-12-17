@@ -326,7 +326,7 @@ const Projects = () => {
 
   return (
     // overflow-x clip: nothing in the cards may ever make the page scroll
-    // not make the page scroll sideways. scroll-mt clears the sticky header, which otherwise covers the heading
+    // sideways. scroll-mt clears the sticky header, which otherwise covers the heading
     // when the hero cue jumps here.
     <section id="work" style={{ overflowX: 'clip' }} className="relative w-full scroll-mt-20 px-4 pb-16 pt-10 xs:px-5 sm:px-6 md:pb-24">
       <StripHeading />
