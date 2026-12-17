@@ -146,7 +146,7 @@ const Hero = () => {
                   text={['audit tools', 'MCP servers', 'design systems']}
                   typingSpeed={90}
                   pauseDuration={1800}
-                  className="block text-3xl xs:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15] text-gray-400 min-h-[1.15em]"
+                  className="mt-5 md:mt-6 block text-lg md:text-2xl font-semibold uppercase tracking-[0.12em] text-gray-400 min-h-[1.5em]"
                 />
               </h1>
               <div className="mt-8 md:mt-10 flex flex-col items-center">
