@@ -141,23 +141,22 @@ const PrimaryLink = ({ project }: { project: Project }) => {
 const Panel = ({ project }: { project: Project }) => {
   const detail = project.detail;
   /**
-   * Record where the pointer crossed the edge, as a percentage of the card, so
-   * the fill can bloom from that point. Set on enter only: re-setting it on
-   * every move would drag the circle's centre around mid-transition.
+   * Track the pointer inside the card so a soft spotlight can sit under it.
+   * Written straight to CSS variables, so moving the light never re-renders.
    */
-  const markEntryPoint = (event: React.PointerEvent<HTMLElement>) => {
+  const trackPointer = (event: React.PointerEvent<HTMLElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty('--mx', `${((event.clientX - box.left) / box.width) * 100}%`);
-    event.currentTarget.style.setProperty('--my', `${((event.clientY - box.top) / box.height) * 100}%`);
+    event.currentTarget.style.setProperty('--mx', `${event.clientX - box.left}px`);
+    event.currentTarget.style.setProperty('--my', `${event.clientY - box.top}px`);
   };
 
   return (
     <article
-      onPointerEnter={markEntryPoint}
-      onPointerLeave={markEntryPoint}
+      onPointerEnter={trackPointer}
+      onPointerMove={trackPointer}
       className="group relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-border-secondary bg-background-grain p-5 transition-colors duration-200 sm:p-8 [@media(hover:hover)]:hover:border-text-tertiary md:p-10"
     >
-      <span aria-hidden="true" className="cursor-fill pointer-events-none -z-10 bg-background-primary" />
+      <span aria-hidden="true" className="card-spotlight pointer-events-none -z-10" />
       <div className="flex items-start gap-3">
         <PanelIcon project={project} />
         <h3 className="text-xl font-semibold leading-snug tracking-tight text-text-primary md:text-2xl">{project.title}</h3>
