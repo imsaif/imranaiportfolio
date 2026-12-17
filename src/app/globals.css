@@ -910,3 +910,17 @@ p {
   does not chase the cursor around the card while it expands.
 */
 
+/* Homepage work cards: a faint navy glow that follows the pointer on the white
+   card and fades out on leave. Opacity only, so nothing grows or drains. */
+.card-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(22, 32, 54, 0.07), transparent 70%);
+  opacity: 0;
+  transition: opacity 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) {
+  .group:hover .card-spotlight {
+    opacity: 1;
+  }
+}
