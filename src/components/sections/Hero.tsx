@@ -177,7 +177,7 @@ const Hero = () => {
                         ) : null}
                         <span className="mt-2 text-sm leading-snug text-text-secondary">{p.what}</span>
                         <span className="mt-auto pt-3 text-sm font-medium text-text-primary">
-                          Add to Claude <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                          Get the plugin <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">&rarr;</span>
                           <span className="sr-only"> (opens in a new tab)</span>
                         </span>
                       </a>
