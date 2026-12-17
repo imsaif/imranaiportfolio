@@ -1,11 +1,18 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
 import TerminalDemo from '@/components/ui/TerminalDemo';
 import TerminalPill from '@/components/ui/TerminalPill';
+
+import LivePortrait from './hero/LivePortrait';
+
+const PLUGINS = [
+  { name: 'Design With Claude', href: 'https://github.com/imsaif/design-with-claude' },
+  { name: 'gist-design', href: 'https://github.com/imsaif/gist' },
+  { name: 'Kalam', href: 'https://github.com/imsaif/kalam' },
+];
 
 interface TextTypeProps {
   text: string[];
@@ -106,14 +113,8 @@ const Hero = () => {
                 {...(reduceMotion ? {} : { whileHover: { scale: 1.05, rotate: -1.5 } })}
                 className="mb-8 md:mb-10"
               >
-                <Image
-                  src="/images/profile/imranlineart.png"
-                  alt="Line drawing of Imran Mohammed"
-                  width={160}
-                  height={160}
-                  priority
-                  className="h-28 w-28 md:h-36 md:w-36"
-                />
+                {/* Eyes follow the pointer; the head turns slightly towards it. */}
+                <LivePortrait className="h-36 w-28 md:h-56 md:w-[174px]" />
               </motion.div>
               <h1
                 className="tracking-tight leading-[1.6] max-w-4xl"
@@ -135,6 +136,24 @@ const Hero = () => {
               </h1>
               <div className="mt-14 md:mt-20 flex flex-col items-center">
                 <TerminalPill command="imran --work" onClick={() => setShowDemo(true)} />
+                {/* Listed in Claude's plugin directory as of 17 Dec 2026. Aiux is still in review, so it stays off. */}
+                <p className="mt-8 text-sm text-text-secondary">
+                  Live in Claude&rsquo;s plugin directory:{' '}
+                  {PLUGINS.map((p, i) => (
+                    <span key={p.name}>
+                      {i > 0 ? ', ' : ''}
+                      <a
+                        href={p.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-text-primary underline decoration-gray-300 underline-offset-4 transition-colors hover:decoration-current"
+                      >
+                        {p.name}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </span>
+                  ))}
+                </p>
               </div>
 
               {/*
