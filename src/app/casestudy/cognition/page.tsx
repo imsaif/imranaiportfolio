@@ -235,7 +235,7 @@ export default function CognitionCaseStudy() {
       {/* Before and after, from the build itself. The early answer is a real UAT capture with test data; the error state is the design that replaced it. */}
       <StagedTwoUp
         variant="bare"
-        stacked
+        size="full"
         caption="An early build ran its own debugging in front of the reader: failed queries, retries and the name of the database, all inside the thought trace. The designed version says something went wrong and offers the same question again."
         items={[
           {
@@ -481,7 +481,7 @@ export default function CognitionCaseStudy() {
       {/* Two of the smaller sizes in use: typing on a phone, and the install prompt on a tablet. */}
       <StagedTwoUp
         variant="bare"
-        size="inset"
+        size="full"
         sizes="(max-width: 640px) 100vw, 400px"
         caption="On a phone, a question typed with the keyboard up: the suggestions and the composer stay above it. On a tablet, the install prompt sits above the composer instead of covering the conversation."
         items={[

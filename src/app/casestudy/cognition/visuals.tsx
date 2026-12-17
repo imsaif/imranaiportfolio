@@ -429,7 +429,7 @@ export function StagedTwoUp({
               // near-identical aspect), so filling the width is what makes them
               // the same apparent size. Scaling them by their source widths
               // would preserve the capture difference, not cancel it.
-              <div key={item.src} className="flex min-w-0 flex-col">
+              <div key={item.src} className={`flex min-w-0 flex-col ${variant === 'bare' ? 'w-fit max-w-full justify-self-center' : ''}`}>
                 {body}
                 <p className={`${LABEL} mt-auto pt-3`}>{item.label}</p>
               </div>
@@ -476,7 +476,7 @@ export function FileWindow({
           type="button"
           onClick={() => setOpen(0)}
           aria-label={alt}
-          className="mx-auto block w-full max-w-6xl cursor-zoom-in"
+          className="mx-auto block w-full cursor-zoom-in"
         >
           <div
             ref={ref}
@@ -484,7 +484,7 @@ export function FileWindow({
             style={{ aspectRatio: '16 / 9' }}
           >
             <motion.div style={reduce ? {} : { y }} className="absolute inset-x-0 top-0">
-              <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 1200px) 100vw, 1152px" className="h-auto w-full" />
+              <Image src={src} alt={alt} width={width} height={height} sizes="100vw" className="h-auto w-full" />
             </motion.div>
           </div>
         </button>
