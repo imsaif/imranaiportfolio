@@ -11,12 +11,10 @@ import { useEffect, useState, type ReactNode } from 'react';
  *   kalam scribbles into place.
  * They overlap rather than queue, so the whole thing is about 2.5 seconds.
  *
- * Once per visit: coming back shows the cards filled. Any scroll, click or key
- * finishes it at once, and reduced motion skips it entirely.
+ * Plays on every load. Any scroll, click or key finishes it at once, and
+ * reduced motion skips it entirely.
  */
 export type IntroPhase = 'pending' | 'run' | 'done';
-
-const SEEN_KEY = 'plugin-intro-seen';
 
 /** Stretches every timing below. 1 = the first, quicker cut. */
 const PACE = 1.6;
@@ -26,27 +24,12 @@ export const usePluginIntro = (): IntroPhase => {
 
   useEffect(() => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SEEN_KEY) === '1';
-    } catch {
-      // Storage blocked: play it, nothing else depends on this.
-    }
-    if (still || seen) {
+    if (still) {
       setPhase('done');
       return;
     }
     setPhase('run');
-    // Marked seen only once it has played or been cut short. Marking it up
-    // front let React's development double-run skip straight to the end.
-    const finish = () => {
-      try {
-        sessionStorage.setItem(SEEN_KEY, '1');
-      } catch {
-        // Storage blocked: it simply plays again next time.
-      }
-      setPhase('done');
-    };
+    const finish = () => setPhase('done');
     const timer = window.setTimeout(finish, 3200 * PACE);
     const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
     events.forEach(e => window.addEventListener(e, finish, { once: true, passive: true }));
