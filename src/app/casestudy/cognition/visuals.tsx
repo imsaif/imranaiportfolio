@@ -365,7 +365,9 @@ export function StagedTwoUp({
                 <div className={variant === 'bare' ? '' : `${FRAME} ${zoom ? FRAME_HOVER : ''}`}>
                   <div
                     className={`${variant === 'bare' ? (outline ? 'overflow-hidden rounded-[6px] border border-gray-200' : 'overflow-hidden rounded-[6px]') : SCREEN} ${aspect ? 'relative' : ''}`}
-                    style={aspect ? { aspectRatio: aspect } : undefined}
+                    // Bare crops never grow past their own pixel width: stretched, a 1x
+                    // export goes soft and grey on a sharp screen.
+                    style={aspect ? { aspectRatio: aspect } : variant === 'bare' ? { maxWidth: item.width } : undefined}
                   >
                     {aspect ? (
                       <Image

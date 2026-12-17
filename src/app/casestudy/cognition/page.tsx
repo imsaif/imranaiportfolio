@@ -605,15 +605,15 @@ export default function CognitionCaseStudy() {
             src: '/images/casestudy/cognition/feedback-hover.png',
             alt: 'A chart answer with the thumbs-up control showing a Good response label',
             label: 'Hover: the control says what it does',
-            width: 1240,
-            height: 420,
+            width: 1170,
+            height: 114,
           },
           {
             src: '/images/casestudy/cognition/feedback-marked.png',
             alt: 'The same answer with the thumbs-down filled in red',
             label: 'Marked: the flag stays visible',
-            width: 1240,
-            height: 420,
+            width: 1170,
+            height: 114,
           },
         ]}
       />
