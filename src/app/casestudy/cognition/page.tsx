@@ -1,7 +1,7 @@
 'use client';
 
 import { Pull, Readers, Section, Shipped, Steps } from './sections';
-import { FileWindow, ScrollStrip, StagedEmbed, StagedTwoUp } from './visuals';
+import { DeviceStrip, FileWindow, StagedEmbed, StagedTwoUp } from './visuals';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 
@@ -413,13 +413,16 @@ export default function CognitionCaseStudy() {
         </p>
       </Section>
 
-      {/* These three exports carry their own tablet bodies, so they sit straight on
-          the stage. A white card behind them would be a frame around a frame. All
-          three are the same size, so nothing needs forcing to make the row align. */}
-      <ScrollStrip
-        framed={false}
-        caption="The whole reason it is a PWA. These officials work from Android tablets, where an app means an icon on the home screen rather than a URL in a browser. Below tablet width the sidebar stops being a rail and becomes a drawer."
-        items={[
+      {/* One pinned strip for every device screen. The page holds while the row
+          scrolls sideways, and the caption follows whichever set is in view. The
+          PWA tablet exports draw their own bodies; the rest get a drawn bezel. */}
+      <DeviceStrip
+        groups={[
+          {
+            frame: 'none',
+            caption:
+              "The whole reason it is a PWA. These officials work from Android tablets, where an app means an icon on the home screen rather than a URL in a browser. Below tablet width the sidebar stops being a rail and becomes a drawer.",
+            items: [
           {
             src: '/images/casestudy/cognition/tablet-install-prompt.png',
             alt: 'Cognition on a tablet in portrait, with an Install Cognition prompt above the composer',
@@ -441,13 +444,13 @@ export default function CognitionCaseStudy() {
             width: 1200,
             height: 1848,
           },
-        ]}
-      />
-
-      {/* The same opening screen drawn at three of the sizes it was designed for. The Figma annotations beside each set the rules: 48dp minimum targets, 52 to 56dp on primary actions at the larger sizes for arm's-length use. */}
-      <ScrollStrip
-        caption="Every screen was drawn from a 360 pixel budget Android phone up to an iPad, with notes beside each size. Tablets get larger touch targets than phones because they are used at arm's length, and the install hint on iPad reads Share, then Add to Home Screen, because iOS has no install button."
-        items={[
+            ],
+          },
+          {
+            frame: 'device',
+            caption:
+              "Every screen was drawn from a 360 pixel budget Android phone up to an iPad, with notes beside each size. Tablets get larger touch targets than phones because they are used at arm's length, and the install hint on iPad reads Share, then Add to Home Screen, because iOS has no install button.",
+            items: [
           {
             src: '/images/casestudy/cognition/screen-360.png',
             alt: 'The opening screen at 360 by 800, a budget Android phone',
@@ -469,13 +472,13 @@ export default function CognitionCaseStudy() {
             width: 820,
             height: 1180,
           },
-        ]}
-      />
-
-      {/* Two of the smaller sizes in use: typing on a phone, and the install prompt on a tablet. */}
-      <ScrollStrip
-        caption="On a phone, a question typed with the keyboard up: the suggestions and the composer stay above it. On a tablet, the install prompt sits above the composer instead of covering the conversation."
-        items={[
+            ],
+          },
+          {
+            frame: 'device',
+            caption:
+              "On a phone, a question typed with the keyboard up: the suggestions and the composer stay above it. On a tablet, the install prompt sits above the composer instead of covering the conversation.",
+            items: [
           {
             src: '/images/casestudy/cognition/phone-typing.png',
             alt: 'The opening screen on a phone with the keyboard open and a question typed into the composer',
@@ -489,6 +492,8 @@ export default function CognitionCaseStudy() {
             label: 'Tablet, install prompt',
             width: 519,
             height: 831,
+          },
+            ],
           },
         ]}
       />

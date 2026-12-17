@@ -496,93 +496,124 @@ export function FileWindow({
 }
 
 /**
- * A row of screens that runs edge to edge and drifts sideways as the page
- * scrolls past it. Every screen keeps a fixed display height, chosen so it is
- * never drawn larger than its own pixels, so the row can fill a wide screen
- * without anything going soft. With reduced motion the row sits still and
- * scrolls sideways by hand instead.
+ * Every device screen in one row. On a wide screen the section pins while the
+ * reader scrolls, the row travels sideways underneath, and the caption swaps
+ * to the set nearest the centre. Screens keep one height and are never drawn
+ * larger than their own pixels. With reduced motion, or on a phone, nothing
+ * pins: the row scrolls sideways by hand and the caption still follows.
  */
-export function ScrollStrip({
-  items,
-  caption,
-  framed = true,
-}: {
-  items: Item[];
-  caption: string;
-  /** Card behind each screen. Off for exports that draw their own device body. */
-  framed?: boolean;
-}) {
+type StripGroup = { frame: 'device' | 'none'; caption: string; items: Item[] };
+
+export function DeviceStrip({ groups }: { groups: StripGroup[] }) {
   const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
+  const outer = useRef<HTMLDivElement>(null);
+  const view = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const [overflow, setOverflow] = useState(0);
+  const [travel, setTravel] = useState(0);
+  const [wide, setWide] = useState(false);
+  const [active, setActive] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
-  const images: LightboxImage[] = items.map(({ src, alt, width, height }) => ({ src, alt, width, height }));
+
+  const flat = groups.flatMap((g, gi) => g.items.map((item) => ({ ...item, frame: g.frame, gi })));
+  const images: LightboxImage[] = flat.map(({ src, alt, width, height }) => ({ src, alt, width, height }));
+  const pinned = wide && !reduce;
 
   useEffect(() => {
     const measure = () => {
-      if (!ref.current || !track.current) return;
-      setOverflow(track.current.scrollWidth - ref.current.clientWidth);
+      setWide(window.matchMedia('(min-width: 768px)').matches);
+      if (view.current && track.current) setTravel(Math.max(track.current.scrollWidth - view.current.clientWidth, 0));
     };
     measure();
+    // Screens change height once the section pins, so watch the row itself.
+    const ro = new ResizeObserver(measure);
+    if (track.current) ro.observe(track.current);
     window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
   }, []);
 
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  // Centred at mid-scroll. A row that already fits still drifts a little, so
-  // every strip moves the same way; one that overflows travels its full excess.
-  const travel = Math.max(overflow, 0) + 240;
-  // A row that fits is already centred by its auto margins; one that overflows starts centred.
-  const centre = -Math.max(overflow, 0) / 2;
-  const x = useTransform(scrollYProgress, [0, 1], [centre + travel / 2, centre - travel / 2]);
+  const { scrollYProgress } = useScroll({ target: outer, offset: ['start start', 'end end'] });
+  const x = useTransform(scrollYProgress, (p) => -p * travel);
+
+  // Which set sits nearest the middle of the window.
+  const pick = () => {
+    if (!view.current || !track.current) return;
+    const mid = view.current.getBoundingClientRect().left + view.current.clientWidth / 2;
+    let best = 0;
+    let dist = Infinity;
+    track.current.querySelectorAll<HTMLElement>('[data-gi]').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const d = Math.abs(r.left + r.width / 2 - mid);
+      if (d < dist) {
+        dist = d;
+        best = Number(el.dataset.gi);
+      }
+    });
+    setActive(best);
+  };
+  // Read positions on the next frame, after the row has moved.
+  useEffect(() => scrollYProgress.on('change', () => requestAnimationFrame(pick)), [scrollYProgress, travel]);
 
   return (
-    <figure className="w-full pb-10 pt-4">
-      <div ref={ref} className={`flex ${reduce ? 'overflow-x-auto' : 'overflow-hidden'}`}>
-        <motion.div
-          ref={track}
-          style={reduce ? {} : { x }}
-          className="mx-auto flex w-max shrink-0 items-start gap-8 px-6 py-6 md:gap-12"
-        >
-          {items.map((item, i) => (
-            <div key={item.src} className="flex shrink-0 flex-col">
-              <button
-                type="button"
-                onClick={() => setOpen(i)}
-                aria-label={item.alt}
-                className={`group block cursor-zoom-in ${framed ? CARD : ''}`}
-              >
-                {item.tag ? (
-                  <span className="mb-3 block w-fit rounded-full bg-gray-100 px-2.5 py-0.5 text-[13px] font-medium text-gray-700">
-                    {item.tag}
-                  </span>
-                ) : null}
-                <div
-                  className="overflow-hidden rounded-[6px]"
-                  // Fixed height across the row, never taller than the screen's own pixels.
-                  style={{
-                    height: `min(${item.height}px, clamp(340px, 62vh, 620px))`,
-                    aspectRatio: `${item.width} / ${item.height}`,
-                  }}
-                >
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    width={item.width}
-                    height={item.height}
-                    sizes="400px"
-                    className="h-full w-full object-contain"
-                  />
+    <div ref={outer} className="relative w-full" style={pinned ? { height: `calc(100vh + ${travel}px)` } : undefined}>
+      <figure className={pinned ? 'sticky top-0 flex h-screen flex-col justify-center pt-16' : 'pb-10 pt-4'}>
+        <div ref={view} onScroll={pick} className={pinned ? 'overflow-hidden' : 'overflow-x-auto'}>
+          <motion.div
+            ref={track}
+            style={pinned ? { x } : {}}
+            className="flex w-max items-end gap-10 px-6 py-4 md:gap-14 md:px-[12vw]"
+          >
+            {flat.map((item, i) => {
+              const h = `min(${item.height}px, ${pinned ? 'calc(100vh - 300px)' : '520px'})`;
+              return (
+                <div key={item.src} data-gi={item.gi} className="flex shrink-0 flex-col">
+                  <button
+                    type="button"
+                    onClick={() => setOpen(i)}
+                    aria-label={item.alt}
+                    className={`block cursor-zoom-in ${
+                      item.frame === 'device'
+                        ? 'rounded-[30px] bg-gray-900 p-[9px] shadow-[0_18px_40px_-12px_rgba(16,24,40,0.35)]'
+                        : ''
+                    }`}
+                  >
+                    <div
+                      className={item.frame === 'device' ? 'overflow-hidden rounded-[22px] bg-white' : ''}
+                      style={{ height: h, aspectRatio: `${item.width} / ${item.height}` }}
+                    >
+                      <Image
+                        src={item.src}
+                        alt={item.alt}
+                        width={item.width}
+                        height={item.height}
+                        sizes="420px"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </div>
+                  </button>
+                  <p className={LABEL}>{item.label}</p>
                 </div>
-              </button>
-              <p className={LABEL}>{item.label}</p>
-            </div>
+              );
+            })}
+          </motion.div>
+        </div>
+        <div className="mx-auto mt-4 grid max-w-2xl px-6" aria-live="polite">
+          {groups.map((g, gi) => (
+            <figcaption
+              key={gi}
+              aria-hidden={gi !== active}
+              className={`col-start-1 row-start-1 text-center text-base leading-relaxed text-gray-600 transition-opacity duration-300 ${
+                gi === active ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              {g.caption}
+            </figcaption>
           ))}
-        </motion.div>
-      </div>
-      <figcaption className={CAPTION}>{caption}</figcaption>
+        </div>
+      </figure>
       <Lightbox images={images} index={open} onClose={() => setOpen(null)} onNavigate={setOpen} />
-    </figure>
+    </div>
   );
 }
