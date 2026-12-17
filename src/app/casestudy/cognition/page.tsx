@@ -577,24 +577,26 @@ export default function CognitionCaseStudy() {
           screen in each, rather than two full screens where the difference is a
           few pixels the reader has to hunt for. */}
       <StagedTwoUp
-        size="inset"
-        aspect="167 / 144"
-        sizes="(max-width: 640px) 100vw, 380px"
+        variant="bare"
+        size="narrow"
+        sizes="(max-width: 640px) 100vw, 280px"
         caption="The whole finding, in one corner. Sign out moved out of a menu and onto the sidebar, and the theme switch stopped being a moon and started saying which theme you are in."
         items={[
           {
             src: '/images/casestudy/cognition/sidebar-footer-before.png',
             alt: 'The old sidebar footer: an account name and a small moon icon, with no sign out',
-            label: 'Before: a moon, and no way out',
-            width: 167,
-            height: 144,
+            label: 'A moon, and no way out',
+            tag: 'Before',
+            width: 280,
+            height: 241,
           },
           {
             src: '/images/casestudy/cognition/sidebar-footer-after.png',
             alt: 'The same corner after: a theme control labelled Light and Dark, and a labelled Logout row',
-            label: 'After: both spelled out',
-            width: 262,
-            height: 226,
+            label: 'Both spelled out',
+            tag: 'After',
+            width: 280,
+            height: 241,
           },
         ]}
       />
