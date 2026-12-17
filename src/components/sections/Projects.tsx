@@ -142,7 +142,7 @@ const Panel = ({ project }: { project: Project }) => {
   const detail = project.detail;
   return (
     <article
-      className="group relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-border-secondary bg-background-grain p-5 transition-colors duration-200 sm:p-8 [@media(hover:hover)]:hover:border-text-tertiary md:p-10"
+      className="group relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-border-secondary bg-white p-5 transition-colors duration-200 sm:p-8 [@media(hover:hover)]:hover:border-text-tertiary md:p-10"
     >
       <div className="flex items-start gap-3">
         <PanelIcon project={project} />
