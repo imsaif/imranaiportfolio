@@ -48,6 +48,11 @@ const FRAME_HOVER =
   'transition-shadow duration-300 group-hover:shadow-[0_2px_4px_rgba(16,24,40,0.05),0_16px_36px_-6px_rgba(16,24,40,0.12),0_36px_72px_-16px_rgba(16,24,40,0.10)]';
 const SCREEN = 'overflow-hidden rounded-[6px] bg-white';
 
+/** Cropped screenshots float on the white page as cards: padding, a soft layered
+    shadow and a hairline ring, the same lift the running demos have. */
+const CARD =
+  'rounded-[16px] bg-white p-3 ring-1 ring-black/[0.04] shadow-[0_1px_2px_rgba(16,24,40,0.05),0_10px_28px_-6px_rgba(16,24,40,0.12),0_28px_56px_-16px_rgba(16,24,40,0.10)] sm:p-4';
+
 const CAPTION = 'mx-auto mt-4 max-w-2xl px-6 text-center text-base leading-relaxed text-gray-600';
 const LABEL = 'mt-3 text-sm text-gray-600';
 
@@ -76,6 +81,8 @@ type Item = {
   label: string;
   width: number;
   height: number;
+  /** A short tag shown in the card's corner, e.g. Before or After. */
+  tag?: string;
 };
 
 /**
@@ -362,12 +369,25 @@ export function StagedTwoUp({
                   onOpen={zoom ? () => setOpen(i) : undefined}
                 />
               ) : (
-                <div className={variant === 'bare' ? '' : `${FRAME} ${zoom ? FRAME_HOVER : ''}`}>
+                <div
+                  className={
+                    variant === 'bare'
+                      ? outline
+                        ? `${CARD} ${aspect ? '' : 'w-fit max-w-full'}`
+                        : ''
+                      : `${FRAME} ${zoom ? FRAME_HOVER : ''}`
+                  }
+                >
+                  {item.tag ? (
+                    <span className="mb-3 block w-fit rounded-full bg-gray-100 px-2.5 py-0.5 text-[13px] font-medium text-gray-700">
+                      {item.tag}
+                    </span>
+                  ) : null}
                   <div
-                    className={`${variant === 'bare' ? (outline ? 'overflow-hidden rounded-[6px] border border-gray-200' : 'overflow-hidden rounded-[6px]') : SCREEN} ${aspect ? 'relative' : ''}`}
+                    className={`${variant === 'bare' ? 'overflow-hidden rounded-[6px]' : SCREEN} ${aspect ? 'relative' : ''}`}
                     // Bare crops never grow past their own pixel width: stretched, a 1x
                     // export goes soft and grey on a sharp screen.
-                    style={aspect ? { aspectRatio: aspect } : variant === 'bare' ? { maxWidth: item.width } : undefined}
+                    style={aspect ? { aspectRatio: aspect } : variant === 'bare' ? { width: item.width, maxWidth: '100%' } : undefined}
                   >
                     {aspect ? (
                       <Image
@@ -409,7 +429,7 @@ export function StagedTwoUp({
               // near-identical aspect), so filling the width is what makes them
               // the same apparent size. Scaling them by their source widths
               // would preserve the capture difference, not cancel it.
-              <div key={item.src} className="flex flex-col">
+              <div key={item.src} className="flex min-w-0 flex-col">
                 {body}
                 <p className={`${LABEL} mt-auto pt-3`}>{item.label}</p>
               </div>

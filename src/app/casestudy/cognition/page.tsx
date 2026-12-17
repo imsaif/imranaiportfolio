@@ -242,6 +242,7 @@ export default function CognitionCaseStudy() {
             src: '/images/casestudy/cognition/error-before-leak.png',
             alt: 'An early answer whose thought trace lists failed database queries and retries before the result',
             label: 'Early build: the retries shown as the answer',
+            tag: 'Before',
             width: 1530,
             height: 330,
           },
@@ -249,6 +250,7 @@ export default function CognitionCaseStudy() {
             src: '/images/casestudy/cognition/error-after-retry.png',
             alt: 'A red-outlined message reading Something went wrong on our end. Please try again, with a Retry button',
             label: 'Designed: one line and a retry',
+            tag: 'After',
             width: 1180,
             height: 170,
           },
@@ -481,22 +483,21 @@ export default function CognitionCaseStudy() {
         variant="bare"
         size="inset"
         sizes="(max-width: 640px) 100vw, 400px"
-        aspect="1038 / 1662"
         caption="On a phone, a question typed with the keyboard up: the suggestions and the composer stay above it. On a tablet, the install prompt sits above the composer instead of covering the conversation."
         items={[
           {
             src: '/images/casestudy/cognition/phone-typing.png',
             alt: 'The opening screen on a phone with the keyboard open and a question typed into the composer',
             label: 'Phone, typing',
-            width: 732,
-            height: 1626,
+            width: 366,
+            height: 813,
           },
           {
             src: '/images/casestudy/cognition/tablet-install.png',
             alt: 'The opening screen on a tablet with an Install Cognition prompt above the composer',
             label: 'Tablet, install prompt',
-            width: 1038,
-            height: 1662,
+            width: 519,
+            height: 831,
           },
         ]}
       />
