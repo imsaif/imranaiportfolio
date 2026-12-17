@@ -1,7 +1,7 @@
 'use client';
 
 import { Pull, Readers, Section, Shipped, Steps } from './sections';
-import { StagedEmbed, StagedTwoUp } from './visuals';
+import { FileWindow, StagedEmbed, StagedTwoUp } from './visuals';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 
@@ -283,6 +283,16 @@ export default function CognitionCaseStudy() {
             height: 170,
           },
         ]}
+      />
+
+      {/* The whole design file, as a window the page scrolls through. Sits mid-page as a break between the
+          failure work in 05 and the language work in 06. */}
+      <FileWindow
+        src="/images/casestudy/cognition/figma-file-overview.png"
+        alt="The Cognition design file zoomed out: rows of desktop screens, mobile and tablet sets with notes beside them, and icon rounds"
+        caption="The design file zoomed out. About 120 screens: every desktop state, each device size with its notes alongside, and the rounds of the icon."
+        width={1472}
+        height={1592}
       />
 
       {/* ---------- 06 ---------- */}

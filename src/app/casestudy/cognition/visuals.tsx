@@ -1,9 +1,9 @@
 'use client';
 
 import { Lightbox, type LightboxImage } from '@/components/case-studies/Lightbox';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 
 import { useRise } from './sections';
 
@@ -414,5 +414,57 @@ export function StagedTwoUp({
       <figcaption className={CAPTION}>{caption}</figcaption>
       <Lightbox images={images} index={open} onClose={() => setOpen(null)} onNavigate={setOpen} />
     </motion.figure>
+  );
+}
+
+/**
+ * A window onto the whole design file. The file image is taller than its window
+ * and drifts upward as the page scrolls past, so the reader sweeps through it
+ * top to bottom. Under reduced motion it sits still, showing the top of the file.
+ */
+export function FileWindow({
+  src,
+  alt,
+  caption,
+  width,
+  height,
+}: {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  // The image is about twice the window's height; travel covers most of the overflow.
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '-48%']);
+  const [open, setOpen] = useState<number | null>(null);
+  const images: LightboxImage[] = [{ src, alt, width, height }];
+
+  return (
+    <figure className="w-full py-10">
+      <div className="bg-[#EDEBE8] px-6 py-14 sm:px-8 md:py-20">
+        <button
+          type="button"
+          onClick={() => setOpen(0)}
+          aria-label={alt}
+          className="mx-auto block w-full max-w-4xl cursor-zoom-in"
+        >
+          <div
+            ref={ref}
+            className="relative overflow-hidden rounded-[8px] bg-[#EBEBEB] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_40px_-12px_rgba(0,0,0,0.18)]"
+            style={{ aspectRatio: '16 / 9' }}
+          >
+            <motion.div style={reduce ? {} : { y }} className="absolute inset-x-0 top-0">
+              <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 1024px) 100vw, 896px" className="h-auto w-full" />
+            </motion.div>
+          </div>
+        </button>
+      </div>
+      <figcaption className={CAPTION}>{caption}</figcaption>
+      <Lightbox images={images} index={open} onClose={() => setOpen(null)} onNavigate={setOpen} />
+    </figure>
   );
 }
