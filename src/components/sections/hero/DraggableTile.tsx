@@ -40,8 +40,9 @@ export default function DraggableTile({
     <motion.li
       drag
       dragConstraints={bounds}
-      dragElastic={0.12}
-      dragMomentum={!reduce}
+      // No momentum and no stretch: a card stays exactly where it is let go.
+      dragElastic={0}
+      dragMomentum={false}
       onDragStart={() => {
         dragged.current = true;
       }}
