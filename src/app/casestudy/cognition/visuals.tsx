@@ -16,18 +16,18 @@ import { useRise } from './sections';
  * one silently damages the other. Rather than fork the behaviour with flags,
  * the staged versions live here and the shared pair stay as they were.
  *
- * The visual idea: the screenshot sits *on* a warm ground rather than being cut
- * out of the page. Depth comes from the ground and a layered shadow, not from a
- * hairline border.
+ * The visual idea: figures sit straight on the white page (the warm ground they
+ * once had read as muddy, Dec 2026). A thin grey outline and a soft shadow hold
+ * the edges of white screens against white.
  */
 
-const STAGE = 'bg-[#F7F5F2] px-6 py-10 sm:px-8 sm:py-12 md:px-14 md:py-16';
+const STAGE = 'px-6 py-6 sm:px-8 md:px-14';
 
 /**
  * Full-bleed stages run edge to edge, so they carry less side padding — the
  * point of the width is the screenshot, not the ground around it.
  */
-const STAGE_FULL = 'bg-[#F7F5F2] px-6 py-14 sm:px-8 sm:py-20 md:px-10 md:py-24';
+const STAGE_FULL = 'px-6 py-6 sm:px-8 md:px-10';
 
 /**
  * The ground runs edge to edge; the screenshot does not. Filling the full width
@@ -43,7 +43,7 @@ const BLEED_CAP = 'mx-auto max-w-5xl';
  * drifting apart. 14 - 8 = 6.
  */
 const FRAME =
-  'rounded-[14px] border border-black/5 bg-white p-2 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-4px_rgba(16,24,40,0.08),0_24px_48px_-12px_rgba(16,24,40,0.06)]';
+  'rounded-[14px] border border-gray-200 bg-white p-2 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-4px_rgba(16,24,40,0.08),0_24px_48px_-12px_rgba(16,24,40,0.06)]';
 const FRAME_HOVER =
   'transition-shadow duration-300 group-hover:shadow-[0_2px_4px_rgba(16,24,40,0.05),0_16px_36px_-6px_rgba(16,24,40,0.12),0_36px_72px_-16px_rgba(16,24,40,0.10)]';
 const SCREEN = 'overflow-hidden rounded-[6px] bg-white';
@@ -305,6 +305,7 @@ export function StagedTwoUp({
   aspect,
   stacked = false,
   zoom = true,
+  outline = true,
 }: {
   items: Item[];
   caption: string;
@@ -319,6 +320,9 @@ export function StagedTwoUp({
   aspect?: string;
   stacked?: boolean;
   zoom?: boolean;
+  /** Bare crops get a thin outline to hold a white edge on the white page.
+      Exports that draw their own device body or icon tile do not need one. */
+  outline?: boolean;
 }) {
   const rise = useRise();
   const [open, setOpen] = useState<number | null>(null);
@@ -360,7 +364,7 @@ export function StagedTwoUp({
               ) : (
                 <div className={variant === 'bare' ? '' : `${FRAME} ${zoom ? FRAME_HOVER : ''}`}>
                   <div
-                    className={`${variant === 'bare' ? 'overflow-hidden rounded-[6px]' : SCREEN} ${aspect ? 'relative' : ''}`}
+                    className={`${variant === 'bare' ? (outline ? 'overflow-hidden rounded-[6px] border border-gray-200' : 'overflow-hidden rounded-[6px]') : SCREEN} ${aspect ? 'relative' : ''}`}
                     style={aspect ? { aspectRatio: aspect } : undefined}
                   >
                     {aspect ? (
@@ -445,7 +449,7 @@ export function FileWindow({
 
   return (
     <figure className="w-full py-10">
-      <div className="bg-[#EDEBE8] px-6 py-14 sm:px-8 md:py-20">
+      <div className="px-6 py-6 sm:px-8">
         <button
           type="button"
           onClick={() => setOpen(0)}
@@ -454,7 +458,7 @@ export function FileWindow({
         >
           <div
             ref={ref}
-            className="relative overflow-hidden rounded-[8px] bg-[#EBEBEB] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_40px_-12px_rgba(0,0,0,0.18)]"
+            className="relative overflow-hidden rounded-[8px] border border-gray-200 bg-[#EBEBEB] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_40px_-12px_rgba(0,0,0,0.18)]"
             style={{ aspectRatio: '16 / 9' }}
           >
             <motion.div style={reduce ? {} : { y }} className="absolute inset-x-0 top-0">

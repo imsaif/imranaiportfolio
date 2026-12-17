@@ -399,6 +399,7 @@ export default function CognitionCaseStudy() {
           three are the same size, so nothing needs forcing to make the row align. */}
       <StagedTwoUp
         variant="bare"
+        outline={false}
         size="full"
         sizes="(max-width: 640px) 100vw, 340px"
         caption="The whole reason it is a PWA. These officials work from Android tablets, where an app means an icon on the home screen rather than a URL in a browser. Below tablet width the sidebar stops being a rail and becomes a drawer."
@@ -430,6 +431,7 @@ export default function CognitionCaseStudy() {
       {/* The same opening screen drawn at three of the sizes it was designed for. The Figma annotations beside each set the rules: 48dp minimum targets, 52 to 56dp on primary actions at the larger sizes for arm's-length use. */}
       <StagedTwoUp
         variant="bare"
+        outline={false}
         size="full"
         sizes="(max-width: 640px) 100vw, 340px"
         caption="Every screen was drawn from a 360 pixel budget Android phone up to an iPad, with notes beside each size. Tablets get larger touch targets than phones because they are used at arm's length, and the install hint on iPad reads Share, then Add to Home Screen, because iOS has no install button."
@@ -461,6 +463,7 @@ export default function CognitionCaseStudy() {
       {/* Three versions of the home-screen icon from the design file. */}
       <StagedTwoUp
         variant="bare"
+        outline={false}
         size="narrow"
         sizes="(max-width: 640px) 60vw, 220px"
         caption="Three rounds of the home-screen icon, the first thing an official sees of Cognition on a crowded tablet."
