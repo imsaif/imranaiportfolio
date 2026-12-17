@@ -1,29 +1,14 @@
 'use client';
 
-import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { getFeaturedProjects, type Project } from '@/data/projects';
 
 const projects = getFeaturedProjects();
 
-/** How far the strip pulls back across the scroll. Subtle on purpose. */
-const MAX_ZOOM_OUT = 0.07;
-
-/**
- * The strip holds still for the first slice of the scroll, so the first panel
- * is settled and readable when you arrive instead of already travelling.
- */
-const LEAD_IN = 0.12;
-/**
- * And a matching hold at the end. Without it the indicator marks the last
- * panel active while the strip is still travelling, so you stop scrolling
- * with that panel still cut off at the edge.
- */
-const LEAD_OUT = 0.12;
-const travelProgress = (p: number) => Math.min(1, Math.max(0, (p - LEAD_IN) / (1 - LEAD_IN - LEAD_OUT)));
 
 const Arrow = () => (
   <svg
@@ -303,310 +288,66 @@ const Panel = ({ project }: { project: Project }) => {
   );
 };
 
-type StripMode = 'stacked' | 'scroller' | 'pinned';
-
-/**
- * Phones get a plain vertical stack: sideways content is content some people
- * never find, and a thumb already knows how to scroll down. Pinning is opt-in
- * on wide screens with motion allowed, never the fallback. Everything between
- * keeps the swipe strip, where there is room for a card to peek in from the
- * edge and say there is more.
- */
-const useStripMode = (): StripMode => {
-  const [mode, setMode] = useState<StripMode>('stacked');
-  useEffect(() => {
-    const phone = window.matchMedia('(max-width: 767px)');
-    const wide = window.matchMedia('(min-width: 1024px)');
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => {
-      if (phone.matches) setMode('stacked');
-      else if (wide.matches && !still.matches) setMode('pinned');
-      else setMode('scroller');
-    };
-    update();
-    [phone, wide, still].forEach(query => query.addEventListener('change', update));
-    return () => {
-      [phone, wide, still].forEach(query => query.removeEventListener('change', update));
-    };
-  }, []);
-  return mode;
-};
-
-/** Panels use h3; without an h2 the heading order jumps from the hero's h1. */
+/** Cards use h3; without an h2 the heading order jumps from the hero's h1. */
 const StripHeading = () => (
-  <h2 className="mb-4 text-center font-mono text-xs uppercase tracking-[0.14em] text-text-tertiary">Selected work</h2>
+  <h2 className="mb-6 text-center font-mono text-xs uppercase tracking-[0.14em] text-text-tertiary">Selected work</h2>
 );
-
-const Ticks = ({ activeIndex, onSelect }: { activeIndex: number; onSelect: (i: number) => void }) => (
-  <div className="mb-6 flex items-center justify-center gap-1.5">
-    {projects.map((project, index) => (
-      <button
-        key={project.id}
-        type="button"
-        onClick={() => onSelect(index)}
-        aria-label={`Go to ${project.title}`}
-        aria-current={index === activeIndex}
-        className="group flex min-h-[24px] min-w-[24px] items-center justify-center rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      >
-        <span
-          className={`block h-3 rounded-full transition-all duration-300 ${
-            index === activeIndex ? 'w-8 bg-text-primary' : 'w-1 bg-border-secondary group-hover:bg-text-tertiary'
-          }`}
-        />
-      </button>
-    ))}
-  </div>
-);
-
-/** Desktop: the section pins and vertical scroll drives the strip sideways. */
-const PinnedStrip = () => {
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const stickyRef = useRef<HTMLDivElement>(null);
-  const stripRef = useRef<HTMLDivElement>(null);
-  const [metrics, setMetrics] = useState({ stripWidth: 0, viewportWidth: 0 });
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const measure = () => {
-      const strip = stripRef.current;
-      if (!strip) return;
-      setMetrics({ stripWidth: strip.scrollWidth, viewportWidth: window.innerWidth });
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, []);
-
-  useEffect(() => {
-    const sticky = stickyRef.current;
-    if (!sticky) return;
-    const reset = () => {
-      if (sticky.scrollLeft !== 0) sticky.scrollLeft = 0;
-    };
-    sticky.addEventListener('scroll', reset);
-    return () => sticky.removeEventListener('scroll', reset);
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    offset: ['start start', 'end end'],
-  });
-
-  // Pull back to reveal more of the strip, then hold, the way rauno.me does.
-  const scaleAt = (p: number) => 1 - MAX_ZOOM_OUT * Math.min(1, travelProgress(p) / 0.5);
-  const scale = useTransform(scrollYProgress, p => scaleAt(p));
-
-  // Translation is computed against the SCALED width, so the last panel still
-  // reaches the edge once the strip has shrunk.
-  // Coverflow: the panel in focus is centred in the window. Panel centres are
-  // read from layout (offsetLeft ignores transforms) and blended between
-  // neighbours, so the strip glides from one centred panel to the next.
-  const x = useTransform(scrollYProgress, p => {
-    const strip = stripRef.current;
-    const s = scaleAt(p);
-    if (!strip || strip.children.length === 0) return 0;
-    const panels = Array.from(strip.children) as HTMLElement[];
-    const c = travelProgress(p) * (panels.length - 1);
-    const i = Math.min(panels.length - 2, Math.floor(c));
-    const centreOf = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2;
-    const a = panels[Math.max(0, i)];
-    const b = panels[Math.max(0, i + 1)] ?? a;
-    const centre = panels.length === 1 ? centreOf(a!) : centreOf(a!) + (centreOf(b!) - centreOf(a!)) * (c - i);
-    return metrics.viewportWidth / 2 - s * centre;
-  });
-
-  useEffect(() => {
-    const unsubscribe = scrollYProgress.on('change', value => {
-      setActiveIndex(Math.min(projects.length - 1, Math.round(travelProgress(value) * (projects.length - 1))));
-    });
-    return unsubscribe;
-  }, [scrollYProgress]);
-
-  const scrollToIndex = useCallback((index: number, behavior: ScrollBehavior = 'smooth') => {
-    const wrapper = wrapperRef.current;
-    if (!wrapper) return;
-    const ratio = LEAD_IN + (index / Math.max(1, projects.length - 1)) * (1 - LEAD_IN - LEAD_OUT);
-    // Document position, not offsetTop: offsetTop is relative to the offset
-    // parent, which left the scroll landing short and the indicator a panel behind.
-    const documentTop = window.scrollY + wrapper.getBoundingClientRect().top;
-    const top = documentTop + ratio * (wrapper.offsetHeight - window.innerHeight);
-    window.scrollTo({ top, behavior });
-  }, []);
-
-  /**
-   * Keyboard focus lands on links in panels that are translated off-screen.
-   * The browser tries to reveal them by scrolling the overflow-hidden
-   * container, which desyncs it from the scroll-driven transform. Undo that
-   * and move the page instead, so transform, indicator and focus agree.
-   * No smooth scroll here: keyboard-initiated moves should be instant.
-   *
-   * Mouse focus must be left alone. A click focuses the link on mousedown, so
-   * repositioning here slid the link out from under the cursor before mouseup
-   * and the click never landed — the panel's links were unopenable by mouse.
-   * :focus-visible is exactly the keyboard-vs-pointer distinction we want.
-   */
-  const handleFocusIn = useCallback(
-    (event: React.FocusEvent<HTMLDivElement>) => {
-      const strip = stripRef.current;
-      if (!strip) return;
-      const target = event.target as HTMLElement;
-      if (typeof target.matches === 'function' && !target.matches(':focus-visible')) return;
-      const panels = Array.from(strip.children) as HTMLElement[];
-      const index = panels.findIndex(panel => panel.contains(event.target as Node));
-      if (index >= 0) {
-        // Set the indicator from focus directly. Deriving it from scroll maths
-        // leaves it a panel behind, since the scroll lands mid-range.
-        setActiveIndex(index);
-        scrollToIndex(index, 'auto');
-      }
-    },
-    [scrollToIndex]
-  );
-
-  return (
-    <div ref={wrapperRef} style={{ height: `${projects.length * 90}vh` }}>
-      <div
-        ref={stickyRef}
-        onFocus={handleFocusIn}
-        className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-20 [@media(max-height:820px)]:pt-10"
-      >
-        <StripHeading />
-        <Ticks activeIndex={activeIndex} onSelect={scrollToIndex} />
-        <motion.div
-          ref={stripRef}
-          style={{
-            x,
-            scale,
-            transformOrigin: 'left center',
-            // Inset so the first panel sits centred at rest. Flush to the left
-            // edge reads as "already scrolled past the start".
-            paddingLeft: 'max(2rem, calc((100vw - 46rem) / 2))',
-            // Depth for the coverflow turn on each panel.
-            perspective: 1600,
-          }}
-          className="flex items-stretch gap-5 will-change-transform"
-        >
-          {projects.map((project, index) => (
-            <CoverPanel key={project.id} index={index} progress={scrollYProgress}>
-              <Panel project={project} />
-            </CoverPanel>
-          ))}
-        </motion.div>
-        <p className="mt-4 text-center text-xs text-text-tertiary">Keep scrolling</p>
-      </div>
-    </div>
-  );
-};
 
 /**
- * Coverflow: the panel in focus faces the reader; its neighbours turn away and
- * fall back a little. Distance is measured in panels from the scroll position,
- * so the turn follows the same progress that moves the strip.
+ * Size carries meaning: the lead case study is the big card, the live product
+ * is tall, and the index cards are small. On phones everything is one column.
  */
-const CoverPanel = ({
-  index,
-  progress,
-  children,
-}: {
-  index: number;
-  progress: MotionValue<number>;
-  children: React.ReactNode;
-}) => {
-  const distance = useTransform(progress, p => index - travelProgress(p) * (projects.length - 1));
-  const rotateY = useTransform(distance, d => Math.max(-38, Math.min(38, -d * 30)));
-  const scale = useTransform(distance, d => 1 - Math.min(Math.abs(d), 1.5) * 0.08);
-  const opacity = useTransform(distance, d => 1 - Math.min(Math.abs(d), 2) * 0.22);
-  // The panel in focus sits on top; neighbours tuck behind it.
-  const zIndex = useTransform(distance, d => 10 - Math.round(Math.abs(d) * 3));
-  return (
-    <motion.div
-      style={{ rotateY, scale, opacity, zIndex, position: 'relative', transformOrigin: 'center center' }}
-      className="min-h-[30rem] w-[46rem] max-w-[85vw] shrink-0"
-    >
-      {children}
-    </motion.div>
-  );
+const SIZE: Record<string, string> = {
+  cognition: 'md:col-span-4 md:row-span-2',
+  aiex: 'md:col-span-2 md:row-span-2',
 };
-
-/** Touch and reduced-motion: a plain horizontal scroller, no hijacking. */
-const NativeStrip = () => {
-  const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const index = panelRefs.current.indexOf(entry.target as HTMLDivElement);
-            if (index !== -1) setActiveIndex(index);
-          }
-        });
-      },
-      { root: scroller, threshold: 0.6 }
-    );
-    panelRefs.current.forEach(el => el && observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  const scrollToIndex = useCallback((index: number) => {
-    panelRefs.current[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-  }, []);
-
-  return (
-    <>
-      <StripHeading />
-      <Ticks activeIndex={activeIndex} onSelect={scrollToIndex} />
-      <div
-        ref={scrollerRef}
-        tabIndex={0}
-        role="region"
-        aria-label="Selected work, scroll horizontally"
-        className="flex snap-x snap-mandatory items-stretch gap-5 overflow-x-auto px-4 pb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent xs:px-5 sm:px-6 md:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {projects.map((project, index) => (
-          <div
-            key={project.id}
-            ref={el => {
-              panelRefs.current[index] = el;
-            }}
-            className="min-h-[30rem] w-[85vw] max-w-3xl shrink-0 snap-center"
-          >
-            <Panel project={project} />
-          </div>
-        ))}
-      </div>
-    </>
-  );
-};
+const SMALL = 'md:col-span-2';
 
 /**
- * Phones: one card after another down the page. No ticks, because there is no
- * strip to be at a position in, and nothing sits off-screen to be missed.
+ * Where each card flies in from, by position. Fixed rather than random so the
+ * entrance is the same on every visit and never lands differently on reload.
  */
-const StackedStrip = () => (
-  <div className="px-4 xs:px-5 sm:px-6">
-    <StripHeading />
-    <div className="flex flex-col gap-4">
-      {projects.map(project => (
-        <Panel key={project.id} project={project} />
-      ))}
-    </div>
-  </div>
-);
+const FROM = [
+  { x: -140, y: 160, rotate: -7 },
+  { x: 160, y: 120, rotate: 6 },
+  { x: -120, y: 180, rotate: 5 },
+  { x: 40, y: 220, rotate: -4 },
+  { x: 150, y: 170, rotate: 7 },
+];
 
+/**
+ * The cards fly in once as the section reaches the screen, settle, and then
+ * stay put so they read like any other content. No pinning, no scroll hijack:
+ * the page scrolls normally. Reduced motion skips the flight entirely.
+ */
 const Projects = () => {
-  const mode = useStripMode();
+  const [still, setStill] = useState(false);
+  useEffect(() => {
+    setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
+
   return (
     // scroll-mt clears the sticky header, which otherwise covers the heading
     // when the hero cue jumps here.
-    <section id="work" className="relative w-full scroll-mt-20 pb-8 md:pb-10">
-      {mode === 'pinned' && <PinnedStrip />}
-      {mode === 'scroller' && <NativeStrip />}
-      {mode === 'stacked' && <StackedStrip />}
+    <section id="work" className="relative w-full scroll-mt-20 px-4 pb-16 pt-10 xs:px-5 sm:px-6 md:pb-24">
+      <StripHeading />
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 md:auto-rows-[minmax(15rem,auto)] md:grid-cols-6 md:gap-5">
+        {projects.map((project, index) => {
+          const from = FROM[index % FROM.length]!;
+          return (
+            <motion.div
+              key={project.id}
+              className={SIZE[project.slug] ?? SMALL}
+              initial={still ? false : { opacity: 0, x: from.x, y: from.y, rotate: from.rotate, scale: 0.86 }}
+              whileInView={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ type: 'spring', stiffness: 120, damping: 18, mass: 0.9, delay: index * 0.09 }}
+            >
+              <Panel project={project} />
+            </motion.div>
+          );
+        })}
+      </div>
     </section>
   );
 };
