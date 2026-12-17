@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -398,11 +398,21 @@ const PinnedStrip = () => {
 
   // Translation is computed against the SCALED width, so the last panel still
   // reaches the edge once the strip has shrunk.
+  // Coverflow: the panel in focus is centred in the window. Panel centres are
+  // read from layout (offsetLeft ignores transforms) and blended between
+  // neighbours, so the strip glides from one centred panel to the next.
   const x = useTransform(scrollYProgress, p => {
-    const t = travelProgress(p);
-    const scaledWidth = scaleAt(p) * metrics.stripWidth;
-    const travel = Math.max(0, scaledWidth - metrics.viewportWidth + 64);
-    return -travel * t;
+    const strip = stripRef.current;
+    const s = scaleAt(p);
+    if (!strip || strip.children.length === 0) return 0;
+    const panels = Array.from(strip.children) as HTMLElement[];
+    const c = travelProgress(p) * (panels.length - 1);
+    const i = Math.min(panels.length - 2, Math.floor(c));
+    const centreOf = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2;
+    const a = panels[Math.max(0, i)];
+    const b = panels[Math.max(0, i + 1)] ?? a;
+    const centre = panels.length === 1 ? centreOf(a!) : centreOf(a!) + (centreOf(b!) - centreOf(a!)) * (c - i);
+    return metrics.viewportWidth / 2 - s * centre;
   });
 
   useEffect(() => {
@@ -471,18 +481,50 @@ const PinnedStrip = () => {
             // Inset so the first panel sits centred at rest. Flush to the left
             // edge reads as "already scrolled past the start".
             paddingLeft: 'max(2rem, calc((100vw - 46rem) / 2))',
+            // Depth for the coverflow turn on each panel.
+            perspective: 1600,
           }}
           className="flex items-stretch gap-5 will-change-transform"
         >
-          {projects.map(project => (
-            <div key={project.id} className="min-h-[30rem] w-[46rem] max-w-[85vw] shrink-0">
+          {projects.map((project, index) => (
+            <CoverPanel key={project.id} index={index} progress={scrollYProgress}>
               <Panel project={project} />
-            </div>
+            </CoverPanel>
           ))}
         </motion.div>
         <p className="mt-4 text-center text-xs text-text-tertiary">Keep scrolling</p>
       </div>
     </div>
+  );
+};
+
+/**
+ * Coverflow: the panel in focus faces the reader; its neighbours turn away and
+ * fall back a little. Distance is measured in panels from the scroll position,
+ * so the turn follows the same progress that moves the strip.
+ */
+const CoverPanel = ({
+  index,
+  progress,
+  children,
+}: {
+  index: number;
+  progress: MotionValue<number>;
+  children: React.ReactNode;
+}) => {
+  const distance = useTransform(progress, p => index - travelProgress(p) * (projects.length - 1));
+  const rotateY = useTransform(distance, d => Math.max(-38, Math.min(38, -d * 30)));
+  const scale = useTransform(distance, d => 1 - Math.min(Math.abs(d), 1.5) * 0.08);
+  const opacity = useTransform(distance, d => 1 - Math.min(Math.abs(d), 2) * 0.22);
+  // The panel in focus sits on top; neighbours tuck behind it.
+  const zIndex = useTransform(distance, d => 10 - Math.round(Math.abs(d) * 3));
+  return (
+    <motion.div
+      style={{ rotateY, scale, opacity, zIndex, position: 'relative', transformOrigin: 'center center' }}
+      className="min-h-[30rem] w-[46rem] max-w-[85vw] shrink-0"
+    >
+      {children}
+    </motion.div>
   );
 };
 

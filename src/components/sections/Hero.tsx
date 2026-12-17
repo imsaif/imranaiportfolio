@@ -12,21 +12,21 @@ import LivePortrait from './hero/LivePortrait';
 // Links go to each plugin's public repository until the directory listing links are in.
 const PLUGINS = [
   {
-    name: 'Design With Claude',
+    name: 'dwic',
     what: 'Audits a design system, then fixes what it finds with 50 design skills.',
     icon: '/images/logos/dwic-icon.svg',
     href: 'https://github.com/imsaif/design-with-claude',
   },
   {
-    name: 'gist-design',
+    name: 'gist',
     what: 'Writes a .gist file so AI coding tools describe your product correctly.',
     icon: '/images/logos/llmsgist-icon.svg',
     href: 'https://github.com/imsaif/gist',
   },
   {
-    name: 'Kalam',
+    name: 'kalam',
     what: 'Short, phone-friendly teaching help for village teachers, in their own language.',
-    icon: '/images/logos/kalam-icon.png',
+    icon: '/images/logos/kalam-chalk.svg',
     href: 'https://github.com/imsaif/kalam',
   },
 ];
@@ -167,7 +167,7 @@ const Hero = () => {
                           <span className="font-semibold text-text-primary">{p.name}</span>
                         </span>
                         <span className="mt-2 text-sm leading-snug text-text-secondary">{p.what}</span>
-                        <span className="mt-3 text-sm font-medium text-text-primary">
+                        <span className="mt-auto pt-3 text-sm font-medium text-text-primary">
                           Add to Claude <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">&rarr;</span>
                           <span className="sr-only"> (opens in a new tab)</span>
                         </span>
