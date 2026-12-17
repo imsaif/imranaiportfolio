@@ -109,8 +109,11 @@ export const projects: Project[] = [
     detail: {
       problem:
         'Officials who answer to ministers had dashboards, but a dashboard hands back numbers to interpret, not an answer they can say out loud in the next meeting.',
-      chose: 'An assistant scoped strictly to programme data, which declines out loud and says why',
-      over: 'A capable general assistant that answers whatever it is asked',
+      // Imran's own call, in the case study's words (section 07). Scoping to
+      // programme data was an executive decision, so it is not claimed here.
+      chose:
+        'Two modes named for the question, not the machine: Lite for a question you can sanity-check yourself, Pro for one you intend to act on.',
+      over: "The solution architect's three modes (fast, medium and deep), which told an official nothing.",
       moreHref: '/casestudy/cognition',
       moreLabel: 'Read how I designed it',
     },
@@ -207,7 +210,7 @@ export const projects: Project[] = [
     liveUrl: '/projects',
     githubUrl: '',
     images: [],
-    featured: true,
+    featured: false, // Cognition and aiuxdesign.guide already link their case studies above.
     external: false,
     // No summary line either. Three named links are the clearest thing this card
     // can say about itself.

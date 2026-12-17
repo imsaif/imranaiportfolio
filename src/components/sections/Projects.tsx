@@ -325,7 +325,7 @@ const SIZE: Record<string, string> = {
   cognition: 'md:col-span-4 md:row-span-2',
   aiex: 'md:col-span-2 md:row-span-2',
 };
-const SMALL = 'md:col-span-2';
+const SMALL = 'md:col-span-3';
 
 
 /**
