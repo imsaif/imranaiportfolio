@@ -147,7 +147,8 @@ export const projects: Project[] = [
     slug: 'aiex',
     title: 'aiuxdesign.guide',
     description:
-      'A free AI UX audit built on 38 patterns. Upload a screenshot, see what is missing, and take each gap away as a Claude skill.',
+      // Follows the live homepage (checked 17 Dec 2026): skills lead, the audit follows.
+      '38 AI UX patterns as skills for Claude, Cursor, Copilot and Codex, so they build AI features people trust. Plus a free audit that scores a screenshot against the same patterns.',
     statLabel: '3,000+ designers using',
     citedBy: ['Claude', 'Perplexity'],
     detail: {
