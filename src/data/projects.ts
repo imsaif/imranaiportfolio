@@ -156,9 +156,10 @@ export const projects: Project[] = [
     citedBy: ['Claude', 'Perplexity'],
     detail: {
       problem: 'Designers shipping AI features still judge them with heuristics written before AI existed.',
+      // From the case study's section 04: a second survey moved the front door to skills.
       chose:
-        'Free and no signup, with the audit as the front door: upload a screenshot of any AI interface and get it scored against 38 patterns.',
-      over: 'An email gate, a Figma plugin install, or a paid cohort.',
+        'Skills as the front door. A survey said people wanted the patterns as Claude skills they could use while working, so every pattern now downloads as one.',
+      over: 'More patterns, or keeping the audit as the front door.',
       moreHref: '/casestudy/aiex',
       moreLabel: 'Read how it got here',
     },

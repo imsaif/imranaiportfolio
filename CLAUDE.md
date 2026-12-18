@@ -83,6 +83,14 @@ public/
 
 ## Recent Sessions
 
+### Session 2026-12-17 (MacBook) - Cognition Depth + Homepage Rework
+- **Pattern:** Case-study visuals, homepage interaction and copy
+- **Status:** PRs #18 and #19 merged and live; PR #20 (aiux card decision line) open, awaiting merge
+- **Files Changed:** ~15 across 3 PRs
+- **Tests Added/Modified:** 0
+- **Notes:** Cognition case study (#18): full-width figures, one pinned sideways DeviceStrip with drawn bezels for all eight device screens, clean Figma export. Homepage (#19): dot portrait (canvas, dots part around the pointer; the eye-following SVG felt uncanny and was removed), draggable dwic/gist/kalam plugin tiles linking to their Claude directory pages with a character entrance on every load (dwic dances, gist munches, kalam chalk scribbles), quieter hero type, `imran --work` terminal removed, mixed-size work grid with a fade-and-rise, white cards with a faint navy cursor spotlight, dark "Read the case study" button with whole-card click, Cognition role line and 222 schools / 41,000 pupils / Bayelsa figures, Case studies index card removed, "Join my daily newsletter" link.
+- **Notes:** Cognition card's "What I decided" now uses Imran's own Lite/Pro modes call; scoping to programme data was an executive decision and must not be claimed. In dev, React runs effects twice: never mark a play-once flag at effect start, and never use `initial={false}` on framer elements inside a component that remounts (DraggableTile switches li to motion.li after mount), or animations jump to the end.
+
 ### Session 2026-08-25 (MacBook) - Case Study Overhaul: Cognition + aiuxdesign.guide
 - **Pattern:** Two new case studies, two unpublished, sitewide copy sweep
 - **Status:** Complete (PRs #12 and #13, merged, deployed)
