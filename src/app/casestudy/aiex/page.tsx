@@ -1,237 +1,262 @@
 'use client';
 
-import { Figure, Pull, Section, Shipped, Steps } from '../cognition/sections';
+import { ReactNode } from 'react';
+
+import { Figure, Pull, Section } from '../cognition/sections';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 
 const META: { label: string; value: string }[] = [
-  { label: 'Role', value: 'Designed, built and ships it' },
-  { label: 'Scope', value: 'Product, design system, front and back end' },
-  { label: 'Stack', value: 'Next.js, TypeScript, Postgres, Vercel' },
+  { label: 'Role', value: 'Designed, built and run by me' },
+  { label: 'Since', value: 'April 2025' },
+  { label: 'Made of', value: '38 patterns, 12 courses, daily news' },
   { label: 'Status', value: 'Live at aiuxdesign.guide' },
 ];
 
+const CHAPTERS = [
+  { when: 'Apr 2025', what: 'Examples', learned: 'Pictures were not enough' },
+  { when: 'Then', what: 'Working demos', learned: 'People could try it' },
+  { when: 'Oct 2025', what: 'Courses', learned: 'What people search for' },
+  { when: 'Nov 2025', what: 'An audit tool', learned: 'Few came for it' },
+  { when: 'Aug 2026', what: 'Skills', learned: 'Too early to judge' },
+];
+
+/** Average Google search visits a day. Null = no daily record was saved. */
+const SEARCH: [string, number | null][] = [
+  ['Nov 2025', 0.7],
+  ['Dec', 0.8],
+  ['Jan 2026', 2.2],
+  ['Feb', 3.0],
+  ['Mar', 4.9],
+  ['Apr', 5.4],
+  ['May', 5.5],
+  ['Jun', 5.7],
+  ['Jul', null],
+  ['Aug', 14.4],
+  ['Sep', 17.9],
+  ['Oct', 19.4],
+  ['Nov', 16.9],
+];
+
+const CLICKS: { name: string; rows: [string, number][] }[] = [
+  { name: 'Courses', rows: [['Jun to Sep', 569], ['Sep to Dec', 1200]] },
+  { name: 'Patterns', rows: [['Jun to Sep', 454], ['Sep to Dec', 478]] },
+];
+
+/** Draft only: marks where Imran's own words are needed. Remove every use before launch. */
+function Yours({ children }: { children: ReactNode }) {
+  return (
+    <div className="rounded-lg border-2 border-dashed border-gray-400 bg-gray-50 p-5 text-[17px] leading-relaxed text-gray-700">
+      <strong className="text-gray-900">Your words go here.</strong> {children}
+    </div>
+  );
+}
+
 /**
- * aiuxdesign.guide, my own product. Every claim here is checkable by opening
- * the site. Funnel figures are dated windows, not current state: two of the
- * readings quoted were later corrected, and that correction is the point of
- * section 05.
+ * aiuxdesign.guide, my own product, told as five changes of direction.
+ * Search figures come from saved Search Console exports; site figures were read
+ * on 19 December 2026. They are dated readings, not running totals.
  */
 export default function AiexCaseStudy() {
   return (
     <main className="bg-white pb-8 pt-28 md:pt-32">
-      <header className="mx-auto w-full max-w-3xl px-6">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-gray-500">
-          aiuxdesign.guide &middot; my own product
-        </p>
-        <h1 className="mt-5 text-4xl font-bold leading-[1.12] tracking-tight text-gray-900 md:text-5xl">
-          From a folder on my laptop to production.
+      <header className="mx-auto w-full max-w-[820px] px-6">
+        <p className="text-base text-gray-600">aiuxdesign.guide, my own product</p>
+        <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-tight text-gray-900 md:text-[56px]">
+          What do designers need to design AI well?
         </h1>
-        <p className="mt-6 text-xl leading-relaxed text-gray-600">
-          A free AI UX audit built on 38 patterns, each one a working example rather than a picture of one. Nothing here
-          was planned. Every turn came from a gap I hit myself, then checked against other people.
+        <p className="mt-6 text-xl leading-relaxed text-gray-700">
+          I started with a folder of screenshots. Twenty months later it is a free site that about 3,100 people visit in
+          four weeks. My answer to that question changed along the way, and people&rsquo;s behaviour changed it.
         </p>
-
         <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-gray-200 pt-8 sm:grid-cols-4">
           {META.map(({ label, value }) => (
             <div key={label}>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-gray-400">{label}</dt>
-              <dd className="mt-1 text-sm font-medium text-gray-900">{value}</dd>
+              <dt className="text-sm text-gray-600">{label}</dt>
+              <dd className="mt-1 text-[15px] font-medium text-gray-900">{value}</dd>
             </div>
           ))}
         </dl>
       </header>
 
-      <div className="mt-14">
-        <Figure
-          src="/images/casestudy/aiex/hero.jpg"
-          alt="The aiuxdesign.guide homepage: Turn Your Design Into Claude Skills, with a free audit and no signup"
-          caption="Where it is now. The audit is still the front door; skills are what you take away from it."
-          width={1145}
-          height={1064}
-          priority
-        />
-      </div>
+      <ol className="mx-auto mt-14 grid w-full max-w-5xl px-6 md:grid-cols-5">
+        {CHAPTERS.map(c => (
+          <li
+            key={c.what}
+            className="relative border-l-2 border-gray-900 pb-8 pl-6 last:pb-0 md:border-l-0 md:border-t-2 md:pb-0 md:pl-0 md:pr-5 md:pt-6"
+          >
+            <span
+              aria-hidden
+              className="absolute -left-[8px] top-1 h-3.5 w-3.5 rounded-full bg-gray-900 md:-top-[8px] md:left-0"
+            />
+            <span className="block text-sm text-gray-600">{c.when}</span>
+            <span className="mt-1 block text-[20px] font-semibold leading-snug text-gray-900">{c.what}</span>
+            <span className="mt-1 block text-base text-gray-700">{c.learned}</span>
+          </li>
+        ))}
+      </ol>
 
-      {/* ---------- 01 ---------- */}
-      <Section index="01" title="Nowhere to look">
+      <Section index="01" title="I thought they needed examples">
         <p>
-          I was designing for AI, with AI, and I wanted to know how other people were solving the same problems. There
-          was no good answer. Figma templates and Dribbble shots show you what an AI product <em>looks</em> like: the
-          polish, the gradient, the imagined screen. None of them show you how the thing behaves when the model is
-          uncertain, or wrong, or slow.
+          I was designing for AI, with AI, and I wanted to know how other people were solving the same problems. Figma
+          templates and Dribbble shots show you what an AI product <em>looks</em> like. None of them show you how it
+          behaves when the model is uncertain, or wrong, or slow.
         </p>
         <p>
-          So I made a folder called <span className="font-mono text-[15px]">aiuxdesignpatterns</span> and started saving
-          screenshots of real shipped products. That was the whole thing for a while. Eventually it seemed worth putting
-          somewhere other than my own machine, so it went on GitHub and onto Vercel.
+          So I made a folder called aiuxdesignpatterns and started saving screenshots of real shipped products.
+          Eventually it seemed worth putting somewhere other than my own machine.
         </p>
-        <Pull>The reference I wanted didn&rsquo;t exist, so the first version of this was just me keeping notes.</Pull>
       </Section>
+      <Pull>The reference I wanted didn&rsquo;t exist, so the first version of this was just me keeping notes.</Pull>
 
-      {/* ---------- 02 ---------- */}
-      <Section index="02" title="The demo that changed what it was">
+      <Section index="02" title="Then I thought they needed to try it">
         <p>
           Looking at the Human-in-the-Loop page, I realised a screenshot still wasn&rsquo;t enough. You cannot tell from
           a static image what happens when a reviewer disagrees with the model. So I built a small working version and
           put it under the screenshots, for my own reference.
         </p>
         <p>
-          That was the turn. A working example answers the question a screenshot leaves open, and if it helped me it
-          would help the next person arriving with the same question. Every pattern got one. Thirty-eight patterns, each
-          with a live micro-app, the code behind it, and an honest account of when the pattern is the wrong choice.
+          A working example answers the question a screenshot leaves open. Every pattern got one, along with an honest
+          account of when the pattern is the wrong choice.
         </p>
       </Section>
-
       <Figure
         src="/images/casestudy/aiex/micro-app.jpg"
-        alt="The Human-in-the-Loop pattern page showing a working content moderation queue you can interact with, plus a Preview and Code toggle"
-        caption="The Human-in-the-Loop micro-app. Flag something, approve it, override the model, then read the code that does it."
+        alt="The Human-in-the-Loop pattern page with a working content moderation queue"
+        caption="Flag something, approve it, or overrule the AI. The working version sits under the real examples."
         width={1145}
         height={1064}
       />
 
-      {/* ---------- 03 ---------- */}
-      <Section index="03" title="Then an engineering problem">
-        <p>
-          Writing about the patterns on Medium showed me people were actively looking for this. That raised a harder
-          question: if 38 patterns describe what good looks like, could one system read <em>any</em> interface against
-          all of them and say something genuinely useful?
-        </p>
-        <p>
-          The audit tool is where I went to find out. Upload a screenshot, and it works out what kind of surface it is,
-          checks it against the patterns that actually apply, and returns the gaps with the evidence for each one. Free,
-          and no signup, which is still the thing none of the alternatives offer.
-        </p>
-        <Steps
-          items={[
-            {
-              label: 'It evaluates, it does not learn',
-              body: 'Each audit is independent. Nothing carries over between runs, and no signal adjusts the model. This is an evaluation harness, not a system that improves itself.',
-            },
-            {
-              label: 'A critic stage, built and held back',
-              body: 'A second pass judges each finding against a quality rubric (keep, sharpen or drop, and whether the evidence is actually visible in the screenshot). A revision step then fixes what it flags, inside a 55-second budget so it cannot run past the timeout.',
-            },
-            {
-              label: 'Off in production, deliberately',
-              body: 'The loop sits behind a flag that is switched off. It costs latency on a free tool and I have not proven it earns that. What users get today is the single analysis pass.',
-            },
-          ]}
-        />
-      </Section>
-
-      {/* ---------- 04 ---------- */}
-      <Section index="04" title="Twice I asked, twice I changed direction">
+      <Section index="03" title="They asked for something else">
         <p>
           I ran a survey asking what would make the site more useful. Over 60% wanted something that closed the gap
-          between design and engineering, not more patterns. So I wrote guides. There are eight now, and the two people
-          stay longest in, three to four hours, are Claude Code for Designers and Building Conversational UI.
+          between design and engineering, not more patterns. So I wrote courses. There are twelve now.
         </p>
         <p>
-          A later survey said something different: people wanted help turning all of this into Claude skills they could
-          actually use while working. So every pattern now downloads as one. That is the current headline, and it is the
-          third thing this product has been.
+          They became the reason most people find the site. Over the last six months, search visits to courses doubled
+          while patterns stayed flat.
         </p>
-        <Pull>
-          I have changed the front door twice, and both times because I asked and the answer wasn&rsquo;t what I
-          expected.
-        </Pull>
+        <div className="grid gap-10 pt-2 sm:grid-cols-2">
+          {CLICKS.map(c => (
+            <div key={c.name}>
+              <h3 className="text-[19px] font-semibold text-gray-900">{c.name}</h3>
+              {c.rows.map(([label, n], i) => (
+                <div key={label} className="mt-4">
+                  <div className="flex justify-between text-base text-gray-700">
+                    <span>{label}</span>
+                    <span className="tabular-nums">{n.toLocaleString('en-US')} visits from search</span>
+                  </div>
+                  <div
+                    className={`mt-1.5 h-4 rounded ${i ? 'bg-gray-900' : 'bg-gray-400'}`}
+                    style={{ width: `${(n / 1200) * 100}%` }}
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <p>
+          One likely reason is that Google now answers &ldquo;what is&rdquo; searches on its own page. It can define a
+          pattern for you. It can&rsquo;t take you through a course.
+        </p>
+        <p>
+          Courses have their own problem. Most people finish one or two lessons and leave. Of 45 people who finished at
+          least one lesson of the evals course, 3 finished all five.
+        </p>
+        <Yours>What did you change once you saw that courses were what people came for?</Yours>
       </Section>
-
-      {/* ---------- 05 ---------- */}
-      <Section index="05" title="The number that was wrong">
-        <p>
-          When I made the audit the front door, I gated the decision on data rather than on how it felt. Then the funnel
-          read badly. In one fortnight, only a sixth of people who picked a product type got a useful result back. I
-          concluded people were uploading the wrong kind of screenshot and started designing fixes for that.
-        </p>
-        <p>
-          Before building them, I grouped the sessions by IP hash. Six of the seven were me: my own testing across two
-          Macs and three Windows browsers. One row was a real person, and for that person the tool had worked on the
-          first try, with the maximum number of images.
-        </p>
-        <p>
-          There was no quality problem. There was one real user in fourteen days. The bottleneck was not the product at
-          all, it was that almost nobody had arrived yet. Every fix I had been about to build would have addressed a
-          failure that did not exist.
-        </p>
-        <Steps
-          items={[
-            {
-              label: 'What I changed',
-              body: 'A test-mode flag so my own sessions tag themselves, and a standing rule: no conclusion from this table without first asking whether the rows are real users or me.',
-            },
-            {
-              label: 'What it cost',
-              body: 'Two weeks of reading a metric that was mostly my own reflection, and one fully-argued diagnosis that was wrong from the first line.',
-            },
-            {
-              label: 'What it was worth',
-              body: 'When the traffic did arrive, the same funnel showed 85% of real completions returning useful gaps. The product had been fine the whole time.',
-            },
-          ]}
-        />
-      </Section>
-
-      {/* ---------- 06 ---------- */}
-      <Section index="06" title="The leak I did find">
-        <p>
-          Once there were real users, one drop dominated everything: of the people who watched the demo on the homepage,
-          only about a fifth went on to start an audit of their own. Everything downstream of that click was healthy .
-          Most people who started, finished, and most who finished got useful results.
-        </p>
-        <p>
-          My first theory was that the interactive demo was satisfying people instead of converting them. The data said
-          no: only 14% of viewers ever clicked one of its hotspots, and non-converters were leaving without touching it
-          at all. The decision was happening above the fold, before the demo mattered. Which also told me the demo
-          itself was doing far less work than its complexity deserved.
-        </p>
-        <Pull>The thing I built most carefully turned out to be the thing almost nobody touched.</Pull>
-        <p>
-          I did not then run an A/B test, because at this traffic a realistic improvement would take about fourteen
-          weeks to reach significance. Instead I pre-registered what would count as a win before changing anything, and
-          measured before and after against that bar.
-        </p>
-      </Section>
-
       <Figure
-        src="/images/casestudy/aiex/demo-pins.jpg"
-        alt="The homepage interactive demo: a mock dashboard with numbered hotspots and a panel listing five audit findings"
-        caption="The homepage demo. Only 14% of the people who saw it ever clicked a hotspot."
-        width={1145}
-        height={1064}
+        src="/images/casestudy/aiex/courses-dec-2026.jpg"
+        alt="The courses page asking What do you want to learn about AI UX, with questions to choose from"
+        caption="The courses page now starts from the question someone arrives with."
+        width={1920}
+        height={1200}
       />
 
-      {/* ---------- 07 ---------- */}
-      <Section index="07" title="Where it stands">
+      <Section index="04" title="I thought they needed a tool">
         <p>
-          It is live, it is free, and it gets found without me doing anything: organic search, plus a steady trickle of
-          people arriving from ChatGPT, Perplexity, Claude and Gemini citing it in their answers. That last part I did
-          not plan and cannot take credit for designing.
+          If 38 patterns describe what good looks like, could one system read <em>any</em> interface against all of them
+          and say something useful? The audit tool is where I went to find out. Upload a screenshot and it lists what
+          could be better. In May 2026 I made it the front door.
         </p>
-        <Shipped
-          built={[
-            '38 patterns, each with a working micro-app and its source',
-            'Free screenshot audit, no signup, no account',
-            'Self-critiquing evaluation harness (behind a flag)',
-            'Eight guides, the longest holding attention for hours',
-            'Every pattern downloadable as a Claude skill',
-            'Analytics and a database read I actually check',
-            'Daily AI UX news, sourced and deduplicated',
-          ]}
-          notBuilt={[
-            'Widening the demo-to-start drop, the known open leak',
-            'An email capture that captures anything at all',
-            'Enough traffic to run a properly powered test',
-          ]}
-        />
+        <p>Few people came looking for it. In the six months to September 2026 it got 12 visits from
+          search. One course page got 205.</p>
+        <div className="grid gap-8 border-t border-gray-200 pt-8 sm:grid-cols-2">
+          <div>
+            <h3 className="text-[20px] font-semibold text-gray-900">The user was me</h3>
+            <p className="mt-2 text-[17px] leading-relaxed md:text-[18px]">
+              In one fortnight the audit looked broken for most people. Before building fixes, I grouped the visits.
+              Six of the seven were my own testing. My test visits are now marked, so they stay out of the numbers.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-[20px] font-semibold text-gray-900">The tool was guessing</h3>
+            <p className="mt-2 text-[17px] leading-relaxed md:text-[18px]">
+              I checked 116 of its findings by hand, and 94 were about things a screenshot can&rsquo;t show. Many of
+              those now appear as questions to check. On screens it hadn&rsquo;t seen, the number of guesses barely
+              fell, so this is still open.
+            </p>
+          </div>
+        </div>
       </Section>
 
-      <div className="mx-auto w-full max-w-3xl px-6 pb-8">
-        <p className="border-t border-gray-200 pt-8 text-sm leading-relaxed text-gray-500">
-          Every figure here is a dated reading from a specific window, not a running total. Two of the readings quoted
-          were later corrected, which is the subject of section 05. The site is live if you want to check any of it.
+      <Section index="05" title="Now I think they need it where they work">
+        <p>
+          A later survey said people wanted help turning all of this into Claude skills they could actually use while
+          working. So every pattern now downloads as one, and an AI tool can use it while it builds.
+        </p>
+        <p>Skills have led the homepage since 3 December 2026. It is too early to say whether that is right.</p>
+      </Section>
+      <Figure
+        src="/images/casestudy/aiex/home-dec-2026.jpg"
+        alt="The aiuxdesign.guide homepage in December 2026: AIUX skills for your AI tool"
+        caption="The homepage in December 2026."
+        width={1920}
+        height={1200}
+      />
+
+      <Section index="06" title="People come. Nobody has paid yet.">
+        <p>
+          Search visits went from less than one a day to about twenty. 319 people get the daily newsletter.
+        </p>
+        <div
+          role="img"
+          aria-label="Average visits a day from Google search, rising from 0.7 in November 2025 to 19.4 in October 2026 and 16.9 in early November. July has no record."
+          className="pt-2"
+        >
+          <div className="flex h-[220px] items-end gap-1 border-b border-gray-400 md:gap-2">
+            {SEARCH.map(([m, v]) => (
+              <div key={m} className="flex h-full min-w-0 flex-1 flex-col justify-end text-center">
+                <span className="text-[11px] tabular-nums text-gray-700 sm:text-sm">{v === null ? '?' : v.toFixed(1)}</span>
+                <div
+                  className={v === null ? 'h-0' : 'rounded-t bg-gray-900'}
+                  style={v === null ? undefined : { height: `${(v / 22) * 100}%` }}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="mt-2 flex justify-between text-sm text-gray-600">
+            <span>Nov 2025</span>
+            <span>Nov 2026</span>
+          </div>
+        </div>
+        <p className="!text-base">
+          Average visits a day from Google search. July has no record. June, August and the last bar cover part of the
+          month.
+        </p>
+        <p>
+          Selling has not worked so far. A paid audit service got no enquiries in six months. A paid workshop in
+          September had 107 people waiting for approval and no payments. Some of them thought they already had a seat,
+          so that test was also badly set up.
+        </p>
+        <Yours>What would you do differently if you started again, and what are you trying next?</Yours>
+      </Section>
+
+      <div className="mx-auto w-full max-w-[820px] px-6 pb-8">
+        <p className="border-t border-gray-200 pt-8 text-base leading-relaxed text-gray-600">
+          Every figure here is a dated reading, not a running total. Site figures are from December 2026, and the audit
+          study is from October 2026.
         </p>
       </div>
 
