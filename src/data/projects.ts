@@ -152,7 +152,7 @@ export const projects: Project[] = [
     description:
       // Follows the live homepage (checked 17 Dec 2026): skills lead, the audit follows.
       '38 AI UX patterns as skills for Claude, Cursor, Copilot and Codex, so they build AI features people trust. Plus a free audit that scores a screenshot against the same patterns.',
-    statLabel: '3,000+ designers using',
+    statLabel: '3,000+ monthly visitors',
     citedBy: ['Claude', 'Perplexity'],
     detail: {
       problem: 'Designers shipping AI features still judge them with heuristics written before AI existed.',
