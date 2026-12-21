@@ -36,6 +36,30 @@ const TOP_PAGES: [string, number][] = [
   ['December 2026', 6],
 ];
 
+/** Dates are when each one was added to the aiux code. Newsletter counts read 21 December 2026. */
+const HELPERS = [
+  {
+    name: 'Newsletter agent',
+    since: 'Dec 2025',
+    does: 'Reads the news and writes a draft every day. I review it before it goes out. So far 344 published, and 31 I rejected.',
+  },
+  {
+    name: 'Newsletter watchdog',
+    since: 'Apr 2026',
+    does: 'An automatic check. If the day has no draft, it starts one again and emails me.',
+  },
+  {
+    name: 'Speed monitor',
+    since: 'Jun 2026',
+    does: 'An automatic check. It emails me when pages get slow for real visitors.',
+  },
+  {
+    name: 'QA agent',
+    since: 'Sep 2026',
+    does: 'Works out which pages a change could break, visits them, and reports back. It also checks the whole site weekly.',
+  },
+];
+
 const BOOTCAMP = 'https://medium.com/design-bootcamp/';
 
 /** Claps and comments are the readings already saved in src/data/projects.ts. */
@@ -343,7 +367,30 @@ export default function AiexCaseStudy() {
         height={1200}
       />
 
-      <Section index="06" title="It found its audience. Next is testing if people are willing to pay.">
+      <Section index="06" title="I kept finding bugs, so I built agents to catch them">
+        <p>
+          One person can&rsquo;t check every page after every change. So these run without me, and I make the calls.
+        </p>
+        <ul className="divide-y divide-gray-200 border-y border-gray-200">
+          {HELPERS.map(h => (
+            <li key={h.name} className="grid gap-1 py-4 sm:grid-cols-[2fr_1fr_3fr] sm:gap-6">
+              <span className="text-[18px] font-semibold text-gray-900">{h.name}</span>
+              <span className="text-[17px] text-gray-700">{h.since}</span>
+              <span className="text-[17px] leading-relaxed text-gray-700">{h.does}</span>
+            </li>
+          ))}
+        </ul>
+        <p>
+          In its first weekly check, the QA agent warned that a poll page could show a newsletter I hadn&rsquo;t sent
+          yet. I fixed it the next day.
+        </p>
+        <p>
+          The agents need checking too. Some weekly checks have stopped before finishing. When that happens, I get a
+          report saying so.
+        </p>
+      </Section>
+
+      <Section index="07" title="It found its audience. Next is testing if people are willing to pay.">
         <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">1. More people find it</h3>
         <p>Search visits grew from less than one a day to about twenty.</p>
         <div
@@ -420,7 +467,7 @@ export default function AiexCaseStudy() {
         </p>
       </Section>
 
-      <Section index="07" title="What I wrote along the way">
+      <Section index="08" title="What I wrote along the way">
         <p>I write about designing for AI in Bootcamp on Medium. These three got the most response.</p>
         <ul className="divide-y divide-gray-200 border-y border-gray-200">
           {ARTICLES.map(a => (
