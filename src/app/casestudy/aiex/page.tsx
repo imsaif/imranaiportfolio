@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { ReactNode } from 'react';
 
 import { Figure, Pull, Section } from '../cognition/sections';
@@ -198,13 +199,14 @@ export default function AiexCaseStudy() {
 
       <Section index="01" title="I thought they needed examples">
         <p>
-          I was designing for AI, with AI, and I wanted to know how other people were solving the same problems. Figma
-          templates and Dribbble shots show you what an AI product <em>looks</em> like. None of them show you how it
-          behaves when the model is uncertain, or wrong, or slow.
+          I was working on AI products at NewGlobe, and I wanted to know how other people were solving the same
+          problems. So I saved screenshots of good design and bad design. Figma templates and Dribbble shots show you
+          what an AI product <em>looks</em> like. None of them show you how it behaves when the model is uncertain, or
+          wrong, or slow.
         </p>
         <p>
-          So I made a folder called aiuxdesignpatterns and started saving screenshots of real shipped products.
-          Eventually it seemed worth putting somewhere other than my own machine.
+          They went into a folder called aiuxdesignpatterns, all from real shipped products. Eventually it seemed worth
+          putting somewhere other than my own machine.
         </p>
       </Section>
       <Pull>The reference I wanted didn&rsquo;t exist, so the first version of this was just me keeping notes.</Pull>
@@ -489,6 +491,15 @@ export default function AiexCaseStudy() {
           My first two attempts to sell taught me what to fix. A paid audit service got no enquiries in six months. A
           paid workshop in September had 107 people waiting for approval and no payments. Some of them thought they
           already had a seat, so that test was also badly set up.
+        </p>
+        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">It helped my work at NewGlobe too</h3>
+        <p>
+          While I was designing{' '}
+          <Link href="/casestudy/cognition" className="font-medium text-gray-900 underline underline-offset-4">
+            Cognition, NewGlobe&rsquo;s AI assistant
+          </Link>
+          , I kept going back to the patterns I had recorded. I used them most for two things: how it says no to
+          questions outside its scope, and how it shows its working.
         </p>
         <h3 className="pt-4 text-[20px] font-semibold text-gray-900">What I would do differently</h3>
         <p>
