@@ -120,19 +120,24 @@ export default function AiexCaseStudy() {
           How I worked
         </h2>
         <WorkLoop />
+        <h2 className="!mb-0 pt-6 text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[32px]">
+          How it started
+        </h2>
+        <p>
+          I was working on AI products at NewGlobe, and I wanted to know how other people were solving the same
+          problems. So I saved screenshots of good design and bad design, all from real shipped products. They went into
+          a folder called aiuxdesignpatterns.
+        </p>
       </section>
+
+      <Pull>The reference I wanted didn&rsquo;t exist, so the first version of this was just me keeping notes.</Pull>
 
       <Section index="01" title="I thought designers needed examples">
         <p>
-          I was working on AI products at NewGlobe, and I wanted to know how other people were solving the same
-          problems. So I saved screenshots of good design and bad design.
-        </p>
-        <p>
-          My screenshots went into a folder called aiuxdesignpatterns, all from real shipped products. Eventually it
-          seemed worth putting somewhere other than my own machine.
+          Eventually the folder seemed worth putting somewhere other than my own machine. In April 2025 I put it online
+          as a library of examples.
         </p>
       </Section>
-      <Pull>The reference I wanted didn&rsquo;t exist, so the first version of this was just me keeping notes.</Pull>
 
       <Section index="02" title="Then I saw a screenshot wasn’t enough">
         <p>
