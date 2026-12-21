@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { ReactNode } from 'react';
 
@@ -53,32 +52,6 @@ const HELPERS = [
     name: 'QA agent',
     since: 'Sep 2026',
     does: 'Works out which pages a change could break, visits them, and reports back. It also checks the whole site weekly.',
-  },
-];
-
-/** The October 2026 audit study: 41 screenshots, 116 findings, then 19 screenshots it had not seen. */
-const EVAL_STEPS = [
-  {
-    step: 'I reviewed 41 audits by hand',
-    found: 'One question each: would I be happy if a real person got this? On my first pass, 29 passed and 12 failed.',
-  },
-  {
-    step: 'Claude reviewed the same 41',
-    found:
-      'It couldn\u2019t see my answers. We disagreed on 13, and I made the final call. That left 23 passes and 18 fails.',
-  },
-  {
-    step: 'I checked every finding',
-    found: 'Of 116 findings, 94 were guesses, including many in audits I had passed.',
-  },
-  {
-    step: 'I fixed the cause',
-    found:
-      'The instructions let the tool report things it couldn\u2019t see. Now those become questions for the designer to check.',
-  },
-  {
-    step: 'I tried 19 new screens',
-    found: 'Guesses barely fell there, so this is still open.',
   },
 ];
 
@@ -245,43 +218,20 @@ export default function AiexCaseStudy() {
             </p>
           </div>
         </div>
-        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">How I tested it</h3>
-        <ol className="divide-y divide-gray-200 border-y border-gray-200">
-          {EVAL_STEPS.map(e => (
-            <li key={e.step} className="grid gap-1 py-4 sm:grid-cols-[2fr_3fr] sm:gap-6">
-              <span className="text-[18px] font-semibold text-gray-900">{e.step}</span>
-              <span className="text-[17px] leading-relaxed text-gray-700">{e.found}</span>
-            </li>
-          ))}
-        </ol>
-        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">The same guess, before and after</h3>
-        <div className="grid items-start gap-8 sm:grid-cols-2">
-          <figure>
-            <Image
-              src="/images/casestudy/aiex/perplexity-answer.png"
-              alt="A Perplexity answer about the Beatles with small numbered citations after each paragraph"
-              width={400}
-              height={305}
-              className="w-full rounded-lg border border-gray-300"
-            />
-            <figcaption className="mt-2 text-base text-gray-600">The screenshot I gave the audit</figcaption>
-          </figure>
-          <div className="space-y-6">
-            <div>
-              <p className="!mb-0 text-base text-gray-600">Before, listed as a problem</p>
-              <p className="!mb-0 mt-1 text-[18px] leading-relaxed text-gray-900">
-                &ldquo;there is no hover tooltip showing the source title/snippet inline&rdquo;
-              </p>
-            </div>
-            <div className="border-t border-gray-300 pt-6">
-              <p className="!mb-0 text-base text-gray-600">After, asked as a question</p>
-              <p className="!mb-0 mt-1 text-[18px] font-medium leading-relaxed text-gray-900">
-                &ldquo;Do the inline citation superscripts reveal a source preview card or tooltip on hover on
-                desktop?&rdquo;
-              </p>
-            </div>
-          </div>
-        </div>
+        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">How I tested it</h3>
+        <p>
+          I reviewed 41 audits by hand, asking one question each time: would I be happy if a real person got this? Then
+          Claude reviewed the same 41 without seeing my answers. We disagreed on 13, and I made the final call.
+        </p>
+        <AuditReviews />
+        <p>Then I checked every finding, one by one. Many of the guesses were in audits I had passed.</p>
+        <Findings />
+        <p>
+          The instructions let the tool report things it couldn&rsquo;t see. I changed them, so now those become
+          questions for the designer to check.
+        </p>
+        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">The same guess, before and after</h3>
+        <BeforeAfter />
         <p>
           A still picture can&rsquo;t show what happens on hover, so now it asks. I wrote about this in{' '}
           <Outbound href={`${BOOTCAMP}ai-cant-see-your-design-so-it-guesses-c50e3695f01a`}>
@@ -293,6 +243,12 @@ export default function AiexCaseStudy() {
           </Outbound>
           .
         </p>
+        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">Then I tried 19 new screens</h3>
+        <p>
+          Guesses fell on the screens I had used while fixing it. On screens the tool hadn&rsquo;t seen, they barely
+          fell, so this is still open.
+        </p>
+        <NewScreens />
         <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">
           I built a prompts page too, then took it out
         </h3>

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ReactNode } from 'react';
 import { MdMail, MdPerson } from 'react-icons/md';
 
@@ -245,6 +246,132 @@ export function CourseFinishers() {
             <MdPerson key={i} aria-hidden className={`h-auto w-full ${i < 3 ? 'text-gray-900' : 'text-gray-400'}`} />
           ))}
         </div>
+      </div>
+    </Panel>
+  );
+}
+
+/** The October 2026 audit study. */
+const REVIEWS: [string, number, number][] = [
+  ['My first pass', 29, 12],
+  ['After the second review', 23, 18],
+];
+
+export function AuditReviews() {
+  return (
+    <Panel note="One tile per audit, 41 each time. Dark tiles failed.">
+      <div className="space-y-12">
+        {REVIEWS.map(([when, pass, fail]) => (
+          <div key={when} role="img" aria-label={`${when}: ${pass} audits passed and ${fail} failed.`}>
+            <p className="text-lg text-gray-700">{when}</p>
+            <p className="mt-1 text-gray-900">
+              <span className={BIG}>{fail}</span> <span className="text-lg text-gray-700">failed, {pass} passed</span>
+            </p>
+            <div className="mt-4 grid grid-cols-[repeat(14,minmax(0,1fr))] gap-1 md:grid-cols-[repeat(21,minmax(0,1fr))] md:gap-2">
+              {Array.from({ length: 41 }, (_, i) => (
+                <span key={i} className={`aspect-square rounded-sm ${i < fail ? 'bg-gray-900' : 'bg-gray-300'}`} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+export function Findings() {
+  return (
+    <Panel note="One tile per finding, marked by hand. Dark tiles are guesses.">
+      <div role="img" aria-label="Of 116 findings, 94 were guesses.">
+        <p className={`${BIG} text-gray-900`}>94 of 116</p>
+        <p className="mt-2 text-lg text-gray-700">findings were things a screenshot can&rsquo;t show</p>
+        <div className="mt-6 grid grid-cols-[repeat(15,minmax(0,1fr))] gap-1 md:grid-cols-[repeat(29,minmax(0,1fr))] md:gap-1.5">
+          {Array.from({ length: 116 }, (_, i) => (
+            <span key={i} className={`aspect-square rounded-sm ${i < 94 ? 'bg-gray-900' : 'bg-gray-300'}`} />
+          ))}
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+export function BeforeAfter() {
+  return (
+    <Panel note="The screenshot I gave the audit, and what it said about it.">
+      <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
+        <Image
+          src="/images/casestudy/aiex/perplexity-answer.png"
+          alt="A Perplexity answer about the Beatles with small numbered citations after each paragraph"
+          width={400}
+          height={305}
+          className="w-full rounded-lg border border-gray-300"
+        />
+        <div className="space-y-8 text-gray-900">
+          <div>
+            <p className="text-lg text-gray-700">Before, listed as a problem</p>
+            <p className="mt-2 text-[20px] leading-snug md:text-[24px]">
+              &ldquo;there is no hover tooltip showing the source title/snippet inline&rdquo;
+            </p>
+          </div>
+          <div className="border-t border-gray-400 pt-8">
+            <p className="text-lg text-gray-700">After, asked as a question</p>
+            <p className="mt-2 text-[20px] font-bold leading-snug md:text-[24px]">
+              &ldquo;Do the inline citation superscripts reveal a source preview card or tooltip on hover on
+              desktop?&rdquo;
+            </p>
+          </div>
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+/** Guesses out of all findings, counted by the AI reviewer. */
+const RETEST: { name: string; rows: [string, number, number][] }[] = [
+  {
+    name: '41 screens I used while fixing it',
+    rows: [
+      ['Before', 93, 116],
+      ['After', 73, 107],
+    ],
+  },
+  {
+    name: '19 screens it had never seen',
+    rows: [
+      ['Before', 60, 65],
+      ['After', 50, 57],
+    ],
+  },
+];
+
+export function NewScreens() {
+  return (
+    <Panel note="The filled part is guesses. An AI reviewer did this count. I checked it against my own answers: it caught 41 of 44 guesses, but wrongly flagged 5 of 11 good findings.">
+      <div className="grid gap-14 md:grid-cols-2 md:gap-12">
+        {RETEST.map(r => (
+          <div key={r.name}>
+            <h4 className="text-[20px] font-semibold leading-snug text-gray-900 md:text-[22px]">{r.name}</h4>
+            {r.rows.map(([label, n, total], i) => (
+              <div
+                key={label}
+                role="img"
+                aria-label={`${label}: ${n} of ${total} findings were guesses.`}
+                className="mt-7"
+              >
+                <p className="text-lg text-gray-700">{label}</p>
+                <p className={`mt-1 ${i ? 'text-gray-900' : 'text-gray-600'}`}>
+                  <span className={BIG}>{n}</span> <span className="text-lg text-gray-700">of {total}</span>
+                </p>
+                <div className="mt-3 h-14 overflow-hidden rounded bg-gray-300 md:h-20">
+                  <div
+                    className={`h-full ${i ? 'bg-gray-900' : 'bg-gray-500'}`}
+                    style={{ width: `${(n / total) * 100}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
     </Panel>
   );
