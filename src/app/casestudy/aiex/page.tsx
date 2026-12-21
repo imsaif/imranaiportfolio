@@ -48,7 +48,8 @@ export default function AiexCaseStudy() {
           What do designers need to design AI well?
         </h1>
         <p className="mt-6 text-xl leading-relaxed text-gray-700">
-          I started with a folder of screenshots. Today about 3,000 people use it every month. My answer to that question changed along the way, and people&rsquo;s behaviour changed it.
+          I started with a folder of screenshots. Today it is a free site about 3,000 people use every month. My
+          answer to that question changed along the way, and people&rsquo;s behaviour changed it.
         </p>
         <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-gray-200 pt-8 sm:grid-cols-4">
           {META.map(({ label, value }) => (
