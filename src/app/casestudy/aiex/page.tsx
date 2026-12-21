@@ -22,6 +22,7 @@ import {
   WorkLoop,
 } from './AudienceVisuals';
 import HistoryBrowser from './HistoryBrowser';
+import StoryVideo from './StoryVideo';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 
@@ -86,6 +87,7 @@ export default function AiexCaseStudy() {
         <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-tight text-gray-900 md:text-[56px]">
           What do designers need to design well with AI?
         </h1>
+        <StoryVideo />
         <p className="mt-6 text-xl leading-relaxed text-gray-700">
           I started with a folder of screenshots. Today it is a free site for designers, used by about 3,000 people
           every month. My answer to that question changed along the way, and people&rsquo;s behaviour changed it.
