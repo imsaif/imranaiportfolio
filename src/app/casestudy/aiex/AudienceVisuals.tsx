@@ -13,17 +13,13 @@ import {
   useState,
 } from 'react';
 import {
-  MdAlarm,
   MdArrowUpward,
-  MdBugReport,
   MdBuild,
   MdCallSplit,
   MdFactCheck,
   MdHearing,
   MdMail,
-  MdNewspaper,
   MdPerson,
-  MdSpeed,
   MdVisibility,
 } from 'react-icons/md';
 
@@ -593,58 +589,127 @@ export function SitePicture({ src, alt, note, showTo }: { src: string; alt: stri
   );
 }
 
+/** 0 to 1 over a slice of the group's play time, slowing towards the end. */
+function usePart(from: number, until: number) {
+  const time = Math.min(1, Math.max(0, (useContext(Played) - from) / (until - from)));
+  return 1 - (1 - time) ** 3;
+}
+
+/** A shake that dies away, in degrees. */
+function useShake(from: number, degrees: number) {
+  const time = Math.min(1, Math.max(0, (useContext(Played) - from) / (1 - from)));
+  return Math.sin(time * Math.PI * 8) * (1 - time) * degrees;
+}
+
+const LINE = {
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+} as const;
+
+/** Writes its own headline and columns. */
+function NewsIcon() {
+  const parts = [usePart(0, 0.4), usePart(0.3, 0.65), usePart(0.5, 0.8), usePart(0.65, 1)];
+  const blocks = [
+    [6.5, 6.5, 11, 3],
+    [6.5, 12, 4.5, 5.5],
+    [13, 12, 4.5, 2],
+    [13, 15.5, 4.5, 2],
+  ];
+  return (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" {...LINE} />
+      {blocks.map(([x, y, width, height], i) => (
+        <rect key={i} x={x} y={y} width={(width ?? 0) * (parts[i] ?? 1)} height={height} fill="currentColor" />
+      ))}
+    </>
+  );
+}
+
+/** The hands turn once round, then the bells ring. */
+function ClockIcon() {
+  const turn = usePart(0, 0.65);
+  const ring = useShake(0.55, 9);
+  return (
+    <>
+      <circle cx="12" cy="13" r="8" {...LINE} />
+      <path d="M12 13V8.5" {...LINE} transform={`rotate(${turn * 360} 12 13)`} />
+      <path d="M12 13l3 2" {...LINE} transform={`rotate(${turn * 30 - 30} 12 13)`} />
+      <path d="M2.8 5.4L6.4 2.4M21.2 5.4L17.6 2.4" {...LINE} transform={`rotate(${ring} 12 13)`} />
+    </>
+  );
+}
+
+/** The needle sweeps up from zero. */
+function SpeedIcon() {
+  const sweep = usePart(0, 0.75);
+  const settle = useShake(0.6, 5);
+  return (
+    <>
+      <path d="M5.2 19.5a9.5 9.5 0 1 1 13.6 0z" {...LINE} />
+      <path d="M12 14l4-5" {...LINE} strokeWidth={2.6} transform={`rotate(${(sweep - 1) * 125 + settle} 12 14)`} />
+      <circle cx="12" cy="14" r="2" fill="currentColor" />
+    </>
+  );
+}
+
+/** The legs and feelers wriggle, then stop. */
+function BugIcon() {
+  const kick = useShake(0, 20);
+  return (
+    <>
+      <path d="M9.8 7.5L7.8 4.8M14.2 7.5l2-2.7" {...LINE} transform={`rotate(${kick / 3} 12 9)`} />
+      {[10, 13.5, 17].map((y, i) => (
+        <g key={y}>
+          <path d={`M9 ${y}H4`} {...LINE} transform={`rotate(${i % 2 ? -kick : kick} 9 ${y})`} />
+          <path d={`M15 ${y}h5`} {...LINE} transform={`rotate(${i % 2 ? -kick : kick} 15 ${y})`} />
+        </g>
+      ))}
+      <rect x="7.5" y="7" width="9" height="13.5" rx="4.5" fill="currentColor" />
+      <path d="M10.3 12h3.4M10.3 15.5h3.4" fill="none" stroke="#162036" strokeWidth="1.8" />
+    </>
+  );
+}
+
 const HELPERS = [
   {
-    Icon: MdNewspaper,
+    Icon: NewsIcon,
     name: 'Newsletter agent',
     since: 'Dec 2025',
     does: 'Reads the news and writes a draft every day. I review it before it goes out. So far 344 published, and 31 I rejected.',
   },
   {
-    Icon: MdAlarm,
+    Icon: ClockIcon,
     name: 'Newsletter watchdog',
     since: 'Apr 2026',
     does: 'An automatic check. If the day has no draft, it starts one again and emails me.',
   },
   {
-    Icon: MdSpeed,
+    Icon: SpeedIcon,
     name: 'Speed monitor',
     since: 'Jun 2026',
     does: 'An automatic check. It emails me when pages get slow for real visitors.',
   },
   {
-    Icon: MdBugReport,
+    Icon: BugIcon,
     name: 'QA agent',
     since: 'Sep 2026',
     does: 'Works out which pages a change could break, visits them, and reports back. It also checks the whole site weekly.',
   },
 ];
 
-/** Grows its icon from the bottom left as the group plays. */
-function GrowIn({ from, children }: { from: number; children: ReactNode }) {
-  const time = Math.min(1, Math.max(0, (useContext(Played) - from) / 0.7));
-  const share = 1 - (1 - time) ** 3;
-  return (
-    <div
-      aria-hidden
-      className="shrink-0 origin-bottom-left"
-      style={{ transform: `scale(${0.25 + 0.75 * share})`, opacity: Math.min(1, share * 2) }}
-    >
-      {children}
-    </div>
-  );
-}
-
 export function Helpers() {
   return (
     <Panel>
       <ul className="grid gap-8 md:grid-cols-2 md:gap-x-10 md:gap-y-10">
-        {HELPERS.map(({ Icon, name, since, does }, i) => (
+        {HELPERS.map(({ Icon, name, since, does }) => (
           <li key={name} className="!m-0">
-            <Live seconds={1.1} steady className="flex gap-4">
-              <GrowIn from={(i % 2) * 0.3}>
-                <Icon className="h-11 w-11 text-white md:h-12 md:w-12" />
-              </GrowIn>
+            <Live seconds={1.8} steady className="flex gap-4">
+              <svg viewBox="0 0 24 24" aria-hidden className="h-11 w-11 shrink-0 text-white md:h-12 md:w-12">
+                <Icon />
+              </svg>
               <div className="min-w-0 flex-1">
                 <h3 className="!m-0 text-[20px] font-semibold leading-tight text-white">{name}</h3>
                 <p className="!m-0 !mt-1 text-base leading-snug text-slate-300">Since {since}</p>
