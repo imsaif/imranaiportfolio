@@ -193,8 +193,11 @@ export default function AiexCaseStudy() {
         </p>
         <p>
           So I changed the homepage to skills. Each pattern now downloads as a skill that an AI tool uses while it
-          builds, which connects the patterns to the work. Skills have led the homepage since 3 December 2026, and it is
-          too early to see the result.
+          builds, which connects the patterns to the work. Skills have led the homepage since 3 December 2026.
+        </p>
+        <p>
+          It is a promising start. In the first 18 days, 23 people downloaded skills, up from 8 in the 18 days before. I
+          also stopped asking for an email that day, so both changes played a part.
         </p>
       </Section>
       <Figure

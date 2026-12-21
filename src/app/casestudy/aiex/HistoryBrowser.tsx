@@ -4,7 +4,7 @@ import { track } from '@vercel/analytics';
 import Image from 'next/image';
 import { KeyboardEvent, useEffect, useRef, useState } from 'react';
 
-type Verdict = 'Worked' | 'Partly worked' | 'Did not work' | 'Too early to tell';
+type Verdict = 'Worked' | 'Partly worked' | 'Did not work' | 'Promising start';
 
 type Stop = {
   date: string;
@@ -91,8 +91,9 @@ const STOPS: Stop[] = [
     alt: 'Homepage with the headline AIUX skills for your AI tool',
     caption: 'Homepage, December 2026',
     why: 'Feedback said designers need a bridge between their AI tool and their goal of designing. Skills connect the patterns to that work.',
-    result: 'It has been live since 3 December 2026.',
-    verdict: 'Too early to tell',
+    result:
+      'In the first 18 days, 23 people downloaded skills, up from 8 in the 18 days before. I also stopped asking for an email.',
+    verdict: 'Promising start',
   },
 ];
 
@@ -100,7 +101,7 @@ const MARK: Record<Verdict, string> = {
   Worked: 'bg-gray-900 border-gray-900',
   'Partly worked': 'bg-[linear-gradient(90deg,#111827_50%,#fff_50%)] border-gray-900',
   'Did not work': 'bg-white border-gray-900',
-  'Too early to tell': 'bg-white border-gray-500 border-dashed',
+  'Promising start': 'bg-[radial-gradient(circle,#111827_35%,#fff_40%)] border-gray-900',
 };
 
 function Mark({ verdict }: { verdict: Verdict }) {
