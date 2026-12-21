@@ -177,7 +177,7 @@ export default function HistoryBrowser() {
         <div
           role="tablist"
           aria-label="Dates"
-          className="relative flex bg-gray-100 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="relative flex gap-1 border-b border-gray-300 bg-gray-100 p-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {STOPS.map((s, i) => (
             <button
@@ -193,13 +193,14 @@ export default function HistoryBrowser() {
               tabIndex={i === at ? 0 : -1}
               onClick={() => go(i)}
               onKeyDown={onKey}
-              className={`flex min-h-[56px] min-w-[124px] whitespace-nowrap flex-1 items-center justify-center gap-2 border-b border-r border-gray-300 px-3 text-base last:border-r-0 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-900 ${
-                i === at
-                  ? 'border-b-transparent bg-white font-bold text-gray-900 shadow-[inset_0_3px_0_#111827]'
-                  : 'text-gray-700 hover:bg-gray-200 hover:text-gray-900'
+              className={`flex min-h-[48px] min-w-[124px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 ${
+                i === at ? 'bg-gray-900 font-bold text-white' : 'text-gray-700 hover:bg-gray-200 hover:text-gray-900'
               }`}
             >
-              <Mark verdict={s.verdict} />
+              {/* Same dot, light on the dark selected date. */}
+              <span className={`inline-flex ${i === at ? 'grayscale invert' : ''}`}>
+                <Mark verdict={s.verdict} />
+              </span>
               {s.date}
             </button>
           ))}
@@ -230,14 +231,18 @@ export default function HistoryBrowser() {
             </div>
 
             <div className="flex flex-col">
-              <h3 className="!mb-0 text-[24px] font-bold leading-snug text-gray-900">{stop.title}</h3>
-              <p className="!mb-0 mt-2 flex items-center gap-2 text-[17px] font-medium text-gray-900">
+              <h3 className="!mb-0 text-[24px] font-bold leading-tight tracking-tight md:text-[30px] text-gray-900">
+                {stop.title}
+              </h3>
+              <p className="!mb-0 mt-3 flex items-center gap-2 text-[18px] font-semibold text-gray-900">
                 <Mark verdict={stop.verdict} />
                 {stop.verdict}
               </p>
-              <h4 className="!mb-0 mt-6 text-[17px] font-semibold text-gray-900">Why</h4>
+              <h4 className="!mb-0 mt-5 border-t border-gray-300 pt-4 text-[17px] font-bold text-gray-900">Why</h4>
               <p className="!mb-0 mt-1 text-[17px] leading-relaxed text-gray-700">{stop.why}</p>
-              <h4 className="!mb-0 mt-5 text-[17px] font-semibold text-gray-900">What happened</h4>
+              <h4 className="!mb-0 mt-4 border-t border-gray-300 pt-4 text-[17px] font-bold text-gray-900">
+                What happened
+              </h4>
               <p className="!mb-0 mt-1 text-[17px] leading-relaxed text-gray-700">{stop.result}</p>
               <div className="mt-auto flex items-center gap-3 pt-6">
                 <button type="button" className={step} aria-disabled={at === 0} onClick={() => go(at - 1)}>
