@@ -8,7 +8,7 @@ import captions from './story-captions.json';
 const CAPTIONS = captions as [number, string][];
 
 /**
- * The case study in 85 seconds, in Imran's voice. Nothing downloads until play is pressed.
+ * The case study in about two minutes, in Imran's voice. Nothing downloads until play is pressed.
  * Captions are part of the picture; on phones they would be tiny, so the same words also show below it.
  */
 export default function StoryVideo() {
@@ -57,7 +57,7 @@ export default function StoryVideo() {
           playsInline
           controls={started}
           tabIndex={started ? 0 : -1}
-          aria-label="The aiuxdesign.guide case study in 85 seconds, with captions"
+          aria-label="The aiuxdesign.guide case study in about two minutes, with captions"
           className="h-full w-full"
           onPlay={() => once('aiex_video_started')}
           onEnded={() => once('aiex_video_finished')}
@@ -78,7 +78,7 @@ export default function StoryVideo() {
               <svg aria-hidden viewBox="0 0 24 24" className="h-6 w-6 fill-current">
                 <path d="M7 4.5v15l12.5-7.5z" />
               </svg>
-              Watch the story, 85 seconds
+              Watch the story, 2 minutes
             </span>
           </button>
         )}
