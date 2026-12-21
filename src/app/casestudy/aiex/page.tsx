@@ -107,7 +107,7 @@ export default function AiexCaseStudy() {
 
       <HistoryBrowser />
 
-      <Section index="01" title="I thought they needed examples">
+      <Section index="01" title="I thought designers needed examples">
         <p>
           I was working on AI products at NewGlobe, and I wanted to know how other people were solving the same
           problems. So I saved screenshots of good design and bad design. Figma templates and Dribbble shots show you
@@ -121,7 +121,7 @@ export default function AiexCaseStudy() {
       </Section>
       <Pull>The reference I wanted didn&rsquo;t exist, so the first version of this was just me keeping notes.</Pull>
 
-      <Section index="02" title="Then I thought they needed to try it">
+      <Section index="02" title="Then I saw a screenshot wasn’t enough">
         <p>
           Looking at the Human-in-the-Loop page, I realised a screenshot still wasn&rsquo;t enough. You cannot tell from
           a static image what happens when a reviewer disagrees with the model. So I built a small working version and
@@ -134,7 +134,7 @@ export default function AiexCaseStudy() {
         <WorkingExample />
       </Section>
 
-      <Section index="03" title="They asked for something else">
+      <Section index="03" title="Designers asked for something else">
         <p>
           I ran a survey asking what would make the site more useful. Over 60% wanted something that closed the gap
           between design and engineering, not more patterns. So I wrote courses. There are twelve now.
@@ -162,7 +162,7 @@ export default function AiexCaseStudy() {
         />
       </Section>
 
-      <Section index="04" title="I thought they needed a tool">
+      <Section index="04" title="Then I built them a tool">
         <p>
           If 38 patterns describe what good looks like, could one system read <em>any</em> interface against all of them
           and say something useful? The audit tool is where I went to find out. Upload a screenshot and it lists what
@@ -229,7 +229,7 @@ export default function AiexCaseStudy() {
         </p>
       </Section>
 
-      <Section index="05" title="Then I found they needed a bridge">
+      <Section index="05" title="What was missing was a bridge">
         <p>
           The data said people weren&rsquo;t interested in a new tool. User feedback said what they needed was a
           resource: a bridge between the AI tool they already use and their goal of designing.
@@ -277,19 +277,19 @@ export default function AiexCaseStudy() {
         <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">1. More people find it</h3>
         <p>Search visits grew from less than one a day to about twenty.</p>
         <SearchChart />
-        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">2. They come to learn</h3>
+        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">2. People come to learn</h3>
         <p>
           In spring 2026, one of the twelve most visited pages was a course page. By December it was six. About 320
           people finished at least one lesson in the last four weeks I measured.
         </p>
         <TopPages />
-        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">3. They take it with them</h3>
+        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">3. People take the skills with them</h3>
         <p>
           More people downloaded the skills once they moved to the front. Hundreds of people get the daily newsletter,
           and some of them click through to read more.
         </p>
         <TakeAway />
-        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">4. I watch where they get stuck</h3>
+        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">4. I watch where people get stuck</h3>
         <p>
           I go through Clarity recordings, find faults and fix them. Mostly I saw people waiting for the audit, on a
           screen that promised it would be quick.
