@@ -243,7 +243,8 @@ export default function AiexCaseStudy() {
           month.
         </p>
         <p>
-          My first two attempts to sell taught me what to fix. A paid audit service got no enquiries in six months. A paid workshop in
+          My first two attempts to sell taught me what to fix. A paid audit service got no enquiries in six
+          months. A paid workshop in
           September had 107 people waiting for approval and no payments. Some of them thought they already had a seat,
           so that test was also badly set up. It didn&rsquo;t sell, but I learned from it.
         </p>
