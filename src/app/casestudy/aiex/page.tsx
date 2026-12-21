@@ -1,6 +1,7 @@
 'use client';
 
 import { Figure, Pull, Section } from '../cognition/sections';
+import HistoryBrowser from './HistoryBrowser';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 
@@ -9,14 +10,6 @@ const META: { label: string; value: string }[] = [
   { label: 'Since', value: 'April 2025' },
   { label: 'Made of', value: '38 patterns, 12 courses, daily news' },
   { label: 'Status', value: 'Live at aiuxdesign.guide' },
-];
-
-const CHAPTERS = [
-  { when: 'Apr 2025', what: 'Examples', learned: 'Pictures were not enough' },
-  { when: 'Then', what: 'Working demos', learned: 'People could try it' },
-  { when: 'Oct 2025', what: 'Courses', learned: 'What people search for' },
-  { when: 'Nov 2025', what: 'An audit tool', learned: 'Few came for it' },
-  { when: 'Aug 2026', what: 'Skills', learned: 'A bridge to their work' },
 ];
 
 /** Average Google search visits a day. Null = no daily record was saved. */
@@ -68,22 +61,7 @@ export default function AiexCaseStudy() {
         </dl>
       </header>
 
-      <ol className="mx-auto mt-14 grid w-full max-w-5xl px-6 md:grid-cols-5">
-        {CHAPTERS.map(c => (
-          <li
-            key={c.what}
-            className="relative border-l-2 border-gray-900 pb-8 pl-6 last:pb-0 md:border-l-0 md:border-t-2 md:pb-0 md:pl-0 md:pr-5 md:pt-6"
-          >
-            <span
-              aria-hidden
-              className="absolute -left-[8px] top-1 h-3.5 w-3.5 rounded-full bg-gray-900 md:-top-[8px] md:left-0"
-            />
-            <span className="block text-sm text-gray-600">{c.when}</span>
-            <span className="mt-1 block text-[20px] font-semibold leading-snug text-gray-900">{c.what}</span>
-            <span className="mt-1 block text-base text-gray-700">{c.learned}</span>
-          </li>
-        ))}
-      </ol>
+      <HistoryBrowser />
 
       <Section index="01" title="I thought they needed examples">
         <p>
@@ -262,7 +240,8 @@ export default function AiexCaseStudy() {
       <div className="mx-auto w-full max-w-[820px] px-6 pb-8">
         <p className="border-t border-gray-200 pt-8 text-base leading-relaxed text-gray-600">
           Every figure here is a dated reading, not a running total. Site figures are from December 2026, and the audit
-          study is from October 2026.
+          study is from October 2026. Older screenshots come from the Internet Archive or were rebuilt from the project&rsquo;s
+          saved code.
         </p>
       </div>
 
