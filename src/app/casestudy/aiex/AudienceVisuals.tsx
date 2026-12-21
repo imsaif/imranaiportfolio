@@ -12,7 +12,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { MdMail, MdPerson } from 'react-icons/md';
+import { MdAlarm, MdBugReport, MdMail, MdNewspaper, MdPerson, MdSpeed } from 'react-icons/md';
 
 /** How far the nearest Live group has played, from 0 to 1. */
 const Played = createContext(1);
@@ -91,7 +91,7 @@ function Tile({ i, lit, className }: { i: number; lit: number; className: string
  * A wide navy panel that reaches past the text column. Its colours are fixed, and
  * "only light" stops phones with a dark setting from recolouring them.
  */
-function Panel({ children, note, bleed = false }: { children: ReactNode; note: string; bleed?: boolean }) {
+function Panel({ children, note, bleed = false }: { children: ReactNode; note?: string; bleed?: boolean }) {
   return (
     <figure className="!mb-10 -mx-3 !max-w-none sm:mx-0 lg:-mx-16 xl:-mx-[126px]">
       <div
@@ -102,7 +102,7 @@ function Panel({ children, note, bleed = false }: { children: ReactNode; note: s
       >
         {children}
       </div>
-      <figcaption className="mx-3 mt-3 text-base leading-relaxed text-gray-600 sm:mx-0">{note}</figcaption>
+      {note && <figcaption className="mx-3 mt-3 text-base leading-relaxed text-gray-600 sm:mx-0">{note}</figcaption>}
     </figure>
   );
 }
@@ -545,14 +545,18 @@ export function HomepageOptions() {
 
 export function WorkingExample() {
   return (
-    <Panel note="Approve it, reject it, or pass it on. The working version of the Human-in-the-Loop pattern, as it looks today.">
+    <Panel
+      bleed
+      note="Approve it, reject it, or pass it on. The working version of the Human-in-the-Loop pattern, as it looks today."
+    >
       <Image
         src="/images/casestudy/aiex/working-example.png"
         alt="A content moderation queue: the AI flagged a post with 87% confidence, and a person can approve, reject or escalate it"
         width={1144}
         height={1370}
-        sizes="(max-width: 640px) 100vw, 640px"
-        className="mx-auto h-auto w-full max-w-[640px] rounded-xl"
+        sizes="(max-width: 600px) 100vw, 560px"
+        className="!my-0 mx-auto block w-full max-w-[560px] rounded-t-xl object-cover object-top shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
+        style={{ aspectRatio: '1144 / 772', height: 'auto' }}
       />
     </Panel>
   );
@@ -571,6 +575,69 @@ export function SitePicture({ src, alt, note, showTo }: { src: string; alt: stri
         className="!my-0 block w-full rounded-t-lg object-cover object-top shadow-[0_24px_60px_rgba(0,0,0,0.55)] md:rounded-t-xl"
         style={{ aspectRatio: `1920 / ${showTo}`, height: 'auto' }}
       />
+    </Panel>
+  );
+}
+
+const HELPERS = [
+  {
+    Icon: MdNewspaper,
+    name: 'Newsletter agent',
+    since: 'Dec 2025',
+    does: 'Reads the news and writes a draft every day. I review it before it goes out. So far 344 published, and 31 I rejected.',
+  },
+  {
+    Icon: MdAlarm,
+    name: 'Newsletter watchdog',
+    since: 'Apr 2026',
+    does: 'An automatic check. If the day has no draft, it starts one again and emails me.',
+  },
+  {
+    Icon: MdSpeed,
+    name: 'Speed monitor',
+    since: 'Jun 2026',
+    does: 'An automatic check. It emails me when pages get slow for real visitors.',
+  },
+  {
+    Icon: MdBugReport,
+    name: 'QA agent',
+    since: 'Sep 2026',
+    does: 'Works out which pages a change could break, visits them, and reports back. It also checks the whole site weekly.',
+  },
+];
+
+/** Grows its icon from the bottom left as the group plays. */
+function GrowIn({ from, children }: { from: number; children: ReactNode }) {
+  const time = Math.min(1, Math.max(0, (useContext(Played) - from) / 0.7));
+  const share = 1 - (1 - time) ** 3;
+  return (
+    <div
+      aria-hidden
+      className="origin-bottom-left"
+      style={{ transform: `scale(${0.25 + 0.75 * share})`, opacity: Math.min(1, share * 2) }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function Helpers() {
+  return (
+    <Panel>
+      <ul className="grid gap-12 md:grid-cols-2 md:gap-x-12 md:gap-y-16">
+        {HELPERS.map(({ Icon, name, since, does }, i) => (
+          <li key={name}>
+            <Live seconds={1.1} steady>
+              <GrowIn from={(i % 2) * 0.3}>
+                <Icon className="-ml-1.5 h-[88px] w-[88px] text-white md:-ml-2 md:h-[120px] md:w-[120px]" />
+              </GrowIn>
+              <h3 className="mt-5 text-[24px] font-semibold leading-tight text-white md:text-[28px]">{name}</h3>
+              <p className="mt-1 text-lg text-slate-300">Since {since}</p>
+              <p className="mt-3 text-lg leading-relaxed text-slate-200">{does}</p>
+            </Live>
+          </li>
+        ))}
+      </ul>
     </Panel>
   );
 }
