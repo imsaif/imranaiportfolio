@@ -15,6 +15,8 @@ type Stop = {
   why: string;
   result: string;
   verdict: Verdict;
+  /** What the step was, drawn on a 24px grid. */
+  icon: string;
 };
 
 const DIR = '/images/casestudy/aiex/history/';
@@ -29,6 +31,7 @@ const STOPS: Stop[] = [
     caption: 'Homepage, April 2025',
     why: 'I wanted to see how other people design for AI, and could not find a reference that showed it.',
     result: 'My assumption that patterns would help designers was wrong. A picture cannot show how AI behaves.',
+    icon: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
     verdict: 'Did not work',
   },
   {
@@ -39,6 +42,7 @@ const STOPS: Stop[] = [
     caption: 'Human-in-the-Loop pattern page, November 2025',
     why: 'You cannot tell from a still picture what happens when a person disagrees with the AI.',
     result: 'Every pattern got a working example. Visits from search still stayed flat in 2026.',
+    icon: 'M4 4l7 17 2.5-7.5L21 11z',
     verdict: 'Partly worked',
   },
   {
@@ -50,6 +54,7 @@ const STOPS: Stop[] = [
     why: 'People needed to learn from the basics. In a survey, over 60% wanted help closing the gap between design and engineering.',
     result:
       'Courses became the main way people find the site. Search visits doubled, from 569 to 1,200 in three months.',
+    icon: 'M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z',
     verdict: 'Worked',
   },
   {
@@ -61,6 +66,7 @@ const STOPS: Stop[] = [
     why: 'I wanted to know if one system could read any screen against every pattern and say something useful.',
     result:
       'It worked, but it guessed. I later checked 116 of its findings, and 94 were about things a screenshot cannot show.',
+    icon: 'M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0z M21 21l-4.3-4.3',
     verdict: 'Partly worked',
   },
   {
@@ -72,6 +78,7 @@ const STOPS: Stop[] = [
     why: 'My notes said nobody else offered a free audit like it, so I put it first.',
     result:
       'Few people looked for it. It got 12 visits from search in six months. One user said they would try it once and never come back.',
+    icon: 'M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
     verdict: 'Did not work',
   },
   {
@@ -82,6 +89,7 @@ const STOPS: Stop[] = [
     caption: 'Homepage, October 2026',
     why: 'A later survey asked for help turning the patterns into Claude skills people could use while working.',
     result: 'The headline changed to skills, but the page still opened with the audit.',
+    icon: 'M10 4a2 2 0 1 1 4 0v1h4a1 1 0 0 1 1 1v4h1a2 2 0 1 1 0 4h-1v5a1 1 0 0 1-1 1h-4v-1a2 2 0 1 0-4 0v1H6a1 1 0 0 1-1-1v-4h1a2 2 0 1 0 0-4H5V6a1 1 0 0 1 1-1h4z',
     verdict: 'Partly worked',
   },
   {
@@ -93,20 +101,10 @@ const STOPS: Stop[] = [
     why: 'I was asking people to download patterns. A user told me to simply say these are skills, because that is what they are.',
     result:
       'In the first 18 days, 23 people downloaded skills, up from 8 in the 18 days before. I also stopped asking for an email.',
+    icon: 'M12 3v12 M7 10l5 5 5-5 M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3',
     verdict: 'Promising start',
   },
 ];
-
-const MARK: Record<Verdict, string> = {
-  Worked: 'bg-gray-900 border-gray-900',
-  'Partly worked': 'bg-[linear-gradient(90deg,#111827_50%,#fff_50%)] border-gray-900',
-  'Did not work': 'bg-white border-gray-900',
-  'Promising start': 'bg-[radial-gradient(circle,#111827_35%,#fff_40%)] border-gray-900',
-};
-
-function Mark({ verdict }: { verdict: Verdict }) {
-  return <span aria-hidden className={`inline-block h-3.5 w-3.5 shrink-0 rounded-full border-2 ${MARK[verdict]}`} />;
-}
 
 export default function HistoryBrowser() {
   const [at, setAt] = useState(0);
@@ -177,7 +175,7 @@ export default function HistoryBrowser() {
         <div
           role="tablist"
           aria-label="Dates"
-          className="relative flex gap-1 border-b border-gray-300 bg-gray-100 p-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="relative flex overflow-x-auto bg-gray-100 px-2 pt-2 shadow-[inset_0_-1px_0_#d1d5db] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {STOPS.map((s, i) => (
             <button
@@ -193,13 +191,37 @@ export default function HistoryBrowser() {
               tabIndex={i === at ? 0 : -1}
               onClick={() => go(i)}
               onKeyDown={onKey}
-              className={`flex min-h-[48px] min-w-[124px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 ${
-                i === at ? 'bg-gray-900 font-bold text-white' : 'text-gray-700 hover:bg-gray-200 hover:text-gray-900'
+              className={`relative flex min-h-[80px] min-w-[124px] flex-1 flex-col items-center gap-2 whitespace-nowrap rounded-t-[10px] border border-b-0 pt-3 text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-900 ${
+                i === at
+                  ? 'border-gray-300 bg-white font-bold text-gray-900'
+                  : 'border-transparent text-gray-600 hover:text-gray-900'
               }`}
             >
-              {/* Same dot, light on the dark selected date. */}
-              <span className={`inline-flex ${i === at ? 'grayscale invert' : ''}`}>
-                <Mark verdict={s.verdict} />
+              {/* The timeline. It stops at the selected tab, and at the first and last icons. */}
+              {i !== at && (
+                <span
+                  aria-hidden
+                  className={`absolute top-6 h-0.5 bg-gray-400 ${i === 0 ? 'left-1/2' : '-left-px'} ${
+                    i === STOPS.length - 1 ? 'right-1/2' : '-right-px'
+                  }`}
+                />
+              )}
+              <span
+                className={`relative flex h-[26px] w-[46px] items-center justify-center ${i === at ? '' : 'bg-gray-100'}`}
+              >
+                <svg
+                  aria-hidden
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={i === at ? 2.25 : 1.75}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d={s.icon} />
+                </svg>
               </span>
               {s.date}
             </button>
@@ -234,10 +256,7 @@ export default function HistoryBrowser() {
               <h3 className="!mb-0 text-[24px] font-bold leading-tight tracking-tight md:text-[30px] text-gray-900">
                 {stop.title}
               </h3>
-              <p className="!mb-0 mt-3 flex items-center gap-2 text-[18px] font-semibold text-gray-900">
-                <Mark verdict={stop.verdict} />
-                {stop.verdict}
-              </p>
+              <p className="!mb-0 mt-3 text-[18px] font-semibold text-gray-900">{stop.verdict}</p>
               <h4 className="!mb-0 mt-5 border-t border-gray-300 pt-4 text-[17px] font-bold text-gray-900">Why</h4>
               <p className="!mb-0 mt-1 text-[17px] leading-relaxed text-gray-700">{stop.why}</p>
               <h4 className="!mb-0 mt-4 border-t border-gray-300 pt-4 text-[17px] font-bold text-gray-900">
