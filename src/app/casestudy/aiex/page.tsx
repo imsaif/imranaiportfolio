@@ -214,7 +214,7 @@ export default function AiexCaseStudy() {
 
       <Section index="06" title="It found its audience. Next, it needs to earn.">
         <p>
-          Designers find it and come back. Search visits grew from less than one a day to about twenty, and 319 people get
+          Designers find it. Search visits grew from less than one a day to about twenty, and 319 people get
           the daily newsletter. The next step is turning that audience into income.
         </p>
         <div
@@ -246,7 +246,7 @@ export default function AiexCaseStudy() {
           My first two attempts to sell taught me what to fix. A paid audit service got no enquiries in six
           months. A paid workshop in
           September had 107 people waiting for approval and no payments. Some of them thought they already had a seat,
-          so that test was also badly set up. It didn&rsquo;t sell, but I learned from it.
+          so that test was also badly set up.
         </p>
         <h3 className="pt-4 text-[20px] font-semibold text-gray-900">What I would do differently</h3>
         <p>
