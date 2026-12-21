@@ -19,6 +19,7 @@ import {
   TopPages,
   WaitScreen,
   WorkingExample,
+  WorkLoop,
 } from './AudienceVisuals';
 import HistoryBrowser from './HistoryBrowser';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
@@ -107,12 +108,24 @@ export default function AiexCaseStudy() {
 
       <HistoryBrowser />
 
+      <section className="mx-auto w-full max-w-[820px] space-y-6 px-6 pb-8 pt-12 text-[18px] leading-[1.65] tracking-[-0.01em] text-text-secondary md:text-[20px]">
+        <h2 className="!mb-0 text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[32px]">
+          The problem
+        </h2>
+        <p>
+          Figma templates and Dribbble shots show designers what an AI product <em>looks</em> like. None of them show
+          how it behaves when the model is uncertain, or wrong, or slow.
+        </p>
+        <h2 className="!mb-0 pt-6 text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[32px]">
+          How I worked
+        </h2>
+        <WorkLoop />
+      </section>
+
       <Section index="01" title="I thought designers needed examples">
         <p>
           I was working on AI products at NewGlobe, and I wanted to know how other people were solving the same
-          problems. So I saved screenshots of good design and bad design. Figma templates and Dribbble shots show you
-          what an AI product <em>looks</em> like. None of them show you how it behaves when the model is uncertain, or
-          wrong, or slow.
+          problems. So I saved screenshots of good design and bad design.
         </p>
         <p>
           My screenshots went into a folder called aiuxdesignpatterns, all from real shipped products. Eventually it

@@ -12,7 +12,20 @@ import {
   useRef,
   useState,
 } from 'react';
-import { MdAlarm, MdBugReport, MdMail, MdNewspaper, MdPerson, MdSpeed } from 'react-icons/md';
+import {
+  MdAlarm,
+  MdArrowUpward,
+  MdBugReport,
+  MdBuild,
+  MdCallSplit,
+  MdFactCheck,
+  MdHearing,
+  MdMail,
+  MdNewspaper,
+  MdPerson,
+  MdSpeed,
+  MdVisibility,
+} from 'react-icons/md';
 
 /** How far the nearest Live group has played, from 0 to 1. */
 const Played = createContext(1);
@@ -641,6 +654,92 @@ export function Helpers() {
           </li>
         ))}
       </ul>
+    </Panel>
+  );
+}
+
+const LOOP = [
+  { Icon: MdHearing, name: 'Listen', what: 'Surveys, user messages and Clarity recordings' },
+  { Icon: MdCallSplit, name: 'Decide', what: 'Pick one change, and drop what didn\u2019t work' },
+  { Icon: MdBuild, name: 'Build', what: 'Make a working version with AI tools' },
+  { Icon: MdFactCheck, name: 'Check', what: 'Test it, with agents catching bugs' },
+  { Icon: MdVisibility, name: 'Watch', what: 'See what people do' },
+];
+
+/** One step of the loop. Its circle fills when the line reaches it, and the line then runs on to the next step. */
+function LoopStep({ i, step: { Icon, name, what } }: { i: number; step: (typeof LOOP)[number] }) {
+  const reached = useContext(Played) * (LOOP.length + 1) - i;
+  const lit = reached >= 0.15;
+  const run = Math.min(1, Math.max(0, reached - 0.15));
+  const last = i === LOOP.length - 1;
+  return (
+    <li className="relative !m-0 flex gap-4 pb-7 last:pb-0 md:flex-col md:items-center md:gap-3 md:pb-0 md:text-center">
+      {!last && (
+        <>
+          <span
+            aria-hidden
+            className="absolute bottom-0 left-[27px] top-14 w-0.5 origin-top bg-slate-400 md:hidden"
+            style={{ transform: `scaleY(${run})` }}
+          />
+          <span
+            aria-hidden
+            className="absolute left-[calc(50%+28px)] top-[27px] hidden h-0.5 w-[calc(100%-56px)] origin-left bg-slate-400 md:block"
+            style={{ transform: `scaleX(${run})` }}
+          />
+        </>
+      )}
+      <span
+        aria-hidden
+        className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-200 ${
+          lit ? 'border-white bg-white text-[#162036]' : 'border-slate-500 text-slate-300'
+        }`}
+      >
+        <Icon className="h-7 w-7" />
+      </span>
+      <div className="md:px-1.5">
+        <h3 className="!m-0 text-[20px] font-semibold leading-tight text-white">{name}</h3>
+        <p className="mt-1 text-[17px] leading-snug text-slate-200">{what}</p>
+      </div>
+    </li>
+  );
+}
+
+/** The line that runs from the last step back to the first. */
+function LoopBack() {
+  const share = Math.min(1, Math.max(0, useContext(Played) * (LOOP.length + 1) - LOOP.length));
+  return (
+    <div className="mt-6 md:relative md:mt-4 md:h-12">
+      <div
+        aria-hidden
+        className="absolute left-[10%] right-[10%] top-0 hidden h-8 rounded-b-xl border-2 border-t-0 border-slate-400 md:block"
+        style={{ clipPath: `inset(0 0 0 ${(1 - share) * 100}%)` }}
+      />
+      <MdArrowUpward
+        aria-hidden
+        className="absolute left-[10%] top-[-9px] hidden h-6 w-6 -translate-x-[11px] text-slate-300 md:block"
+        style={{ opacity: share === 1 ? 1 : 0 }}
+      />
+      <p className="flex items-center gap-4 text-[17px] leading-snug text-slate-200 md:absolute md:left-1/2 md:top-[18px] md:-translate-x-1/2 md:bg-[#162036] md:px-4">
+        <span aria-hidden className="flex w-14 justify-center md:hidden">
+          <MdArrowUpward className="h-7 w-7" />
+        </span>
+        Then repeat
+      </p>
+    </div>
+  );
+}
+
+export function WorkLoop() {
+  return (
+    <Panel>
+      <Live seconds={3} steady>
+        <ol className="!m-0 list-none !p-0 md:grid md:grid-cols-5">
+          {LOOP.map((step, i) => (
+            <LoopStep key={step.name} i={i} step={step} />
+          ))}
+        </ol>
+        <LoopBack />
+      </Live>
     </Panel>
   );
 }
