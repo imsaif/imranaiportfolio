@@ -30,6 +30,12 @@ const HOMEPAGE_OPTIONS = [
   },
 ];
 
+/** Course pages among the 12 most visited, from Clarity exports: 8 Apr to 7 May, and 22 Nov to 21 Dec 2026. */
+const TOP_PAGES: [string, number][] = [
+  ['Spring 2026', 1],
+  ['December 2026', 6],
+];
+
 const BOOTCAMP = 'https://medium.com/design-bootcamp/';
 
 /** Claps and comments are the readings already saved in src/data/projects.ts. */
@@ -338,10 +344,8 @@ export default function AiexCaseStudy() {
       />
 
       <Section index="06" title="It found its audience. Next is testing if people are willing to pay.">
-        <p>
-          Search visits grew from less than one a day to about twenty. Hundreds of people get the daily newsletter. Over
-          four weeks, about one in eight readers clicked a story.
-        </p>
+        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">1. More people find it</h3>
+        <p>Search visits grew from less than one a day to about twenty.</p>
         <div
           role="img"
           aria-label="Average visits a day from Google search, rising from 0.6 in November 2025 to 11.0 in July 2026, 19.4 in November and 22.6 in December so far."
@@ -364,6 +368,42 @@ export default function AiexCaseStudy() {
           </div>
         </div>
         <p className="!text-base">Average visits a day from Google search. December covers the first 19 days.</p>
+        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">2. They come to learn</h3>
+        <p>
+          In spring 2026, one of the twelve most visited pages was a course page. By December it was six. About 320
+          people finished at least one lesson in the last four weeks I measured.
+        </p>
+        <div className="space-y-4">
+          {TOP_PAGES.map(([when, n]) => (
+            <div key={when} role="img" aria-label={`${when}: ${n} of the 12 most visited pages were course pages.`}>
+              <div className="flex justify-between text-base text-gray-700">
+                <span>{when}</span>
+                <span>{n} of 12</span>
+              </div>
+              <div className="mt-1.5 flex gap-1">
+                {Array.from({ length: 12 }, (_, i) => (
+                  <span key={i} className={`h-6 flex-1 rounded-sm ${i < n ? 'bg-gray-900' : 'bg-gray-300'}`} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="!text-base">Dark blocks are course pages. From Microsoft Clarity, 30 days each time.</p>
+        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">3. They take it with them</h3>
+        <p>
+          In the 18 days after skills moved to the front, 23 people downloaded them, up from 8 before. Hundreds of
+          people get the daily newsletter. Over four weeks, about one in eight readers clicked a story.
+        </p>
+        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">4. I watch where they get stuck</h3>
+        <p>
+          I go through Clarity recordings, find faults and fix them. Mostly I saw people waiting for the audit. The
+          screen promised 10 to 15 seconds and the progress bar was full after 12, but a typical audit took about 40.
+        </p>
+        <p>
+          In July 2026 I made the screen honest: it now says 30 to 45 seconds and the bar moves at the real pace. The
+          wait itself is still about 43 seconds. The recordings also led to fixes for dark mode and phones.
+        </p>
+        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">What selling has taught me</h3>
         <p>
           My first two attempts to sell taught me what to fix. A paid audit service got no enquiries in six months. A
           paid workshop in September had 107 people waiting for approval and no payments. Some of them thought they
