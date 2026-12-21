@@ -240,8 +240,8 @@ export default function AiexCaseStudy() {
       <div className="mx-auto w-full max-w-[820px] px-6 pb-8">
         <p className="border-t border-gray-200 pt-8 text-base leading-relaxed text-gray-600">
           Every figure here is a dated reading, not a running total. Site figures are from December 2026, and the audit
-          study is from October 2026. Older screenshots come from the Internet Archive or were rebuilt from the project&rsquo;s
-          saved code.
+          study is from October 2026. Older screenshots come from the Internet Archive or
+          were rebuilt from the project&rsquo;s saved code.
         </p>
       </div>
 
