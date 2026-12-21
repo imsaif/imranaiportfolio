@@ -83,7 +83,7 @@ export default function AiexCaseStudy() {
       <header className="mx-auto w-full max-w-[820px] px-6">
         <p className="text-base text-gray-600">aiuxdesign.guide</p>
         <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-tight text-gray-900 md:text-[56px]">
-          What do designers need to design AI well?
+          What do designers need to design well with AI?
         </h1>
         <p className="mt-6 text-xl leading-relaxed text-gray-700">
           I started with a folder of screenshots. Today it is a free site for designers, used by about 3,000 people
