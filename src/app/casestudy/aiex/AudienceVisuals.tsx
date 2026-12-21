@@ -51,8 +51,14 @@ function Live({
   );
 }
 
+/** Counts up inside the width of its final value, so the text beside it stays still. */
 function Num({ to }: { to: number }) {
-  return <>{Math.round(to * useContext(Played)).toLocaleString('en-US')}</>;
+  return (
+    <span className="relative inline-block">
+      <span className="invisible">{to.toLocaleString('en-US')}</span>
+      <span className="absolute inset-0 text-right">{Math.round(to * useContext(Played)).toLocaleString('en-US')}</span>
+    </span>
+  );
 }
 
 function Grow({
@@ -166,15 +172,12 @@ export function TopPages() {
       <div className="space-y-6">
         {TOP_PAGES.map(([when, n]) => (
           <Live key={when} role="img" aria-label={`${when}: ${n} of the 12 most visited pages were course pages.`}>
-            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 text-white">
-              <span className="text-lg font-medium md:text-xl">{when}</span>
-              <span>
-                <span className={BIG}>
-                  <Num to={n} />
-                </span>{' '}
-                <span className="text-lg text-slate-300">of 12</span>
-              </span>
-            </div>
+            <p className="text-lg text-slate-300">
+              <span className={`${BIG} text-white`}>
+                <Num to={n} />
+              </span>{' '}
+              of 12, {when}
+            </p>
             <div className="mt-4 grid grid-cols-6 gap-2 sm:grid-cols-12">
               {Array.from({ length: 12 }, (_, i) => (
                 <Tile key={i} i={i} lit={n} className="h-10 rounded md:h-12 " />
@@ -320,12 +323,12 @@ export function CoursesVsPatterns() {
                 aria-label={`${c.name}, ${label}: ${n} visits from search.`}
                 className="mt-5"
               >
-                <div className="flex items-end justify-between gap-4">
-                  <p className="text-lg leading-tight text-slate-300">{label}</p>
-                  <p className={`${BIG} ${i ? 'text-white' : 'text-slate-300'}`}>
+                <p className="text-lg text-slate-300">
+                  <span className={`${BIG} ${i ? 'text-white' : 'text-slate-300'}`}>
                     <Num to={n} />
-                  </p>
-                </div>
+                  </span>{' '}
+                  {label}
+                </p>
                 <Grow
                   className={`mt-3 h-9 rounded md:h-9 ${i ? 'bg-white' : 'bg-slate-400'}`}
                   style={{ width: `${(n / 1200) * 100}%` }}
@@ -472,15 +475,12 @@ export function NewScreens() {
                 aria-label={`${label}: ${n} of ${total} findings were guesses.`}
                 className="mt-5"
               >
-                <div className="flex items-end justify-between gap-4">
-                  <p className="text-lg leading-tight text-slate-300">{label}</p>
-                  <p className={`${i ? 'text-white' : 'text-slate-300'}`}>
-                    <span className={BIG}>
-                      <Num to={n} />
-                    </span>{' '}
-                    <span className="text-lg text-slate-300">of {total}</span>
-                  </p>
-                </div>
+                <p className="text-lg text-slate-300">
+                  <span className={`${BIG} ${i ? 'text-white' : 'text-slate-300'}`}>
+                    <Num to={n} />
+                  </span>{' '}
+                  of {total}, {label.toLowerCase()}
+                </p>
                 <div className="mt-3 h-9 overflow-hidden rounded bg-slate-600 md:h-9">
                   <Grow
                     className={`h-full ${i ? 'bg-white' : 'bg-slate-400'}`}
