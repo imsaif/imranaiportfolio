@@ -113,8 +113,8 @@ export default function AiexCaseStudy() {
           The problem
         </h2>
         <p>
-          Figma templates and Dribbble shots show designers what an AI product <em>looks</em> like. None of them show
-          how it behaves when the model is uncertain, or wrong, or slow.
+          Figma templates, Dribbble shots and Mobbin screens show designers what an AI product <em>looks</em> like. None
+          of them show how it behaves when the model is uncertain, or wrong, or slow.
         </p>
         <h2 className="!mb-0 pt-6 text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[32px]">
           How I worked
