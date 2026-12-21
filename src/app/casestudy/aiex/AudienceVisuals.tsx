@@ -613,7 +613,7 @@ function GrowIn({ from, children }: { from: number; children: ReactNode }) {
   return (
     <div
       aria-hidden
-      className="origin-bottom-left"
+      className="shrink-0 origin-bottom-left"
       style={{ transform: `scale(${0.25 + 0.75 * share})`, opacity: Math.min(1, share * 2) }}
     >
       {children}
@@ -624,16 +624,18 @@ function GrowIn({ from, children }: { from: number; children: ReactNode }) {
 export function Helpers() {
   return (
     <Panel>
-      <ul className="grid gap-12 md:grid-cols-2 md:gap-x-12 md:gap-y-16">
+      <ul className="grid gap-8 md:grid-cols-2 md:gap-x-10 md:gap-y-10">
         {HELPERS.map(({ Icon, name, since, does }, i) => (
-          <li key={name}>
-            <Live seconds={1.1} steady>
+          <li key={name} className="!m-0">
+            <Live seconds={1.1} steady className="flex gap-4">
               <GrowIn from={(i % 2) * 0.3}>
-                <Icon className="-ml-1.5 h-[88px] w-[88px] text-white md:-ml-2 md:h-[120px] md:w-[120px]" />
+                <Icon className="h-11 w-11 text-white md:h-12 md:w-12" />
               </GrowIn>
-              <h3 className="mt-5 text-[24px] font-semibold leading-tight text-white md:text-[28px]">{name}</h3>
-              <p className="mt-1 text-lg text-slate-300">Since {since}</p>
-              <p className="mt-3 text-lg leading-relaxed text-slate-200">{does}</p>
+              <div className="min-w-0 flex-1">
+                <h3 className="!m-0 text-[20px] font-semibold leading-tight text-white">{name}</h3>
+                <p className="!m-0 !mt-1 text-base leading-snug text-slate-300">Since {since}</p>
+                <p className="!m-0 !mt-2 text-[17px] leading-snug text-slate-200">{does}</p>
+              </div>
             </Live>
           </li>
         ))}
