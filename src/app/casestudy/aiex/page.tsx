@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ReactNode } from 'react';
 
 import { Figure, Pull, Section } from '../cognition/sections';
-import { SearchChart, TakeAway, TopPages, WaitScreen } from './AudienceVisuals';
+import { CourseFinishers, CoursesVsPatterns, SearchChart, TakeAway, TopPages, WaitScreen } from './AudienceVisuals';
 import HistoryBrowser from './HistoryBrowser';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
@@ -122,23 +122,6 @@ function Outbound({ href, className = LINK, children }: { href: string; classNam
   );
 }
 
-const CLICKS: { name: string; rows: [string, number][] }[] = [
-  {
-    name: 'Courses',
-    rows: [
-      ['Jun to Sep', 569],
-      ['Sep to Dec', 1200],
-    ],
-  },
-  {
-    name: 'Patterns',
-    rows: [
-      ['Jun to Sep', 454],
-      ['Sep to Dec', 478],
-    ],
-  },
-];
-
 /**
  * aiuxdesign.guide, my own product, told as five changes of direction.
  * Search figures come from saved Search Console exports; site figures were read
@@ -216,33 +199,13 @@ export default function AiexCaseStudy() {
           They became the reason most people find the site. Over the last six months, search visits to courses doubled
           while patterns stayed flat.
         </p>
-        <div className="grid gap-10 pt-2 sm:grid-cols-2">
-          {CLICKS.map(c => (
-            <div key={c.name}>
-              <h3 className="text-[19px] font-semibold text-gray-900">{c.name}</h3>
-              {c.rows.map(([label, n], i) => (
-                <div key={label} className="mt-4">
-                  <div className="flex justify-between text-base text-gray-700">
-                    <span>{label}</span>
-                    <span className="tabular-nums">{n.toLocaleString('en-US')} visits from search</span>
-                  </div>
-                  <div
-                    className={`mt-1.5 h-4 rounded ${i ? 'bg-gray-900' : 'bg-gray-400'}`}
-                    style={{ width: `${(n / 1200) * 100}%` }}
-                  />
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+        <CoursesVsPatterns />
         <p>
           One likely reason is that Google now answers &ldquo;what is&rdquo; searches on its own page. It can define a
           pattern for you. It can&rsquo;t take you through a course.
         </p>
-        <p>
-          Courses have their own problem. Most people finish one or two lessons and leave. Of 45 people who finished at
-          least one lesson of the evals course, 3 finished all five.
-        </p>
+        <p>Courses have their own problem. Most people finish one or two lessons and leave.</p>
+        <CourseFinishers />
         <p>
           I saw that people needed to learn from the basics. So I started building courses for designers who are just
           getting started.

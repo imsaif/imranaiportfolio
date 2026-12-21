@@ -188,3 +188,64 @@ export function WaitScreen() {
     </Panel>
   );
 }
+
+const CLICKS: { name: string; rows: [string, number][] }[] = [
+  {
+    name: 'Courses',
+    rows: [
+      ['Jun to Sep', 569],
+      ['Sep to Dec', 1200],
+    ],
+  },
+  {
+    name: 'Patterns',
+    rows: [
+      ['Jun to Sep', 454],
+      ['Sep to Dec', 478],
+    ],
+  },
+];
+
+export function CoursesVsPatterns() {
+  return (
+    <Panel note="Visits from Google search, June to December 2026.">
+      <div className="grid gap-14 md:grid-cols-2 md:gap-12">
+        {CLICKS.map(c => (
+          <div key={c.name}>
+            <h3 className="text-[24px] font-semibold text-gray-900 md:text-[28px]">{c.name}</h3>
+            {c.rows.map(([label, n], i) => (
+              <div key={label} className="mt-7">
+                <p className="text-lg text-gray-700">{label}</p>
+                <p className={`mt-1 ${BIG} ${i ? 'text-gray-900' : 'text-gray-600'}`}>{n.toLocaleString('en-US')}</p>
+                <div
+                  aria-hidden
+                  className={`mt-3 h-14 rounded md:h-20 ${i ? 'bg-gray-900' : 'bg-gray-400'}`}
+                  style={{ width: `${(n / 1200) * 100}%` }}
+                />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+export function CourseFinishers() {
+  return (
+    <Panel note="Everyone who finished at least one lesson of the evals course. Dark figures finished all five.">
+      <div
+        role="img"
+        aria-label="Of 45 people who finished at least one lesson of the evals course, 3 finished all five."
+      >
+        <span className={`${BIG} text-gray-900`}>3 of 45</span>
+        <p className="mt-2 text-lg text-gray-700">people finished the whole evals course</p>
+        <div className="mt-6 grid grid-cols-9 gap-1 sm:grid-cols-[repeat(15,minmax(0,1fr))] sm:gap-2">
+          {Array.from({ length: 45 }, (_, i) => (
+            <MdPerson key={i} aria-hidden className={`h-auto w-full ${i < 3 ? 'text-gray-900' : 'text-gray-400'}`} />
+          ))}
+        </div>
+      </div>
+    </Panel>
+  );
+}
