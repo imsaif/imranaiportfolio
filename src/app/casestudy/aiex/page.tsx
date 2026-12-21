@@ -212,9 +212,10 @@ export default function AiexCaseStudy() {
         height={1200}
       />
 
-      <Section index="06" title="People come. Nobody has paid yet.">
+      <Section index="06" title="It found its audience. Next, it needs to earn.">
         <p>
-          Search visits went from less than one a day to about twenty. 319 people get the daily newsletter.
+          Designers find it and come back. Search visits grew from less than one a day to about twenty, and 319 people get
+          the daily newsletter. The next step is turning that audience into income.
         </p>
         <div
           role="img"
@@ -242,7 +243,7 @@ export default function AiexCaseStudy() {
           month.
         </p>
         <p>
-          Selling has not worked so far. A paid audit service got no enquiries in six months. A paid workshop in
+          My first two attempts to sell taught me what to fix. A paid audit service got no enquiries in six months. A paid workshop in
           September had 107 people waiting for approval and no payments. Some of them thought they already had a seat,
           so that test was also badly set up. It didn&rsquo;t sell, but I learned from it.
         </p>
