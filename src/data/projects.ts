@@ -152,14 +152,14 @@ export const projects: Project[] = [
     description:
       // Follows the live homepage (checked 17 Dec 2026): skills lead, the audit follows.
       '38 AI UX patterns as skills for Claude, Cursor, Copilot and Codex, so they build AI features people trust. Plus a free audit that scores a screenshot against the same patterns.',
-    statLabel: '3,000+ designers using',
+    statLabel: '3,000+ monthly visitors',
     citedBy: ['Claude', 'Perplexity'],
     detail: {
       problem: 'Designers shipping AI features still judge them with heuristics written before AI existed.',
-      // From the case study's section 04: a second survey moved the front door to skills.
+      // Matches the case study's homepage section and Imran's own account (21 Dec 2026).
       chose:
-        'Skills as the front door. A survey said people wanted the patterns as Claude skills they could use while working, so every pattern now downloads as one.',
-      over: 'More patterns, or keeping the audit as the front door.',
+        "Skills first on the homepage. People weren't looking for another tool, and one user told me to just say these are skills.",
+      over: 'Starting with an audit, or downloading the patterns.',
       moreHref: '/casestudy/aiex',
       moreLabel: 'Read how it got here',
     },
