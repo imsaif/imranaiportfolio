@@ -226,7 +226,7 @@ export default function AiexCaseStudy() {
           </Outbound>
           .
         </p>
-        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">Then I tried 19 new screens</h3>
+        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">Then I tried a new set of screens</h3>
         <p>
           Guesses fell on the screens I had used while fixing it. On screens the tool hadn&rsquo;t seen, they barely
           fell, so this is still open.
