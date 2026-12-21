@@ -1,5 +1,8 @@
 'use client';
 
+import Image from 'next/image';
+import { ReactNode } from 'react';
+
 import { Figure, Pull, Section } from '../cognition/sections';
 import HistoryBrowser from './HistoryBrowser';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
@@ -9,8 +12,48 @@ const META: { label: string; value: string }[] = [
   { label: 'Role', value: 'Designed, built and run by me' },
   { label: 'Since', value: 'April 2025' },
   { label: 'Made of', value: '38 patterns, 12 courses, daily news' },
-  { label: 'Status', value: 'Live at aiuxdesign.guide' },
+  { label: 'Status', value: 'Live, and still changing' },
 ];
+
+const BOOTCAMP = 'https://medium.com/design-bootcamp/';
+
+/** Claps and comments are the readings already saved in src/data/projects.ts. */
+const ARTICLES = [
+  {
+    title: 'AI is finally learning to shut up',
+    href: `${BOOTCAMP}ai-is-finally-learning-to-shut-up-62af1d2c01c8`,
+    claps: 276,
+    comments: 9,
+  },
+  {
+    title: 'AI learned to shut up. It forgot to say what it was doing',
+    href: `${BOOTCAMP}ai-learned-to-shut-up-it-forgot-to-say-what-it-was-doing-91df21ad2742`,
+    claps: 275,
+    comments: 8,
+  },
+  {
+    title: 'Most AIUX is just search with extra steps?',
+    href: `${BOOTCAMP}most-aiux-is-just-search-with-extra-steps-3faaae035ab8`,
+    claps: 215,
+    comments: 2,
+  },
+];
+
+const LINK =
+  'font-medium text-gray-900 underline decoration-gray-400 underline-offset-4 hover:decoration-gray-900 ' +
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900';
+
+function Outbound({ href, className = LINK, children }: { href: string; className?: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      {children}
+      <span aria-hidden className="ml-1.5">
+        &#8599;
+      </span>
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
 
 /** Average Google search visits a day, from the 16-month Search Console export of 21 December 2026. */
 const SEARCH: [string, number][] = [
@@ -64,6 +107,12 @@ export default function AiexCaseStudy() {
           I started with a folder of screenshots. Today it is a free site about 3,000 people use every month. My answer
           to that question changed along the way, and people&rsquo;s behaviour changed it.
         </p>
+        <Outbound
+          href="https://www.aiuxdesign.guide"
+          className="mt-8 inline-flex min-h-[52px] items-center rounded-lg bg-gray-900 px-6 text-lg font-medium text-white transition-colors hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+        >
+          See it live at aiuxdesign.guide
+        </Outbound>
         <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-gray-200 pt-8 sm:grid-cols-4">
           {META.map(({ label, value }) => (
             <div key={label}>
@@ -184,6 +233,45 @@ export default function AiexCaseStudy() {
             </p>
           </div>
         </div>
+        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">The same guess, before and after</h3>
+        <div className="grid items-start gap-8 sm:grid-cols-2">
+          <figure>
+            <Image
+              src="/images/casestudy/aiex/perplexity-answer.png"
+              alt="A Perplexity answer about the Beatles with small numbered citations after each paragraph"
+              width={400}
+              height={305}
+              className="w-full rounded-lg border border-gray-300"
+            />
+            <figcaption className="mt-2 text-base text-gray-600">The screenshot I gave the audit</figcaption>
+          </figure>
+          <div className="space-y-6">
+            <div>
+              <p className="!mb-0 text-base text-gray-600">Before, listed as a problem</p>
+              <p className="!mb-0 mt-1 text-[18px] leading-relaxed text-gray-900">
+                &ldquo;there is no hover tooltip showing the source title/snippet inline&rdquo;
+              </p>
+            </div>
+            <div className="border-t border-gray-300 pt-6">
+              <p className="!mb-0 text-base text-gray-600">After, asked as a question</p>
+              <p className="!mb-0 mt-1 text-[18px] font-medium leading-relaxed text-gray-900">
+                &ldquo;Do the inline citation superscripts reveal a source preview card or tooltip on hover on
+                desktop?&rdquo;
+              </p>
+            </div>
+          </div>
+        </div>
+        <p>
+          A still picture can&rsquo;t show what happens on hover, so now it asks. I wrote about this in{' '}
+          <Outbound href={`${BOOTCAMP}ai-cant-see-your-design-so-it-guesses-c50e3695f01a`}>
+            AI can&rsquo;t see your design, so it guesses
+          </Outbound>{' '}
+          and{' '}
+          <Outbound href={`${BOOTCAMP}the-ai-you-use-for-design-feedback-is-guessing-b4b9cfeaf7ee`}>
+            The AI you use for design feedback is guessing
+          </Outbound>
+          .
+        </p>
       </Section>
 
       <Section index="05" title="Then I found they needed a bridge">
@@ -251,11 +339,28 @@ export default function AiexCaseStudy() {
         </p>
       </Section>
 
+      <Section index="07" title="What I wrote along the way">
+        <p>I write about designing for AI in Bootcamp on Medium. These three got the most response.</p>
+        <ul className="divide-y divide-gray-200 border-y border-gray-200">
+          {ARTICLES.map(a => (
+            <li
+              key={a.href}
+              className="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+            >
+              <Outbound href={a.href}>{a.title}</Outbound>
+              <span className="shrink-0 text-base tabular-nums text-gray-600">
+                {a.claps} claps, {a.comments} comments
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       <div className="mx-auto w-full max-w-[820px] px-6 pb-8">
         <p className="border-t border-gray-200 pt-8 text-base leading-relaxed text-gray-600">
           Every figure here is a dated reading, not a running total. Site figures are from December 2026, and the audit
-          study is from October 2026. Older screenshots come from the Internet Archive or were rebuilt from the
-          project&rsquo;s saved code.
+          study is from October 2026. Medium counts are from August 2026. Older screenshots come from the Internet
+          Archive or were rebuilt from the project&rsquo;s saved code.
         </p>
       </div>
 
