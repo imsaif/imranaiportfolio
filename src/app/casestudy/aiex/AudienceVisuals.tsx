@@ -91,11 +91,13 @@ function Tile({ i, lit, className }: { i: number; lit: number; className: string
  * A wide navy panel that reaches past the text column. Its colours are fixed, and
  * "only light" stops phones with a dark setting from recolouring them.
  */
-function Panel({ children, note }: { children: ReactNode; note: string }) {
+function Panel({ children, note, bleed = false }: { children: ReactNode; note: string; bleed?: boolean }) {
   return (
     <figure className="!mb-10 -mx-3 !max-w-none sm:mx-0 lg:-mx-16 xl:-mx-[126px]">
       <div
-        className="rounded-xl border border-slate-700 bg-[#162036] p-5 text-white sm:p-8 md:p-12"
+        className={`overflow-hidden rounded-xl border border-slate-700 bg-[#162036] p-5 text-white sm:p-8 md:p-12 ${
+          bleed ? '!pb-0' : ''
+        }`}
         style={{ colorScheme: 'only light' }}
       >
         {children}
@@ -551,6 +553,23 @@ export function WorkingExample() {
         height={1370}
         sizes="(max-width: 640px) 100vw, 640px"
         className="mx-auto h-auto w-full max-w-[640px] rounded-xl"
+      />
+    </Panel>
+  );
+}
+
+/** A 1920px-wide site screenshot rising from the bottom of the panel, cropped at a gap in its layout. */
+export function SitePicture({ src, alt, note, showTo }: { src: string; alt: string; note: string; showTo: number }) {
+  return (
+    <Panel note={note} bleed>
+      <Image
+        src={src}
+        alt={alt}
+        width={1920}
+        height={1200}
+        sizes="(max-width: 1100px) 100vw, 980px"
+        className="!my-0 block w-full rounded-t-lg object-cover object-top shadow-[0_24px_60px_rgba(0,0,0,0.55)] md:rounded-t-xl"
+        style={{ aspectRatio: `1920 / ${showTo}`, height: 'auto' }}
       />
     </Panel>
   );

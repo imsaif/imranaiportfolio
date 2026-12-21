@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { ReactNode } from 'react';
 
-import { Figure, Pull, Section } from '../cognition/sections';
+import { Pull, Section } from '../cognition/sections';
 import {
   AuditReviews,
   BeforeAfter,
@@ -13,6 +13,7 @@ import {
   HomepageOptions,
   NewScreens,
   SearchChart,
+  SitePicture,
   TakeAway,
   TopPages,
   WaitScreen,
@@ -175,14 +176,13 @@ export default function AiexCaseStudy() {
           I saw that people needed to learn from the basics. So I started building courses for designers who are just
           getting started.
         </p>
+        <SitePicture
+          src="/images/casestudy/aiex/courses-dec-2026.jpg"
+          alt="The courses page asking What do you want to learn about AI UX, with questions to choose from"
+          note="The courses page now starts from the question someone arrives with."
+          showTo={1100}
+        />
       </Section>
-      <Figure
-        src="/images/casestudy/aiex/courses-dec-2026.jpg"
-        alt="The courses page asking What do you want to learn about AI UX, with questions to choose from"
-        caption="The courses page now starts from the question someone arrives with."
-        width={1920}
-        height={1200}
-      />
 
       <Section index="04" title="I thought they needed a tool">
         <p>
@@ -272,14 +272,13 @@ export default function AiexCaseStudy() {
           It is a promising start. In the first 18 days, 23 people downloaded skills, up from 8 in the 18 days before. I
           also stopped asking for an email that day, so both changes played a part.
         </p>
+        <SitePicture
+          src="/images/casestudy/aiex/home-dec-2026.jpg"
+          alt="The aiuxdesign.guide homepage in December 2026: AIUX skills for your AI tool"
+          note="The homepage in December 2026."
+          showTo={895}
+        />
       </Section>
-      <Figure
-        src="/images/casestudy/aiex/home-dec-2026.jpg"
-        alt="The aiuxdesign.guide homepage in December 2026: AIUX skills for your AI tool"
-        caption="The homepage in December 2026."
-        width={1920}
-        height={1200}
-      />
 
       <Section index="06" title="I kept finding bugs, so I built agents to catch them">
         <p>
