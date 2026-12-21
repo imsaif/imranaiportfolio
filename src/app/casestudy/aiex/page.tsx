@@ -339,9 +339,8 @@ export default function AiexCaseStudy() {
 
       <Section index="06" title="It found its audience. Next is a paid product.">
         <p>
-          Search visits grew from less than one a day to about twenty. More than 500 people get the daily newsletter.
-          Over four weeks, about one in eight readers clicked a story. The next step is a product this audience will pay
-          for.
+          Search visits grew from less than one a day to about twenty. Hundreds of people get the daily newsletter. Over
+          four weeks, about one in eight readers clicked a story. The next step is a product this audience will pay for.
         </p>
         <div
           role="img"
