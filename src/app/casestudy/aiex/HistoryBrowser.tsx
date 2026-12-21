@@ -106,6 +106,24 @@ const STOPS: Stop[] = [
   },
 ];
 
+function Arrow({ d }: { d: string }) {
+  return (
+    <svg
+      aria-hidden
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={d} />
+    </svg>
+  );
+}
+
 export default function HistoryBrowser() {
   const [at, setAt] = useState(0);
   const root = useRef<HTMLElement>(null);
@@ -157,7 +175,7 @@ export default function HistoryBrowser() {
   };
 
   const step =
-    'min-h-[48px] rounded-lg border border-gray-400 px-5 text-base font-medium text-gray-900 transition-colors ' +
+    'flex h-12 w-12 items-center justify-center rounded-lg border border-gray-400 text-gray-900 transition-colors ' +
     'hover:border-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ' +
     'focus-visible:outline-gray-900 aria-disabled:cursor-default aria-disabled:border-gray-200 ' +
     'aria-disabled:text-gray-500';
@@ -264,16 +282,23 @@ export default function HistoryBrowser() {
               </h4>
               <p className="!mb-0 mt-1 text-[17px] leading-relaxed text-gray-700">{stop.result}</p>
               <div className="mt-auto flex items-center gap-3 pt-6">
-                <button type="button" className={step} aria-disabled={at === 0} onClick={() => go(at - 1)}>
-                  Earlier
+                <button
+                  type="button"
+                  aria-label="Earlier"
+                  className={step}
+                  aria-disabled={at === 0}
+                  onClick={() => go(at - 1)}
+                >
+                  <Arrow d="M19 12H5 M12 19l-7-7 7-7" />
                 </button>
                 <button
                   type="button"
+                  aria-label="Later"
                   className={step}
                   aria-disabled={at === STOPS.length - 1}
                   onClick={() => go(at + 1)}
                 >
-                  Later
+                  <Arrow d="M5 12h14 M12 5l7 7-7 7" />
                 </button>
                 <span className="ml-2 text-base tabular-nums text-gray-600">
                   {at + 1} of {STOPS.length}
