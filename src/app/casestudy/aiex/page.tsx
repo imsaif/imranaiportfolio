@@ -114,7 +114,7 @@ export default function AiexCaseStudy() {
   return (
     <main className="bg-white pb-8 pt-28 md:pt-32">
       <header className="mx-auto w-full max-w-[820px] px-6">
-        <p className="text-base text-gray-600">aiuxdesign.guide, my own product</p>
+        <p className="text-base text-gray-600">aiuxdesign.guide</p>
         <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-tight text-gray-900 md:text-[56px]">
           What do designers need to design AI well?
         </h1>
