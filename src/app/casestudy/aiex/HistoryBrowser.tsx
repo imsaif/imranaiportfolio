@@ -71,7 +71,7 @@ const STOPS: Stop[] = [
     caption: 'Homepage, June 2026',
     why: 'My notes said nobody else offered a free audit like it, so I put it first.',
     result:
-      'Few people looked for it. It got 12 visits from search in six months. People were not interested in a new tool.',
+      'Few people looked for it. It got 12 visits from search in six months. One user said they would try it once and never come back.',
     verdict: 'Did not work',
   },
   {
@@ -90,7 +90,7 @@ const STOPS: Stop[] = [
     image: '2026-12-home.jpg',
     alt: 'Homepage with the headline AIUX skills for your AI tool',
     caption: 'Homepage, December 2026',
-    why: 'Feedback said designers need a bridge between their AI tool and their goal of designing. Skills connect the patterns to that work.',
+    why: 'I was asking people to download patterns. A user told me to simply say these are skills, because that is what they are.',
     result:
       'In the first 18 days, 23 people downloaded skills, up from 8 in the 18 days before. I also stopped asking for an email.',
     verdict: 'Promising start',

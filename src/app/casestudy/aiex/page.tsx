@@ -15,6 +15,21 @@ const META: { label: string; value: string }[] = [
   { label: 'Status', value: 'Live, and still changing' },
 ];
 
+/** From Imran's own account of the homepage decision. */
+const HOMEPAGE_OPTIONS = [
+  {
+    ask: 'Start an audit',
+    verdict: 'Moved',
+    why: 'It adds friction on the homepage. One user still wanted feedback on their designs, so it has its own page.',
+  },
+  { ask: 'Download the patterns', verdict: 'Rejected', why: 'It made a simple thing sound complicated.' },
+  {
+    ask: 'Use these skills',
+    verdict: 'Chosen',
+    why: 'The same action in simpler words. AI tools already know the word skills, more than patterns.',
+  },
+];
+
 const BOOTCAMP = 'https://medium.com/design-bootcamp/';
 
 /** Claps and comments are the readings already saved in src/data/projects.ts. */
@@ -280,9 +295,27 @@ export default function AiexCaseStudy() {
           resource: a bridge between the AI tool they already use and their goal of designing.
         </p>
         <p>
-          So I changed the homepage to skills. Each pattern now downloads as a skill that an AI tool uses while it
-          builds, which connects the patterns to the work. Skills have led the homepage since 3 December 2026.
+          The homepage was asking people to start an audit. One user told me they would upload a screen, get some
+          feedback and never come back. They didn&rsquo;t see any continuous value.
         </p>
+        <p>
+          So I asked people to download all the patterns and add them to their AI tool. Then a user told me I was making
+          it complicated: simply say these are skills, because that&rsquo;s what they are. It is the same action, said
+          in a simpler way.
+        </p>
+        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">What the homepage could ask people to do</h3>
+        <ul className="divide-y divide-gray-200 border-y border-gray-200">
+          {HOMEPAGE_OPTIONS.map(o => (
+            <li key={o.ask} className="grid gap-1 py-4 sm:grid-cols-[2fr_1fr_3fr] sm:gap-6">
+              <span className="text-[18px] font-semibold text-gray-900">{o.ask}</span>
+              <span className={`text-[17px] text-gray-900 ${o.verdict === 'Chosen' ? 'font-bold' : ''}`}>
+                {o.verdict}
+              </span>
+              <span className="text-[17px] leading-relaxed text-gray-700">{o.why}</span>
+            </li>
+          ))}
+        </ul>
+        <p>Skills have led the homepage since 3 December 2026.</p>
         <p>
           It is a promising start. In the first 18 days, 23 people downloaded skills, up from 8 in the 18 days before. I
           also stopped asking for an email that day, so both changes played a part.
