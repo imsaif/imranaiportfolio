@@ -205,8 +205,8 @@ export default function AiexCaseStudy() {
           wrong, or slow.
         </p>
         <p>
-          They went into a folder called aiuxdesignpatterns, all from real shipped products. Eventually it seemed worth
-          putting somewhere other than my own machine.
+          My screenshots went into a folder called aiuxdesignpatterns, all from real shipped products. Eventually it
+          seemed worth putting somewhere other than my own machine.
         </p>
       </Section>
       <Pull>The reference I wanted didn&rsquo;t exist, so the first version of this was just me keeping notes.</Pull>
