@@ -83,6 +83,15 @@ public/
 
 ## Recent Sessions
 
+### Session 2026-12-21 (MacBook) - aiux Case Study Rewrite + Video
+- **Pattern:** Case study rewrite, narrated video, homepage card
+- **Status:** Complete (PR #22, merged as `b719f65`, live)
+- **Files Changed:** 22 (+1,800 / -194)
+- **Tests Added/Modified:** 0
+- **Notes:** `/casestudy/aiex` now tells the whole aiux journey: a date browser (`HistoryBrowser.tsx`), navy data panels (`AudienceVisuals.tsx`), a "How I worked" loop, and a 2:15 narrated video under the title (`StoryVideo.tsx`; no autoplay, nothing downloads before play, captions file plus a live caption line on phones, seen/started/finished events). The homepage aiux card and one Cognition claim were corrected to match.
+- **Notes:** `Section` in `casestudy/cognition/sections.tsx` is shared by both case studies. Change spacing for one page through its `className` prop, not the default. The global `p { margin-bottom: 1.5rem }` adds hidden space, so panels reset it with `[&_p]:!mb-0`.
+- **Open:** PR #21 (resume numbers, draft) still says 36 patterns; the site has 38.
+
 ### Session 2026-12-17 (MacBook) - Cognition Depth + Homepage Rework
 - **Pattern:** Case-study visuals, homepage interaction and copy
 - **Status:** PRs #18 and #19 merged and live; PR #20 (aiux card decision line) open, awaiting merge
@@ -152,27 +161,6 @@ public/
 - **Files Changed:** 1
 - **Tests Added/Modified:** 0
 - **Notes:** Implemented comprehensive error handling system with 4 error scenario types (file validation, compatibility, content quality, generation failures). Added error simulation settings panel with toggleable scenarios, styled error/warning/quality-warning chat messages with distinct colors (red/orange/yellow), and implemented recovery flows allowing users to retry uploads or start new generation after errors. All error messages display in chat with actionable next steps.
-
-### Session 2025-11-05 15:45 (MacBook) - Portfolio Refinements & LessonLoom Case Study Sidebar Updates
-### Session 2025-11-05 23:00 (MacBook) - LessonLoom Case Study UI Fixes
-- **Pattern:** LessonLoom case study UI improvements
-- **Status:** Complete
-- **Files Changed:** 2
-- **Tests Added/Modified:** 0
-- **Notes:** Fixed critical white screen issue by removing invalid `<main>` tag from TacticalExecutionContent component. Updated "Interactive Demo" heading to "Solution Architecture" for accuracy. Standardized AI-Powered Generation Interface section width and styling to match other sections, removing extra padding and blue gradient background.
-
-### Session 2025-11-05 22:41 (MacBook) - LessonLoom Tactical Tab Bug Fixes
-- **Pattern:** LessonLoom case study bug fixes
-- **Status:** Complete
-- **Files Changed:** 2
-- **Tests Added/Modified:** 0
-- **Notes:** Fixed critical bugs in LessonLoom tactical tab by removing fullscreen/expand functionality and cleaning up 15+ undefined state variable references. Removed 1200+ lines of fullscreen modal code to simplify implementation and eliminate runtime errors when clicking tactical tab sections.
-
-- **Pattern:** Portfolio UI enhancements and case study navigation
-- **Status:** Complete
-- **Files Changed:** 5
-- **Tests Added/Modified:** 0
-- **Notes:** Multi-task session addressing user feedback across portfolio and case study pages. Updated project card descriptions for consistency (Optum Bank), removed animations from Building in Public section, updated EduScheduler tagline, added "Beyond Vibe Coding" publication to resume, expanded LessonLoom tactical tab navigation from 4 to 6 sections with proper scroll tracking, and unified styling of AI-Powered Generation Interface section to match other content boxes with proper Framer Motion animations.
 
 ## Important Notes & Gotchas
 
