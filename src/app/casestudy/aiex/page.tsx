@@ -287,6 +287,14 @@ export default function AiexCaseStudy() {
           </Outbound>
           .
         </p>
+        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">
+          I built a prompts page too, then took it out
+        </h3>
+        <p>
+          In November 2025 I added a page of prompts to copy into Figma. People never came looking for prompts, and the
+          data said the same: its pages have had 19 visits from search, out of about 3,800 for the whole site. By
+          February 2026 I had taken it off the menu. The page is still there for search engines to find.
+        </p>
       </Section>
 
       <Section index="05" title="Then I found they needed a bridge">
