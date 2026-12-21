@@ -58,6 +58,9 @@ const ARTICLES = [
   },
 ];
 
+/** Space around each section, and a full line between paragraphs. */
+const ROOMY = 'pb-12 pt-20 md:pb-16 md:pt-32 [&>div>p]:!mb-8';
+
 const LINK =
   'font-medium text-gray-900 underline decoration-gray-400 underline-offset-4 hover:decoration-gray-900 ' +
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900';
@@ -88,7 +91,7 @@ export default function AiexCaseStudy() {
           What do designers need to design well with AI?
         </h1>
         <StoryVideo />
-        <p className="mt-6 text-xl leading-relaxed text-gray-700">
+        <p className="mt-10 text-xl leading-relaxed text-gray-700 md:mt-12">
           I started with a folder of screenshots. Today it is a free site for designers, used by about 3,000 people
           every month. My answer to that question changed along the way, and people&rsquo;s behaviour changed it.
         </p>
@@ -98,7 +101,7 @@ export default function AiexCaseStudy() {
         >
           See it live at aiuxdesign.guide
         </Outbound>
-        <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-gray-200 pt-8 sm:grid-cols-4">
+        <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-gray-200 pt-10 sm:grid-cols-4">
           {META.map(({ label, value }) => (
             <div key={label}>
               <dt className="text-sm text-gray-600">{label}</dt>
@@ -110,7 +113,7 @@ export default function AiexCaseStudy() {
 
       <HistoryBrowser />
 
-      <section className="mx-auto w-full max-w-[820px] space-y-6 px-6 pb-8 pt-12 text-[18px] leading-[1.65] tracking-[-0.01em] text-text-secondary md:text-[20px]">
+      <section className="mx-auto w-full max-w-[820px] space-y-6 px-6 pb-12 pt-20 text-[18px] leading-[1.65] tracking-[-0.01em] text-text-secondary md:pt-28 md:text-[20px] [&>p]:!mb-8 [&>p]:[text-wrap:pretty]">
         <h2 className="!mb-0 text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[32px]">
           The problem
         </h2>
@@ -118,11 +121,11 @@ export default function AiexCaseStudy() {
           Figma templates, Dribbble shots and Mobbin screens show designers what an AI product <em>looks</em> like. None
           of them show how it behaves when the model is uncertain, or wrong, or slow.
         </p>
-        <h2 className="!mb-0 pt-6 text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[32px]">
+        <h2 className="!mb-0 pt-10 text-[26px] md:pt-14 font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[32px]">
           How I worked
         </h2>
         <WorkLoop />
-        <h2 className="!mb-0 pt-6 text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[32px]">
+        <h2 className="!mb-0 pt-10 text-[26px] md:pt-14 font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[32px]">
           How it started
         </h2>
         <p>
@@ -132,16 +135,19 @@ export default function AiexCaseStudy() {
         </p>
       </section>
 
-      <Pull>The reference I wanted didn&rsquo;t exist, so the first version of this was just me keeping notes.</Pull>
+      {/* Same width as the text, with clear space on both sides. */}
+      <div className="mx-auto w-full max-w-[820px] px-6 py-8 md:py-14 [&_p]:!mb-0">
+        <Pull>The reference I wanted didn&rsquo;t exist, so the first version of this was just me keeping notes.</Pull>
+      </div>
 
-      <Section index="01" title="I thought designers needed examples">
+      <Section className={ROOMY} index="01" title="I thought designers needed examples">
         <p>
           Eventually the folder seemed worth putting somewhere other than my own machine. In April 2025 I put it online
           as a library of examples.
         </p>
       </Section>
 
-      <Section index="02" title="Then I saw a screenshot wasn’t enough">
+      <Section className={ROOMY} index="02" title="Then I saw a screenshot wasn’t enough">
         <p>
           Looking at the Human-in-the-Loop page, I realised a screenshot still wasn&rsquo;t enough. You cannot tell from
           a static image what happens when a reviewer disagrees with the model. So I built a small working version and
@@ -154,7 +160,7 @@ export default function AiexCaseStudy() {
         <WorkingExample />
       </Section>
 
-      <Section index="03" title="Designers asked for something else">
+      <Section className={ROOMY} index="03" title="Designers asked for something else">
         <p>
           I ran a survey asking what would make the site more useful. Over 60% wanted something that closed the gap
           between design and engineering, not more patterns. So I wrote courses. There are twelve now.
@@ -182,7 +188,7 @@ export default function AiexCaseStudy() {
         />
       </Section>
 
-      <Section index="04" title="Then I built them a tool">
+      <Section className={ROOMY} index="04" title="Then I built them a tool">
         <p>
           If 38 patterns describe what good looks like, could one system read <em>any</em> interface against all of them
           and say something useful? The audit tool is where I went to find out. Upload a screenshot and it lists what
@@ -192,7 +198,7 @@ export default function AiexCaseStudy() {
           Few people came looking for it. In the six months to September 2026 it got 12 visits from search. One course
           page got 205.
         </p>
-        <div className="grid gap-8 border-t border-gray-200 pt-8 sm:grid-cols-2">
+        <div className="!mt-12 grid gap-10 border-t border-gray-200 pt-12 sm:grid-cols-2">
           <div>
             <h3 className="text-[20px] font-semibold text-gray-900">The user was me</h3>
             <p className="mt-2 text-[17px] leading-relaxed md:text-[18px]">
@@ -208,7 +214,7 @@ export default function AiexCaseStudy() {
             </p>
           </div>
         </div>
-        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">How I tested it</h3>
+        <h3 className="!mb-0 pt-8 text-[24px] md:pt-10 font-semibold text-gray-900">How I tested it</h3>
         <p>
           I reviewed 41 audits by hand, asking one question each time: would I be happy if a real person got this? Then
           Claude reviewed the same 41 without seeing my answers. We disagreed on 13, and I made the final call.
@@ -220,7 +226,9 @@ export default function AiexCaseStudy() {
           The instructions let the tool report things it couldn&rsquo;t see. I changed them, so now those become
           questions for the designer to check.
         </p>
-        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">The same guess, before and after</h3>
+        <h3 className="!mb-0 pt-8 text-[24px] md:pt-10 font-semibold text-gray-900">
+          The same guess, before and after
+        </h3>
         <BeforeAfter />
         <p>
           A still picture can&rsquo;t show what happens on hover, so now it asks. I wrote about this in{' '}
@@ -233,13 +241,15 @@ export default function AiexCaseStudy() {
           </Outbound>
           .
         </p>
-        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">Then I tried a new set of screens</h3>
+        <h3 className="!mb-0 pt-8 text-[24px] md:pt-10 font-semibold text-gray-900">
+          Then I tried a new set of screens
+        </h3>
         <p>
           Guesses fell on the screens I had used while fixing it. On screens the tool hadn&rsquo;t seen, they barely
           fell, so this is still open.
         </p>
         <NewScreens />
-        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">
+        <h3 className="!mb-0 pt-8 text-[20px] md:pt-10 font-semibold text-gray-900">
           I built a prompts page too, then took it out
         </h3>
         <p>
@@ -249,7 +259,7 @@ export default function AiexCaseStudy() {
         </p>
       </Section>
 
-      <Section index="05" title="What was missing was a bridge">
+      <Section className={ROOMY} index="05" title="What was missing was a bridge">
         <p>
           The data said people weren&rsquo;t interested in a new tool. User feedback said what they needed was a
           resource: a bridge between the AI tool they already use and their goal of designing.
@@ -263,7 +273,9 @@ export default function AiexCaseStudy() {
           it complicated: simply say these are skills, because that&rsquo;s what they are. It is the same action, said
           in a simpler way.
         </p>
-        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">What the homepage could ask people to do</h3>
+        <h3 className="!mb-0 pt-8 text-[24px] md:pt-10 font-semibold text-gray-900">
+          What the homepage could ask people to do
+        </h3>
         <HomepageOptions />
         <p>Skills have led the homepage since 3 December 2026.</p>
         <p>
@@ -278,7 +290,7 @@ export default function AiexCaseStudy() {
         />
       </Section>
 
-      <Section index="06" title="I kept finding bugs, so I built agents to catch them">
+      <Section className={ROOMY} index="06" title="I kept finding bugs, so I built agents to catch them">
         <p>
           One person can&rsquo;t check every page after every change. So these run without me, and I make the calls.
         </p>
@@ -293,23 +305,31 @@ export default function AiexCaseStudy() {
         </p>
       </Section>
 
-      <Section index="07" title="It found its audience. Next is testing if people are willing to pay.">
-        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">1. More people find it</h3>
+      <Section
+        className={ROOMY}
+        index="07"
+        title="It found its audience. Next is testing if people are willing to pay."
+      >
+        <h3 className="!mb-0 pt-8 text-[24px] md:pt-10 font-semibold text-gray-900">1. More people find it</h3>
         <p>Search visits grew from less than one a day to about twenty.</p>
         <SearchChart />
-        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">2. People come to learn</h3>
+        <h3 className="!mb-0 pt-8 text-[24px] md:pt-10 font-semibold text-gray-900">2. People come to learn</h3>
         <p>
           In spring 2026, one of the twelve most visited pages was a course page. By December it was six. About 320
           people finished at least one lesson in the last four weeks I measured.
         </p>
         <TopPages />
-        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">3. People take the skills with them</h3>
+        <h3 className="!mb-0 pt-8 text-[24px] md:pt-10 font-semibold text-gray-900">
+          3. People take the skills with them
+        </h3>
         <p>
           More people downloaded the skills once they moved to the front. Hundreds of people get the daily newsletter,
           and some of them click through to read more.
         </p>
         <TakeAway />
-        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">4. I watch where people get stuck</h3>
+        <h3 className="!mb-0 pt-8 text-[24px] md:pt-10 font-semibold text-gray-900">
+          4. I watch where people get stuck
+        </h3>
         <p>
           I go through Clarity recordings, find faults and fix them. Mostly I saw people waiting for the audit, on a
           screen that promised it would be quick.
@@ -319,13 +339,15 @@ export default function AiexCaseStudy() {
           The wait is about the same, but the screen is now honest about it. The audit sends everything back at once, so
           any progress bar was made up. I took it out. The recordings also led to fixes for dark mode and phones.
         </p>
-        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">What selling has taught me</h3>
+        <h3 className="!mb-0 pt-8 text-[20px] md:pt-10 font-semibold text-gray-900">What selling has taught me</h3>
         <p>
           My first two attempts to sell taught me what to fix. A paid audit service got no enquiries in six months. A
           paid workshop in September had 107 people waiting for approval and no payments. Some of them thought they
           already had a seat, so that test was also badly set up.
         </p>
-        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">It helped my work at NewGlobe too</h3>
+        <h3 className="!mb-0 pt-8 text-[20px] md:pt-10 font-semibold text-gray-900">
+          It helped my work at NewGlobe too
+        </h3>
         <p>
           While I was designing{' '}
           <Link href="/casestudy/cognition" className="font-medium text-gray-900 underline underline-offset-4">
@@ -334,7 +356,7 @@ export default function AiexCaseStudy() {
           , I kept going back to the patterns I had recorded. I used them most for two things: how it says no to
           questions outside its scope, and how it shows its working.
         </p>
-        <h3 className="pt-4 text-[20px] font-semibold text-gray-900">What I would do differently</h3>
+        <h3 className="!mb-0 pt-8 text-[20px] md:pt-10 font-semibold text-gray-900">What I would do differently</h3>
         <p>
           Maybe I shouldn&rsquo;t have started with patterns at all, and started with courses for designers getting
           started. My assumption that patterns would help designers was wrong.
@@ -345,7 +367,7 @@ export default function AiexCaseStudy() {
         </p>
       </Section>
 
-      <Section index="08" title="What I wrote along the way">
+      <Section className={ROOMY} index="08" title="What I wrote along the way">
         <p>I write about designing for AI in Bootcamp on Medium. These three got the most response.</p>
         <ul className="divide-y divide-gray-200 border-y border-gray-200">
           {ARTICLES.map(a => (

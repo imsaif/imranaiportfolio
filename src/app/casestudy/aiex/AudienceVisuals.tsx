@@ -108,16 +108,16 @@ function Tile({ i, lit, className }: { i: number; lit: number; className: string
  */
 function Panel({ children, note, bleed = false }: { children: ReactNode; note?: string; bleed?: boolean }) {
   return (
-    <figure className="!mb-10 -mx-3 !max-w-none sm:mx-0 ">
+    <figure className="!mb-12 !mt-10 -mx-3 !max-w-none sm:mx-0 md:!mb-16 md:!mt-12">
       <div
-        className={`overflow-hidden rounded-xl border border-slate-700 bg-[#162036] p-5 text-white sm:p-7 [&_p]:!mb-0 ${
+        className={`overflow-hidden rounded-xl border border-slate-700 bg-[#162036] p-6 text-white sm:p-10 [&_p]:!mb-0 ${
           bleed ? '!pb-0' : ''
         }`}
         style={{ colorScheme: 'only light' }}
       >
         {children}
       </div>
-      {note && <figcaption className="mx-3 mt-3 text-base leading-relaxed text-gray-600 sm:mx-0">{note}</figcaption>}
+      {note && <figcaption className="mx-3 mt-4 text-base leading-relaxed text-gray-600 sm:mx-0">{note}</figcaption>}
     </figure>
   );
 }
@@ -738,7 +738,7 @@ function LoopStep({ i, step: { Icon, name, what } }: { i: number; step: (typeof 
   const run = Math.min(1, Math.max(0, reached - 0.15));
   const last = i === LOOP.length - 1;
   return (
-    <li className="relative !m-0 flex gap-4 pb-7 last:pb-0 md:flex-col md:items-center md:gap-3 md:pb-0 md:text-center">
+    <li className="relative !m-0 flex gap-4 pb-9 last:pb-0 md:flex-col md:items-center md:gap-5 md:pb-0 md:text-center">
       {!last && (
         <>
           <span
@@ -761,9 +761,9 @@ function LoopStep({ i, step: { Icon, name, what } }: { i: number; step: (typeof 
       >
         <Icon className="h-7 w-7" />
       </span>
-      <div className="md:px-1.5">
+      <div className="md:px-1">
         <h3 className="!m-0 text-[20px] font-semibold leading-tight text-white">{name}</h3>
-        <p className="mt-1 text-[17px] leading-snug text-slate-200">{what}</p>
+        <p className="mt-2 text-[17px] leading-normal text-slate-200 [text-wrap:balance]">{what}</p>
       </div>
     </li>
   );
@@ -773,7 +773,7 @@ function LoopStep({ i, step: { Icon, name, what } }: { i: number; step: (typeof 
 function LoopBack() {
   const share = Math.min(1, Math.max(0, useContext(Played) * (LOOP.length + 1) - LOOP.length));
   return (
-    <div className="mt-6 md:relative md:mt-4 md:h-12">
+    <div className="mt-8 md:relative md:mt-9 md:h-12">
       <div
         aria-hidden
         className="absolute left-[10%] right-[10%] top-0 hidden h-8 rounded-b-xl border-2 border-t-0 border-slate-400 md:block"
@@ -798,12 +798,14 @@ export function WorkLoop() {
   return (
     <Panel>
       <Live seconds={3} steady>
-        <ol className="!m-0 list-none !p-0 md:grid md:grid-cols-5">
-          {LOOP.map((step, i) => (
-            <LoopStep key={step.name} i={i} step={step} />
-          ))}
-        </ol>
-        <LoopBack />
+        <div className="md:-mx-6">
+          <ol className="!m-0 list-none !p-0 md:grid md:grid-cols-5 md:pt-2">
+            {LOOP.map((step, i) => (
+              <LoopStep key={step.name} i={i} step={step} />
+            ))}
+          </ol>
+          <LoopBack />
+        </div>
       </Live>
     </Panel>
   );

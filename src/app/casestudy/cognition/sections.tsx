@@ -36,15 +36,30 @@ export function useRise() {
       };
 }
 
-export function Section({ index, title, children }: { index: string; title: string; children: ReactNode }) {
+export function Section({
+  index,
+  title,
+  className = 'pb-8 pt-16 md:pb-10 md:pt-24',
+  children,
+}: {
+  index: string;
+  title: string;
+  /** Space above and below. The aiux page passes a roomier set. */
+  className?: string;
+  children: ReactNode;
+}) {
   const rise = useRise();
   return (
-    <motion.section {...rise} className="mx-auto w-full max-w-[820px] px-6 pb-8 pt-16 md:pb-10 md:pt-24">
+    <motion.section {...rise} className={`mx-auto w-full max-w-[820px] px-6 ${className}`}>
       <div className="mb-8 flex items-baseline gap-4">
         <span className="font-mono text-sm tabular-nums text-text-tertiary">{index}</span>
-        <h2 className="text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[32px]">{title}</h2>
+        <h2 className="text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[32px]">
+          {title}
+        </h2>
       </div>
-      <div className="space-y-6 text-[18px] leading-[1.65] tracking-[-0.01em] text-text-secondary md:text-[20px]">{children}</div>
+      <div className="space-y-6 text-[18px] leading-[1.65] tracking-[-0.01em] text-text-secondary md:text-[20px]">
+        {children}
+      </div>
     </motion.section>
   );
 }
@@ -82,7 +97,9 @@ export function Figure({
           sizes="(max-width: 1024px) 100vw, 1024px"
         />
       </div>
-      <figcaption className="mx-auto mt-3 max-w-2xl text-center text-base leading-relaxed text-gray-600">{caption}</figcaption>
+      <figcaption className="mx-auto mt-3 max-w-2xl text-center text-base leading-relaxed text-gray-600">
+        {caption}
+      </figcaption>
     </motion.figure>
   );
 }
@@ -127,7 +144,9 @@ export function TwoUp({
           </div>
         ))}
       </div>
-      <figcaption className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-gray-600">{caption}</figcaption>
+      <figcaption className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-gray-600">
+        {caption}
+      </figcaption>
     </motion.figure>
   );
 }
@@ -142,11 +161,7 @@ export function Pull({ children, cite }: { children: ReactNode; cite?: string })
       <p className="max-w-4xl text-[26px] font-medium leading-[1.3] tracking-[-0.02em] text-text-primary md:text-[34px]">
         {children}
       </p>
-      {cite ? (
-        <cite className="mt-5 block text-sm not-italic text-gray-600">
-          {cite}
-        </cite>
-      ) : null}
+      {cite ? <cite className="mt-5 block text-sm not-italic text-gray-600">{cite}</cite> : null}
     </motion.blockquote>
   );
 }
@@ -166,9 +181,7 @@ export function Readers({ items }: { items: { who: string; need: string; constra
           <span className="text-[16px] leading-[1.6] tracking-[-0.01em] text-text-secondary md:text-[17px]">
             {item.need}
           </span>
-          <span className="mt-auto pt-4 text-sm text-gray-600">
-            {item.constraint}
-          </span>
+          <span className="mt-auto pt-4 text-sm text-gray-600">{item.constraint}</span>
         </li>
       ))}
     </motion.ul>

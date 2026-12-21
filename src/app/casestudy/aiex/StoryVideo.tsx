@@ -47,7 +47,7 @@ export default function StoryVideo() {
   };
 
   return (
-    <div ref={box} className="mt-8">
+    <div ref={box} className="mt-10 md:mt-12">
       <div className="relative aspect-video overflow-hidden rounded-xl bg-[#162036]">
         <video
           ref={video}
