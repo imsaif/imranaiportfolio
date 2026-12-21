@@ -110,8 +110,8 @@ function Arrow({ d }: { d: string }) {
   return (
     <svg
       aria-hidden
-      width="22"
-      height="22"
+      width="18"
+      height="18"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -225,16 +225,16 @@ export default function HistoryBrowser() {
                 />
               )}
               <span
-                className={`relative flex h-[26px] w-[46px] items-center justify-center ${i === at ? '' : 'bg-gray-100'}`}
+                className={`relative flex h-[26px] w-[38px] items-center justify-center ${i === at ? '' : 'bg-gray-100'}`}
               >
                 <svg
                   aria-hidden
-                  width="24"
-                  height="24"
+                  width="18"
+                  height="18"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth={i === at ? 2.25 : 1.75}
+                  strokeWidth={i === at ? 2.5 : 2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
