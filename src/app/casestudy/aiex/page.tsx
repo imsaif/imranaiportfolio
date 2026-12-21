@@ -60,6 +60,32 @@ const HELPERS = [
   },
 ];
 
+/** The October 2026 audit study: 41 screenshots, 116 findings, then 19 screenshots it had not seen. */
+const EVAL_STEPS = [
+  {
+    step: 'I reviewed 41 audits by hand',
+    found: 'One question each: would I be happy if a real person got this? On my first pass, 29 passed and 12 failed.',
+  },
+  {
+    step: 'Claude reviewed the same 41',
+    found:
+      'It couldn\u2019t see my answers. We disagreed on 13, and I made the final call. That left 23 passes and 18 fails.',
+  },
+  {
+    step: 'I checked every finding',
+    found: 'Of 116 findings, 94 were guesses, including many in audits I had passed.',
+  },
+  {
+    step: 'I fixed the cause',
+    found:
+      'The instructions let the tool report things it couldn\u2019t see. Now those become questions for the designer to check.',
+  },
+  {
+    step: 'I tried 19 new screens',
+    found: 'Guesses barely fell there, so this is still open.',
+  },
+];
+
 const BOOTCAMP = 'https://medium.com/design-bootcamp/';
 
 /** Claps and comments are the readings already saved in src/data/projects.ts. */
@@ -272,12 +298,20 @@ export default function AiexCaseStudy() {
           <div>
             <h3 className="text-[20px] font-semibold text-gray-900">The tool was guessing</h3>
             <p className="mt-2 text-[17px] leading-relaxed md:text-[18px]">
-              I checked 116 of its findings by hand, and 94 were about things a screenshot can&rsquo;t show. Many of
-              those now appear as questions to check. On screens it hadn&rsquo;t seen, the number of guesses barely
-              fell, so this is still open.
+              It listed problems that a screenshot can&rsquo;t show, like what happens when you hover. So I tested the
+              audit the way I would test a design.
             </p>
           </div>
         </div>
+        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">How I tested it</h3>
+        <ol className="divide-y divide-gray-200 border-y border-gray-200">
+          {EVAL_STEPS.map(e => (
+            <li key={e.step} className="grid gap-1 py-4 sm:grid-cols-[2fr_3fr] sm:gap-6">
+              <span className="text-[18px] font-semibold text-gray-900">{e.step}</span>
+              <span className="text-[17px] leading-relaxed text-gray-700">{e.found}</span>
+            </li>
+          ))}
+        </ol>
         <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">The same guess, before and after</h3>
         <div className="grid items-start gap-8 sm:grid-cols-2">
           <figure>
