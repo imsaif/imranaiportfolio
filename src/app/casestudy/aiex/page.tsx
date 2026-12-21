@@ -48,8 +48,7 @@ export default function AiexCaseStudy() {
           What do designers need to design AI well?
         </h1>
         <p className="mt-6 text-xl leading-relaxed text-gray-700">
-          I started with a folder of screenshots. Twenty months later it is a free site that about 3,100 people visit in
-          four weeks. My answer to that question changed along the way, and people&rsquo;s behaviour changed it.
+          I started with a folder of screenshots. Today about 3,000 people use it every month. My answer to that question changed along the way, and people&rsquo;s behaviour changed it.
         </p>
         <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-gray-200 pt-8 sm:grid-cols-4">
           {META.map(({ label, value }) => (
@@ -192,7 +191,7 @@ export default function AiexCaseStudy() {
 
       <Section index="06" title="It found its audience. Next is proof they&rsquo;ll pay.">
         <p>
-          Designers find it. Search visits grew from less than one a day to about twenty, and 319 people get
+          People find it. Search visits grew from less than one a day to about twenty, and 319 people get
           the daily newsletter. The next step is to prove they will pay for it.
         </p>
         <div
