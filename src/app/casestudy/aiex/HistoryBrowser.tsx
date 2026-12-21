@@ -169,84 +169,91 @@ export default function HistoryBrowser() {
         Go back in time
       </h2>
       <p className="mt-3 text-[18px] leading-relaxed text-gray-700">
-        Pick a date to see how the site looked, why I changed it and whether it worked.
+        Pick a date to see how the product looked, why I changed it and whether it worked.
       </p>
 
-      <div
-        role="tablist"
-        aria-label="Dates"
-        className="relative mt-5 flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {STOPS.map((s, i) => (
-          <button
-            key={s.date}
-            ref={el => {
-              tabs.current[i] = el;
-            }}
-            id={`history-tab-${i}`}
-            type="button"
-            role="tab"
-            aria-selected={i === at}
-            aria-controls="history-panel"
-            tabIndex={i === at ? 0 : -1}
-            onClick={() => go(i)}
-            onKeyDown={onKey}
-            className={`flex min-h-[56px] min-w-[124px] whitespace-nowrap flex-1 items-center gap-2 border-b-[3px] px-2 text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-900 ${
-              i === at
-                ? 'border-gray-900 font-bold text-gray-900'
-                : 'border-gray-200 text-gray-600 hover:border-gray-500 hover:text-gray-900'
-            }`}
-          >
-            <Mark verdict={s.verdict} />
-            {s.date}
-          </button>
-        ))}
-      </div>
+      <div className="mt-6 overflow-hidden rounded-xl border border-gray-300 bg-white">
+        <div
+          role="tablist"
+          aria-label="Dates"
+          className="relative flex bg-gray-100 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {STOPS.map((s, i) => (
+            <button
+              key={s.date}
+              ref={el => {
+                tabs.current[i] = el;
+              }}
+              id={`history-tab-${i}`}
+              type="button"
+              role="tab"
+              aria-selected={i === at}
+              aria-controls="history-panel"
+              tabIndex={i === at ? 0 : -1}
+              onClick={() => go(i)}
+              onKeyDown={onKey}
+              className={`flex min-h-[56px] min-w-[124px] whitespace-nowrap flex-1 items-center justify-center gap-2 border-b border-r border-gray-300 px-3 text-base last:border-r-0 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-900 ${
+                i === at
+                  ? 'border-b-transparent bg-white font-bold text-gray-900 shadow-[inset_0_3px_0_#111827]'
+                  : 'text-gray-700 hover:bg-gray-200 hover:text-gray-900'
+              }`}
+            >
+              <Mark verdict={s.verdict} />
+              {s.date}
+            </button>
+          ))}
+        </div>
 
-      <div className="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-[3fr_2fr]">
-        <div id="history-panel" role="tabpanel" aria-labelledby={`history-tab-${at}`} className="contents">
-          <div>
-            <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-gray-300 bg-gray-50">
-              {STOPS.map((s, i) =>
-                // Keep neighbours loaded so stepping never flashes empty.
-                Math.abs(i - at) <= 1 ? (
-                  <Image
-                    key={s.image}
-                    src={DIR + s.image}
-                    alt={i === at ? s.alt : ''}
-                    aria-hidden={i !== at}
-                    fill
-                    sizes="(min-width: 1152px) 660px, (min-width: 768px) 60vw, 100vw"
-                    className={`object-cover object-top transition-opacity duration-200 ease-out motion-reduce:transition-none ${
-                      i === at ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  />
-                ) : null
-              )}
+        <div className="grid gap-x-8 gap-y-6 p-4 md:p-6 md:grid-cols-[3fr_2fr]">
+          <div id="history-panel" role="tabpanel" aria-labelledby={`history-tab-${at}`} className="contents">
+            <div>
+              <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-gray-300 bg-gray-50">
+                {STOPS.map((s, i) =>
+                  // Keep neighbours loaded so stepping never flashes empty.
+                  Math.abs(i - at) <= 1 ? (
+                    <Image
+                      key={s.image}
+                      src={DIR + s.image}
+                      alt={i === at ? s.alt : ''}
+                      aria-hidden={i !== at}
+                      fill
+                      sizes="(min-width: 1152px) 660px, (min-width: 768px) 60vw, 100vw"
+                      className={`object-cover object-top transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+                        i === at ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  ) : null
+                )}
+              </div>
+              <p className="mt-2 text-base text-gray-600">{stop.caption}</p>
             </div>
-            <p className="mt-2 text-base text-gray-600">{stop.caption}</p>
-          </div>
 
-          <div className="flex flex-col">
-            <h3 className="text-[24px] font-bold leading-snug text-gray-900">{stop.title}</h3>
-            <p className="mt-1 flex items-center gap-2 text-[17px] font-medium text-gray-900">
-              <Mark verdict={stop.verdict} />
-              {stop.verdict}
-            </p>
-            <h4 className="mt-5 text-[17px] font-semibold text-gray-900">Why</h4>
-            <p className="mt-1 text-[17px] leading-relaxed text-gray-700">{stop.why}</p>
-            <h4 className="mt-4 text-[17px] font-semibold text-gray-900">What happened</h4>
-            <p className="mt-1 text-[17px] leading-relaxed text-gray-700">{stop.result}</p>
-            <div className="mt-auto flex items-center gap-3 pt-6">
-              <button type="button" className={step} aria-disabled={at === 0} onClick={() => go(at - 1)}>
-                Earlier
-              </button>
-              <button type="button" className={step} aria-disabled={at === STOPS.length - 1} onClick={() => go(at + 1)}>
-                Later
-              </button>
-              <span className="ml-2 text-base tabular-nums text-gray-600">
-                {at + 1} of {STOPS.length}
-              </span>
+            <div className="flex flex-col">
+              <h3 className="!mb-0 text-[24px] font-bold leading-snug text-gray-900">{stop.title}</h3>
+              <p className="!mb-0 mt-2 flex items-center gap-2 text-[17px] font-medium text-gray-900">
+                <Mark verdict={stop.verdict} />
+                {stop.verdict}
+              </p>
+              <h4 className="!mb-0 mt-6 text-[17px] font-semibold text-gray-900">Why</h4>
+              <p className="!mb-0 mt-1 text-[17px] leading-relaxed text-gray-700">{stop.why}</p>
+              <h4 className="!mb-0 mt-5 text-[17px] font-semibold text-gray-900">What happened</h4>
+              <p className="!mb-0 mt-1 text-[17px] leading-relaxed text-gray-700">{stop.result}</p>
+              <div className="mt-auto flex items-center gap-3 pt-6">
+                <button type="button" className={step} aria-disabled={at === 0} onClick={() => go(at - 1)}>
+                  Earlier
+                </button>
+                <button
+                  type="button"
+                  className={step}
+                  aria-disabled={at === STOPS.length - 1}
+                  onClick={() => go(at + 1)}
+                >
+                  Later
+                </button>
+                <span className="ml-2 text-base tabular-nums text-gray-600">
+                  {at + 1} of {STOPS.length}
+                </span>
+              </div>
             </div>
           </div>
         </div>
