@@ -12,26 +12,39 @@ const META: { label: string; value: string }[] = [
   { label: 'Status', value: 'Live at aiuxdesign.guide' },
 ];
 
-/** Average Google search visits a day. Null = no daily record was saved. */
-const SEARCH: [string, number | null][] = [
-  ['Nov 2025', 0.7],
+/** Average Google search visits a day, from the 16-month Search Console export of 21 December 2026. */
+const SEARCH: [string, number][] = [
+  ['Nov 2025', 0.6],
   ['Dec', 0.8],
   ['Jan 2026', 2.2],
   ['Feb', 3.0],
   ['Mar', 4.9],
   ['Apr', 5.4],
   ['May', 5.5],
-  ['Jun', 5.7],
-  ['Jul', null],
-  ['Aug', 14.4],
+  ['Jun', 7.2],
+  ['Jul', 11.0],
+  ['Aug', 13.4],
   ['Sep', 17.9],
   ['Oct', 19.4],
-  ['Nov', 16.9],
+  ['Nov', 19.4],
+  ['Dec', 22.6],
 ];
 
 const CLICKS: { name: string; rows: [string, number][] }[] = [
-  { name: 'Courses', rows: [['Jun to Sep', 569], ['Sep to Dec', 1200]] },
-  { name: 'Patterns', rows: [['Jun to Sep', 454], ['Sep to Dec', 478]] },
+  {
+    name: 'Courses',
+    rows: [
+      ['Jun to Sep', 569],
+      ['Sep to Dec', 1200],
+    ],
+  },
+  {
+    name: 'Patterns',
+    rows: [
+      ['Jun to Sep', 454],
+      ['Sep to Dec', 478],
+    ],
+  },
 ];
 
 /**
@@ -48,8 +61,8 @@ export default function AiexCaseStudy() {
           What do designers need to design AI well?
         </h1>
         <p className="mt-6 text-xl leading-relaxed text-gray-700">
-          I started with a folder of screenshots. Today it is a free site about 3,000 people use every month. My
-          answer to that question changed along the way, and people&rsquo;s behaviour changed it.
+          I started with a folder of screenshots. Today it is a free site about 3,000 people use every month. My answer
+          to that question changed along the way, and people&rsquo;s behaviour changed it.
         </p>
         <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-gray-200 pt-8 sm:grid-cols-4">
           {META.map(({ label, value }) => (
@@ -150,14 +163,16 @@ export default function AiexCaseStudy() {
           and say something useful? The audit tool is where I went to find out. Upload a screenshot and it lists what
           could be better. In May 2026 I made it the front door.
         </p>
-        <p>Few people came looking for it. In the six months to September 2026 it got 12 visits from
-          search. One course page got 205.</p>
+        <p>
+          Few people came looking for it. In the six months to September 2026 it got 12 visits from search. One course
+          page got 205.
+        </p>
         <div className="grid gap-8 border-t border-gray-200 pt-8 sm:grid-cols-2">
           <div>
             <h3 className="text-[20px] font-semibold text-gray-900">The user was me</h3>
             <p className="mt-2 text-[17px] leading-relaxed md:text-[18px]">
-              In one fortnight the audit looked broken for most people. Before building fixes, I grouped the visits.
-              Six of the seven were my own testing. My test visits are now marked, so they stay out of the numbers.
+              In one fortnight the audit looked broken for most people. Before building fixes, I grouped the visits. Six
+              of the seven were my own testing. My test visits are now marked, so they stay out of the numbers.
             </p>
           </div>
           <div>
@@ -192,39 +207,35 @@ export default function AiexCaseStudy() {
 
       <Section index="06" title="It found its audience. Next is proof they&rsquo;ll pay.">
         <p>
-          People find it. Search visits grew from less than one a day to about twenty, and 319 people get
-          the daily newsletter. The next step is to prove they will pay for it.
+          People find it. Search visits grew from less than one a day to about twenty, and 319 people get the daily
+          newsletter. The next step is to prove they will pay for it.
         </p>
         <div
           role="img"
-          aria-label="Average visits a day from Google search, rising from 0.7 in November 2025 to 19.4 in October 2026 and 16.9 in early November. July has no record."
+          aria-label="Average visits a day from Google search, rising from 0.6 in November 2025 to 11.0 in July 2026, 19.4 in November and 22.6 in December so far."
           className="pt-2"
         >
           <div className="flex h-[220px] items-end gap-1 border-b border-gray-400 md:gap-2">
-            {SEARCH.map(([m, v]) => (
-              <div key={m} className="flex h-full min-w-0 flex-1 flex-col justify-end text-center">
-                <span className="text-[11px] tabular-nums text-gray-700 sm:text-sm">{v === null ? '?' : v.toFixed(1)}</span>
-                <div
-                  className={v === null ? 'h-0' : 'rounded-t bg-gray-900'}
-                  style={v === null ? undefined : { height: `${(v / 22) * 100}%` }}
-                />
+            {SEARCH.map(([m, v], i) => (
+              <div key={`${m}-${i}`} className="flex h-full min-w-0 flex-1 flex-col justify-end text-center">
+                <span className="text-[11px] tabular-nums text-gray-700 sm:text-sm">
+                  <span className="sm:hidden">{v < 10 ? v.toFixed(1) : Math.round(v)}</span>
+                  <span className="hidden sm:inline">{v.toFixed(1)}</span>
+                </span>
+                <div className="rounded-t bg-gray-900" style={{ height: `${(v / 26) * 100}%` }} />
               </div>
             ))}
           </div>
           <div className="mt-2 flex justify-between text-sm text-gray-600">
             <span>Nov 2025</span>
-            <span>Nov 2026</span>
+            <span>Dec 2026</span>
           </div>
         </div>
-        <p className="!text-base">
-          Average visits a day from Google search. July has no record. June, August and the last bar cover part of the
-          month.
-        </p>
+        <p className="!text-base">Average visits a day from Google search. December covers the first 19 days.</p>
         <p>
-          My first two attempts to sell taught me what to fix. A paid audit service got no enquiries in six
-          months. A paid workshop in
-          September had 107 people waiting for approval and no payments. Some of them thought they already had a seat,
-          so that test was also badly set up.
+          My first two attempts to sell taught me what to fix. A paid audit service got no enquiries in six months. A
+          paid workshop in September had 107 people waiting for approval and no payments. Some of them thought they
+          already had a seat, so that test was also badly set up.
         </p>
         <h3 className="pt-4 text-[20px] font-semibold text-gray-900">What I would do differently</h3>
         <p>
@@ -232,16 +243,16 @@ export default function AiexCaseStudy() {
           started. My assumption that patterns would help designers was wrong.
         </p>
         <p>
-          Looking at feedback from our users, I changed the direction of the project: from a library to look through,
-          to a helpful resource. That was a big decision.
+          Looking at feedback from our users, I changed the direction of the project: from a library to look through, to
+          a helpful resource. That was a big decision.
         </p>
       </Section>
 
       <div className="mx-auto w-full max-w-[820px] px-6 pb-8">
         <p className="border-t border-gray-200 pt-8 text-base leading-relaxed text-gray-600">
           Every figure here is a dated reading, not a running total. Site figures are from December 2026, and the audit
-          study is from October 2026. Older screenshots come from the Internet Archive or
-          were rebuilt from the project&rsquo;s saved code.
+          study is from October 2026. Older screenshots come from the Internet Archive or were rebuilt from the
+          project&rsquo;s saved code.
         </p>
       </div>
 
