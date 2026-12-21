@@ -15,14 +15,14 @@ export const metadata: Metadata = {
 };
 
 const resumeData = {
-  about: `Senior product designer with 10+ years working at the intersection of software and human behavior. A designer who ships production code (React, TypeScript, Tailwind). I founded aiuxdesign.guide, a free AI-UX audit tool used by 3,000+ designers monthly and cited by Claude and Perplexity. Previously embedded with Google News, led enterprise UX at UnitedHealth Group for 5+ years, and now design AI tools impacting 10,000+ schools at NewGlobe.`,
+  about: `Senior product designer with 10+ years working at the intersection of software and human behavior. A designer who ships production code (React, TypeScript, Tailwind). I founded aiuxdesign.guide, a free AI UX guide and audit tool with 3,000+ monthly visitors, cited by Claude and Perplexity. Previously embedded with Google News, led enterprise UX at UnitedHealth Group for 5+ years, and now design AI tools impacting 10,000+ schools at NewGlobe.`,
   projects: [
     {
       name: 'aiuxdesign.guide',
       role: 'AI-UX audit tool · founder, built end-to-end',
       url: 'https://aiuxdesign.guide',
       description:
-        'Upload any AI-interface screenshot and get instant feedback scored against 36 patterns drawn from 50+ shipped products including Claude, Copilot, and Notion. 3,000+ monthly users, referenced by Claude and Perplexity, 300+ daily newsletter subscribers. Designed and shipped end-to-end in Next.js, React, TypeScript, and Tailwind with Postgres/Prisma, including evidence-first grading and evals.',
+        'Upload any AI-interface screenshot and get instant feedback scored against 36 patterns drawn from 50+ shipped products including Claude, Copilot, and Notion. The site gets 3,000+ monthly visitors, is referenced by Claude and Perplexity, and has 300+ daily newsletter subscribers. Designed and shipped end-to-end in Next.js, React, TypeScript, and Tailwind with Postgres/Prisma, including evidence-first grading and evals.',
     },
     {
       name: 'dwic · designwithclaude.com',
@@ -149,8 +149,9 @@ const ResumePage = () => {
           </h1>
           <p className="text-text-secondary text-lg md:text-xl leading-relaxed max-w-3xl">
             10+ years at the intersection of software and human behavior, and I write the production code, not
-            just the specs. I founded aiuxdesign.guide, a free AI-UX audit tool used by 3,000+ designers a month
-            and cited by Claude and Perplexity. Today I design AI tools reaching 10,000+ schools at NewGlobe.
+            just the specs. I founded aiuxdesign.guide, a free AI UX guide and audit tool with 3,000+
+            monthly visitors, cited by Claude and Perplexity. Today I design AI tools reaching 10,000+ schools at
+            NewGlobe.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
             <a
