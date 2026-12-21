@@ -162,9 +162,9 @@ export default function CognitionCaseStudy() {
       {/* ---------- 04 ---------- */}
       <Section index="04" title="The decision: a tool that says no">
         <p>
-          The obvious build was a capable assistant that answers whatever it is asked. I argued for the opposite, and it
-          became the shape of the whole product: Cognition answers about programme data and declines everything else,
-          out loud, citing its scope.
+          The obvious build was a capable assistant that answers whatever it is asked. Leadership decided on the opposite, and it
+          became the shape of the whole product: Cognition answers about programme data and declines everything else.
+          My part was how it says no: out loud, citing its scope.
         </p>
         <p>
           Refusal is usually treated as a failure state to be minimised. Here it was the feature. An assistant that
