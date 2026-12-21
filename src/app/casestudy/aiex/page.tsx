@@ -16,6 +16,7 @@ import {
   TakeAway,
   TopPages,
   WaitScreen,
+  WorkingExample,
 } from './AudienceVisuals';
 import HistoryBrowser from './HistoryBrowser';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
@@ -151,14 +152,8 @@ export default function AiexCaseStudy() {
           A working example answers the question a screenshot leaves open. Every pattern got one, along with an honest
           account of when the pattern is the wrong choice.
         </p>
+        <WorkingExample />
       </Section>
-      <Figure
-        src="/images/casestudy/aiex/micro-app.jpg"
-        alt="The Human-in-the-Loop pattern page with a working content moderation queue"
-        caption="Flag something, approve it, or overrule the AI. The working version sits under the real examples."
-        width={1145}
-        height={1064}
-      />
 
       <Section index="03" title="They asked for something else">
         <p>

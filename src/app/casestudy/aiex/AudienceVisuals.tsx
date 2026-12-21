@@ -93,7 +93,7 @@ function Tile({ i, lit, className }: { i: number; lit: number; className: string
  */
 function Panel({ children, note }: { children: ReactNode; note: string }) {
   return (
-    <figure className="!mb-10 -mx-3 sm:mx-0 lg:-mx-16 xl:-mx-[126px]">
+    <figure className="!mb-10 -mx-3 !max-w-none sm:mx-0 lg:-mx-16 xl:-mx-[126px]">
       <div
         className="rounded-xl border border-slate-700 bg-[#162036] p-5 text-white sm:p-8 md:p-12"
         style={{ colorScheme: 'only light' }}
@@ -537,6 +537,21 @@ export function HomepageOptions() {
           );
         })}
       </ul>
+    </Panel>
+  );
+}
+
+export function WorkingExample() {
+  return (
+    <Panel note="Approve it, reject it, or pass it on. The working version of the Human-in-the-Loop pattern, as it looks today.">
+      <Image
+        src="/images/casestudy/aiex/working-example.png"
+        alt="A content moderation queue: the AI flagged a post with 87% confidence, and a person can approve, reject or escalate it"
+        width={1144}
+        height={1370}
+        sizes="(max-width: 640px) 100vw, 640px"
+        className="mx-auto h-auto w-full max-w-[640px] rounded-xl"
+      />
     </Panel>
   );
 }
