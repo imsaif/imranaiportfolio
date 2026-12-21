@@ -4,7 +4,19 @@ import Link from 'next/link';
 import { ReactNode } from 'react';
 
 import { Figure, Pull, Section } from '../cognition/sections';
-import { CourseFinishers, CoursesVsPatterns, SearchChart, TakeAway, TopPages, WaitScreen } from './AudienceVisuals';
+import {
+  AuditReviews,
+  BeforeAfter,
+  CourseFinishers,
+  CoursesVsPatterns,
+  Findings,
+  HomepageOptions,
+  NewScreens,
+  SearchChart,
+  TakeAway,
+  TopPages,
+  WaitScreen,
+} from './AudienceVisuals';
 import HistoryBrowser from './HistoryBrowser';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
@@ -14,21 +26,6 @@ const META: { label: string; value: string }[] = [
   { label: 'Since', value: 'April 2025' },
   { label: 'Made of', value: '38 patterns, 12 courses, daily news' },
   { label: 'Status', value: 'Live, and still changing' },
-];
-
-/** From Imran's own account of the homepage decision. */
-const HOMEPAGE_OPTIONS = [
-  {
-    ask: 'Start an audit',
-    verdict: 'Moved',
-    why: 'It adds friction on the homepage. One user still wanted feedback on their designs, so it has its own page.',
-  },
-  { ask: 'Download the patterns', verdict: 'Rejected', why: 'It made a simple thing sound complicated.' },
-  {
-    ask: 'Use these skills',
-    verdict: 'Chosen',
-    why: 'The same action in simpler words. AI tools already know the word skills, more than patterns.',
-  },
 ];
 
 /** Dates are when each one was added to the aiux code. Newsletter counts read 21 December 2026. */
@@ -273,18 +270,8 @@ export default function AiexCaseStudy() {
           it complicated: simply say these are skills, because that&rsquo;s what they are. It is the same action, said
           in a simpler way.
         </p>
-        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">What the homepage could ask people to do</h3>
-        <ul className="divide-y divide-gray-200 border-y border-gray-200">
-          {HOMEPAGE_OPTIONS.map(o => (
-            <li key={o.ask} className="grid gap-1 py-4 sm:grid-cols-[2fr_1fr_3fr] sm:gap-6">
-              <span className="text-[18px] font-semibold text-gray-900">{o.ask}</span>
-              <span className={`text-[17px] text-gray-900 ${o.verdict === 'Chosen' ? 'font-bold' : ''}`}>
-                {o.verdict}
-              </span>
-              <span className="text-[17px] leading-relaxed text-gray-700">{o.why}</span>
-            </li>
-          ))}
-        </ul>
+        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">What the homepage could ask people to do</h3>
+        <HomepageOptions />
         <p>Skills have led the homepage since 3 December 2026.</p>
         <p>
           It is a promising start. In the first 18 days, 23 people downloaded skills, up from 8 in the 18 days before. I

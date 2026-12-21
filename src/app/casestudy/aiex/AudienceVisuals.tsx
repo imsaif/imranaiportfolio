@@ -376,3 +376,51 @@ export function NewScreens() {
     </Panel>
   );
 }
+
+const HOMEPAGE_OPTIONS = [
+  {
+    ask: 'Start an audit',
+    verdict: 'Moved',
+    why: 'It adds friction on the homepage. One user still wanted feedback on their designs, so it has its own page.',
+  },
+  { ask: 'Download the patterns', verdict: 'Rejected', why: 'It made a simple thing sound complicated.' },
+  {
+    ask: 'Use these skills',
+    verdict: 'Chosen',
+    why: 'The same action in simpler words. AI tools already know the word skills, more than patterns.',
+  },
+];
+
+/** Small redraws of the homepage, one per button we considered. */
+export function HomepageOptions() {
+  return (
+    <Panel note="Simple redraws of the homepage, to compare what each one asked people to do.">
+      <ul className="grid gap-12 md:grid-cols-3 md:gap-8">
+        {HOMEPAGE_OPTIONS.map(o => {
+          const chosen = o.verdict === 'Chosen';
+          return (
+            <li key={o.ask}>
+              <div
+                className={`flex h-[240px] flex-col items-center justify-center rounded-lg bg-white px-4 md:h-[280px] ${
+                  chosen ? 'ring-4 ring-gray-900' : 'ring-1 ring-gray-300'
+                }`}
+              >
+                <div aria-hidden className="h-4 w-3/5 rounded bg-gray-300" />
+                <div aria-hidden className="mt-3 h-4 w-2/5 rounded bg-gray-300" />
+                <span
+                  className={`mt-8 rounded-lg px-4 py-3 text-center text-lg font-semibold leading-tight ${
+                    chosen ? 'bg-gray-900 text-white' : 'border border-gray-400 text-gray-700'
+                  }`}
+                >
+                  {o.ask}
+                </span>
+              </div>
+              <p className="mt-5 text-[28px] font-bold leading-tight text-gray-900 md:text-[32px]">{o.verdict}</p>
+              <p className="mt-2 text-lg leading-snug text-gray-700">{o.why}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </Panel>
+  );
+}
