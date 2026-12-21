@@ -1,7 +1,5 @@
 'use client';
 
-import { ReactNode } from 'react';
-
 import { Figure, Pull, Section } from '../cognition/sections';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
@@ -18,7 +16,7 @@ const CHAPTERS = [
   { when: 'Then', what: 'Working demos', learned: 'People could try it' },
   { when: 'Oct 2025', what: 'Courses', learned: 'What people search for' },
   { when: 'Nov 2025', what: 'An audit tool', learned: 'Few came for it' },
-  { when: 'Aug 2026', what: 'Skills', learned: 'Too early to judge' },
+  { when: 'Aug 2026', what: 'Skills', learned: 'A bridge to their work' },
 ];
 
 /** Average Google search visits a day. Null = no daily record was saved. */
@@ -42,15 +40,6 @@ const CLICKS: { name: string; rows: [string, number][] }[] = [
   { name: 'Courses', rows: [['Jun to Sep', 569], ['Sep to Dec', 1200]] },
   { name: 'Patterns', rows: [['Jun to Sep', 454], ['Sep to Dec', 478]] },
 ];
-
-/** Draft only: marks where Imran's own words are needed. Remove every use before launch. */
-function Yours({ children }: { children: ReactNode }) {
-  return (
-    <div className="rounded-lg border-2 border-dashed border-gray-400 bg-gray-50 p-5 text-[17px] leading-relaxed text-gray-700">
-      <strong className="text-gray-900">Your words go here.</strong> {children}
-    </div>
-  );
-}
 
 /**
  * aiuxdesign.guide, my own product, told as five changes of direction.
@@ -164,7 +153,10 @@ export default function AiexCaseStudy() {
           Courses have their own problem. Most people finish one or two lessons and leave. Of 45 people who finished at
           least one lesson of the evals course, 3 finished all five.
         </p>
-        <Yours>What did you change once you saw that courses were what people came for?</Yours>
+        <p>
+          I saw that people needed to learn from the basics. So I started building courses for designers who are just
+          getting started.
+        </p>
       </Section>
       <Figure
         src="/images/casestudy/aiex/courses-dec-2026.jpg"
@@ -201,12 +193,16 @@ export default function AiexCaseStudy() {
         </div>
       </Section>
 
-      <Section index="05" title="Now I think they need it where they work">
+      <Section index="05" title="Then I found they needed a bridge">
         <p>
-          A later survey said people wanted help turning all of this into Claude skills they could actually use while
-          working. So every pattern now downloads as one, and an AI tool can use it while it builds.
+          The data said people weren&rsquo;t interested in a new tool. User feedback said what they needed was a
+          resource: a bridge between the AI tool they already use and their goal of designing.
         </p>
-        <p>Skills have led the homepage since 3 December 2026. It is too early to say whether that is right.</p>
+        <p>
+          So I changed the homepage to skills. Each pattern now downloads as a skill that an AI tool uses while it
+          builds, which connects the patterns to the work. Skills have led the homepage since 3 December 2026, and it is
+          too early to see the result.
+        </p>
       </Section>
       <Figure
         src="/images/casestudy/aiex/home-dec-2026.jpg"
@@ -248,9 +244,17 @@ export default function AiexCaseStudy() {
         <p>
           Selling has not worked so far. A paid audit service got no enquiries in six months. A paid workshop in
           September had 107 people waiting for approval and no payments. Some of them thought they already had a seat,
-          so that test was also badly set up.
+          so that test was also badly set up. It didn&rsquo;t sell, but I learned from it.
         </p>
-        <Yours>What would you do differently if you started again, and what are you trying next?</Yours>
+        <h3 className="pt-4 text-[20px] font-semibold text-gray-900">What I would do differently</h3>
+        <p>
+          Maybe I shouldn&rsquo;t have started with patterns at all, and started with courses for designers getting
+          started. My assumption that patterns would help designers was wrong.
+        </p>
+        <p>
+          Looking at feedback from our users, I changed the direction of the project: from a library to look through,
+          to a helpful resource. That was a big decision.
+        </p>
       </Section>
 
       <div className="mx-auto w-full max-w-[820px] px-6 pb-8">
