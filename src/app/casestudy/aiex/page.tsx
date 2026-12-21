@@ -190,10 +190,10 @@ export default function AiexCaseStudy() {
         height={1200}
       />
 
-      <Section index="06" title="It found its audience. Next, it needs to earn.">
+      <Section index="06" title="It found its audience. Next is proof they&rsquo;ll pay.">
         <p>
           Designers find it. Search visits grew from less than one a day to about twenty, and 319 people get
-          the daily newsletter. The next step is turning that audience into income.
+          the daily newsletter. The next step is to prove they will pay for it.
         </p>
         <div
           role="img"
