@@ -93,9 +93,9 @@ function Tile({ i, lit, className }: { i: number; lit: number; className: string
  */
 function Panel({ children, note, bleed = false }: { children: ReactNode; note?: string; bleed?: boolean }) {
   return (
-    <figure className="!mb-10 -mx-3 !max-w-none sm:mx-0 lg:-mx-16 xl:-mx-[126px]">
+    <figure className="!mb-10 -mx-3 !max-w-none sm:mx-0 ">
       <div
-        className={`overflow-hidden rounded-xl border border-slate-700 bg-[#162036] p-5 text-white sm:p-8 md:p-12 ${
+        className={`overflow-hidden rounded-xl border border-slate-700 bg-[#162036] p-5 text-white sm:p-7 [&_p]:!mb-0 ${
           bleed ? '!pb-0' : ''
         }`}
         style={{ colorScheme: 'only light' }}
@@ -107,7 +107,7 @@ function Panel({ children, note, bleed = false }: { children: ReactNode; note?: 
   );
 }
 
-const BIG = 'text-[44px] font-bold leading-none tracking-tight tabular-nums md:text-[64px]';
+const BIG = 'text-[32px] font-bold leading-none tracking-tight tabular-nums md:text-[38px]';
 
 /** Average Google visits a day, from Search Console. December covers the first 19 days. */
 const SEARCH: [string, number][] = [
@@ -134,7 +134,7 @@ export function SearchChart() {
         role="img"
         aria-label="Average visits a day from Google search, rising from 0.6 in November 2025 to 11.0 in July 2026, 19.4 in November and 22.6 in December so far."
       >
-        <div className="flex h-[280px] items-end gap-0.5 border-b border-slate-400 sm:gap-2 md:h-[400px] md:gap-3">
+        <div className="flex h-[200px] items-end gap-0.5 border-b border-slate-400 sm:gap-2 md:h-[230px] md:gap-3">
           {SEARCH.map(([m, v], i) => (
             <div key={`${m}-${i}`} className="flex h-full min-w-0 flex-1 flex-col justify-end text-center">
               <span className="mb-1 text-[10px] tabular-nums min-[360px]:text-[11px] text-slate-300 sm:text-base">
@@ -163,7 +163,7 @@ const TOP_PAGES: [string, number][] = [
 export function TopPages() {
   return (
     <Panel note="The twelve most visited pages. White blocks are course pages. From Microsoft Clarity, 30 days each time.">
-      <div className="space-y-10">
+      <div className="space-y-6">
         {TOP_PAGES.map(([when, n]) => (
           <Live key={when} role="img" aria-label={`${when}: ${n} of the 12 most visited pages were course pages.`}>
             <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 text-white">
@@ -177,7 +177,7 @@ export function TopPages() {
             </div>
             <div className="mt-4 grid grid-cols-6 gap-2 sm:grid-cols-12">
               {Array.from({ length: 12 }, (_, i) => (
-                <Tile key={i} i={i} lit={n} className="h-14 rounded md:h-24 " />
+                <Tile key={i} i={i} lit={n} className="h-10 rounded md:h-12 " />
               ))}
             </div>
           </Live>
@@ -195,7 +195,7 @@ const DOWNLOADS: [string, number][] = [
 export function TakeAway() {
   return (
     <Panel note="Skill downloads before and after 3 December 2026, one figure per person. Newsletter clicks cover four weeks.">
-      <div className="grid gap-10 sm:grid-cols-2">
+      <div className="grid gap-8 sm:grid-cols-2">
         {DOWNLOADS.map(([when, n], row) => (
           <Live key={when} role="img" aria-label={`${when}: ${n} people downloaded skills.`}>
             <span className={`${BIG} text-white`}>
@@ -207,7 +207,7 @@ export function TakeAway() {
                 <MdPerson
                   key={i}
                   aria-hidden
-                  className={`h-8 w-8 md:h-10 md:w-10 ${row ? 'text-white' : 'text-slate-400'}`}
+                  className={`h-6 w-6 md:h-8 md:w-8 ${row ? 'text-white' : 'text-slate-400'}`}
                 />
               ))}
             </div>
@@ -217,16 +217,16 @@ export function TakeAway() {
       <Live
         role="img"
         aria-label="About one in eight newsletter readers clicked a story over four weeks."
-        className="mt-10 border-t border-slate-600 pt-10"
+        className="mt-7 border-t border-slate-600 pt-7"
       >
         <span className={`${BIG} text-white`}>1 in 8</span>
         <p className="mt-2 text-lg text-slate-300">newsletter readers clicked a story</p>
-        <div className="mt-4 grid grid-cols-8 gap-1 sm:gap-3">
+        <div className="mt-3 grid max-w-[420px] grid-cols-8 gap-1 sm:gap-2">
           {Array.from({ length: 8 }, (_, i) => (
             <MdMail
               key={i}
               aria-hidden
-              className={`h-auto w-full max-w-[88px] ${i ? 'text-slate-600' : 'text-white'}`}
+              className={`h-auto w-full max-w-[52px] ${i ? 'text-slate-600' : 'text-white'}`}
             />
           ))}
         </div>
@@ -243,7 +243,7 @@ const STRIPES = 'repeating-linear-gradient(135deg, #94a3b8 0 6px, #475569 6px 12
 export function WaitScreen() {
   return (
     <Panel note="The bar covers 45 seconds. The second picture is a simple redraw of the current screen.">
-      <div className="space-y-12">
+      <div className="grid gap-9 md:grid-cols-2 md:gap-10">
         <Live
           seconds={3}
           steady
@@ -251,33 +251,30 @@ export function WaitScreen() {
           aria-label="Before: the screen promised 10 to 15 seconds. The bar was full after 12 seconds, but the audit took about 40."
         >
           <p className="text-lg text-slate-300">Before, the screen said</p>
-          <p className="mt-1 text-[26px] font-bold leading-tight text-white md:text-[40px]">10 to 15 seconds</p>
-          <div className="mt-5 flex h-14 overflow-hidden rounded bg-slate-700 md:h-20">
+          <p className="mt-1 text-[24px] font-bold leading-tight text-white md:text-[30px]">10 to 15 seconds</p>
+          <div className="mt-5 flex h-9 overflow-hidden rounded bg-slate-700 md:h-9">
             <Grow until={0.3} className="bg-white" style={{ width: at(12) }} />
             <Grow from={0.3} style={{ width: at(28), background: STRIPES }} />
           </div>
           <div className="mt-3 flex text-base leading-snug text-slate-300">
-            <span className="pr-3" style={{ width: at(12) }}>
-              Full at 12s
-            </span>
-            <span className="flex-1">Looked finished, but people waited until about 40s</span>
+            Full at 12 seconds, so it looked finished. People waited until about 40.
           </div>
         </Live>
         <Live
           role="img"
           aria-label="Now: the screen says about 40 seconds, and shows an outline of the results in place of a progress bar."
-          className="border-t border-slate-600 pt-12"
+          className="border-t border-slate-600 pt-8 md:border-t-0 md:pt-0"
         >
           <p className="text-lg text-slate-300">Now, the screen says</p>
-          <p className="mt-1 text-[26px] font-bold leading-tight text-white md:text-[40px]">about 40 seconds</p>
-          <div className="mt-5 rounded-lg bg-white p-5 md:p-8">
-            <p className="text-lg font-bold text-gray-900 md:text-xl">Reading your interface</p>
+          <p className="mt-1 text-[24px] font-bold leading-tight text-white md:text-[30px]">about 40 seconds</p>
+          <div className="mt-5 rounded-lg bg-white p-5">
+            <p className="text-lg font-bold text-gray-900 ">Reading your interface</p>
             <p className="mt-1 text-base text-gray-700">
               Checking it against 38 patterns. This usually takes about 40 seconds.
             </p>
-            <div className="mt-6 space-y-4">
-              {[0, 1].map(i => (
-                <div key={i} className="rounded-lg border border-gray-300 p-5">
+            <div className="mt-4">
+              {[0].map(i => (
+                <div key={i} className="rounded-lg border border-gray-300 p-4">
                   <div className="h-5 w-1/2 rounded bg-gray-300" />
                   <div className="mt-4 h-3 w-full rounded bg-gray-200" />
                   <div className="mt-2 h-3 w-4/5 rounded bg-gray-200" />
@@ -312,23 +309,25 @@ const CLICKS: { name: string; rows: [string, number][] }[] = [
 export function CoursesVsPatterns() {
   return (
     <Panel note="Visits from Google search, June to December 2026.">
-      <div className="grid gap-14 md:grid-cols-2 md:gap-12">
+      <div className="grid gap-10 md:grid-cols-2 md:gap-10">
         {CLICKS.map(c => (
           <div key={c.name}>
-            <h3 className="text-[24px] font-semibold text-white md:text-[28px]">{c.name}</h3>
+            <h3 className="text-[22px] font-semibold text-white">{c.name}</h3>
             {c.rows.map(([label, n], i) => (
               <Live
                 key={label}
                 role="img"
                 aria-label={`${c.name}, ${label}: ${n} visits from search.`}
-                className="mt-7"
+                className="mt-5"
               >
-                <p className="text-lg text-slate-300">{label}</p>
-                <p className={`mt-1 ${BIG} ${i ? 'text-white' : 'text-slate-300'}`}>
-                  <Num to={n} />
-                </p>
+                <div className="flex items-end justify-between gap-4">
+                  <p className="text-lg leading-tight text-slate-300">{label}</p>
+                  <p className={`${BIG} ${i ? 'text-white' : 'text-slate-300'}`}>
+                    <Num to={n} />
+                  </p>
+                </div>
                 <Grow
-                  className={`mt-3 h-14 rounded md:h-20 ${i ? 'bg-white' : 'bg-slate-400'}`}
+                  className={`mt-3 h-9 rounded md:h-9 ${i ? 'bg-white' : 'bg-slate-400'}`}
                   style={{ width: `${(n / 1200) * 100}%` }}
                 />
               </Live>
@@ -370,7 +369,7 @@ const REVIEWS: [string, number, number][] = [
 export function AuditReviews() {
   return (
     <Panel note="One tile per audit, 41 each time. White tiles failed.">
-      <div className="space-y-12">
+      <div className="grid gap-8 md:grid-cols-2 md:gap-10">
         {REVIEWS.map(([when, pass, fail]) => (
           <Live key={when} role="img" aria-label={`${when}: ${pass} audits passed and ${fail} failed.`}>
             <p className="text-lg text-slate-300">{when}</p>
@@ -380,7 +379,7 @@ export function AuditReviews() {
               </span>{' '}
               <span className="text-lg text-slate-300">failed, {pass} passed</span>
             </p>
-            <div className="mt-4 grid grid-cols-[repeat(14,minmax(0,1fr))] gap-1 md:grid-cols-[repeat(21,minmax(0,1fr))] md:gap-2">
+            <div className="mt-4 grid grid-cols-[repeat(14,minmax(0,1fr))] gap-1 ">
               {Array.from({ length: 41 }, (_, i) => (
                 <Tile key={i} i={i} lit={fail} className="aspect-square rounded-sm " />
               ))}
@@ -424,13 +423,13 @@ export function BeforeAfter() {
         <div className="space-y-8 text-white">
           <div>
             <p className="text-lg text-slate-300">Before, listed as a problem</p>
-            <p className="mt-2 text-[20px] leading-snug md:text-[24px]">
+            <p className="mt-2 text-[20px] leading-snug ">
               &ldquo;there is no hover tooltip showing the source title/snippet inline&rdquo;
             </p>
           </div>
           <div className="border-t border-slate-600 pt-8">
             <p className="text-lg text-slate-300">After, asked as a question</p>
-            <p className="mt-2 text-[20px] font-bold leading-snug md:text-[24px]">
+            <p className="mt-2 text-[20px] font-bold leading-snug ">
               &ldquo;Do the inline citation superscripts reveal a source preview card or tooltip on hover on
               desktop?&rdquo;
             </p>
@@ -462,25 +461,27 @@ const RETEST: { name: string; rows: [string, number, number][] }[] = [
 export function NewScreens() {
   return (
     <Panel note="The bright part is guesses. An AI reviewer did this count. I checked it against my own answers: it caught 41 of 44 guesses, but wrongly flagged 5 of 11 good findings.">
-      <div className="grid gap-14 md:grid-cols-2 md:gap-12">
+      <div className="grid gap-10 md:grid-cols-2 md:gap-10">
         {RETEST.map(r => (
           <div key={r.name}>
-            <h4 className="text-[20px] font-semibold leading-snug text-white md:text-[22px]">{r.name}</h4>
+            <h4 className="text-[20px] font-semibold leading-snug text-white ">{r.name}</h4>
             {r.rows.map(([label, n, total], i) => (
               <Live
                 key={label}
                 role="img"
                 aria-label={`${label}: ${n} of ${total} findings were guesses.`}
-                className="mt-7"
+                className="mt-5"
               >
-                <p className="text-lg text-slate-300">{label}</p>
-                <p className={`mt-1 ${i ? 'text-white' : 'text-slate-300'}`}>
-                  <span className={BIG}>
-                    <Num to={n} />
-                  </span>{' '}
-                  <span className="text-lg text-slate-300">of {total}</span>
-                </p>
-                <div className="mt-3 h-14 overflow-hidden rounded bg-slate-600 md:h-20">
+                <div className="flex items-end justify-between gap-4">
+                  <p className="text-lg leading-tight text-slate-300">{label}</p>
+                  <p className={`${i ? 'text-white' : 'text-slate-300'}`}>
+                    <span className={BIG}>
+                      <Num to={n} />
+                    </span>{' '}
+                    <span className="text-lg text-slate-300">of {total}</span>
+                  </p>
+                </div>
+                <div className="mt-3 h-9 overflow-hidden rounded bg-slate-600 md:h-9">
                   <Grow
                     className={`h-full ${i ? 'bg-white' : 'bg-slate-400'}`}
                     style={{ width: `${(n / total) * 100}%` }}
@@ -513,27 +514,27 @@ const HOMEPAGE_OPTIONS = [
 export function HomepageOptions() {
   return (
     <Panel note="Simple redraws of the homepage, to compare what each one asked people to do.">
-      <ul className="grid gap-12 md:grid-cols-3 md:gap-8">
+      <ul className="grid gap-7 md:grid-cols-3 md:gap-8">
         {HOMEPAGE_OPTIONS.map(o => {
           const chosen = o.verdict === 'Chosen';
           return (
             <li key={o.ask}>
               <div
-                className={`flex h-[220px] flex-col items-center justify-center rounded-lg px-4 md:h-[280px] ${
+                className={`flex h-[136px] flex-col items-center justify-center rounded-lg px-4 md:h-[200px] ${
                   chosen ? 'bg-white' : 'border border-slate-600 bg-slate-800'
                 }`}
               >
                 <div aria-hidden className={`h-4 w-3/5 rounded ${chosen ? 'bg-slate-300' : 'bg-slate-600'}`} />
                 <div aria-hidden className={`mt-3 h-4 w-2/5 rounded ${chosen ? 'bg-slate-300' : 'bg-slate-600'}`} />
                 <span
-                  className={`mt-8 rounded-lg px-4 py-3 text-center text-lg font-semibold leading-tight ${
+                  className={`mt-4 rounded-lg px-4 py-2 md:mt-6 text-center text-base font-semibold leading-tight ${
                     chosen ? 'bg-[#162036] text-white' : 'border border-slate-400 text-slate-200'
                   }`}
                 >
                   {o.ask}
                 </span>
               </div>
-              <p className="mt-5 text-[28px] font-bold leading-tight text-white md:text-[32px]">{o.verdict}</p>
+              <p className="mt-5 text-[22px] font-bold leading-tight text-white md:text-[20px]">{o.verdict}</p>
               <p className="mt-2 text-lg leading-snug text-slate-300">{o.why}</p>
             </li>
           );
@@ -554,8 +555,8 @@ export function WorkingExample() {
         alt="A content moderation queue: the AI flagged a post with 87% confidence, and a person can approve, reject or escalate it"
         width={1144}
         height={1370}
-        sizes="(max-width: 600px) 100vw, 560px"
-        className="!my-0 mx-auto block w-full max-w-[560px] rounded-t-xl object-cover object-top shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
+        sizes="(max-width: 600px) 100vw, 480px"
+        className="!my-0 mx-auto block w-full max-w-[480px] rounded-t-xl object-cover object-top shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
         style={{ aspectRatio: '1144 / 772', height: 'auto' }}
       />
     </Panel>
@@ -571,7 +572,7 @@ export function SitePicture({ src, alt, note, showTo }: { src: string; alt: stri
         alt={alt}
         width={1920}
         height={1200}
-        sizes="(max-width: 1100px) 100vw, 980px"
+        sizes="(max-width: 1100px) 100vw, 720px"
         className="!my-0 block w-full rounded-t-lg object-cover object-top shadow-[0_24px_60px_rgba(0,0,0,0.55)] md:rounded-t-xl"
         style={{ aspectRatio: `1920 / ${showTo}`, height: 'auto' }}
       />
