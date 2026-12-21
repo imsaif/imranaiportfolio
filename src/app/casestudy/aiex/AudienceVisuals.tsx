@@ -1,0 +1,190 @@
+import { ReactNode } from 'react';
+import { MdMail, MdPerson } from 'react-icons/md';
+
+/** A wide panel that reaches past the text column on large screens. */
+function Panel({ children, note }: { children: ReactNode; note: string }) {
+  return (
+    <figure className="!mb-10 lg:-mx-16 xl:-mx-[126px]">
+      <div className="rounded-xl bg-gray-100 p-5 sm:p-8 md:p-12">{children}</div>
+      <figcaption className="mt-3 text-base leading-relaxed text-gray-600">{note}</figcaption>
+    </figure>
+  );
+}
+
+const BIG = 'text-[44px] font-bold leading-none tracking-tight tabular-nums md:text-[64px]';
+
+/** Average Google visits a day, from Search Console. December covers the first 19 days. */
+const SEARCH: [string, number][] = [
+  ['Nov 2025', 0.6],
+  ['Dec', 0.8],
+  ['Jan 2026', 2.2],
+  ['Feb', 3.0],
+  ['Mar', 4.9],
+  ['Apr', 5.4],
+  ['May', 5.5],
+  ['Jun', 7.2],
+  ['Jul', 11.0],
+  ['Aug', 13.4],
+  ['Sep', 17.9],
+  ['Oct', 19.4],
+  ['Nov', 19.4],
+  ['Dec', 22.6],
+];
+
+export function SearchChart() {
+  return (
+    <Panel note="Average visits a day from Google search. December covers the first 19 days.">
+      <div
+        role="img"
+        aria-label="Average visits a day from Google search, rising from 0.6 in November 2025 to 11.0 in July 2026, 19.4 in November and 22.6 in December so far."
+      >
+        <div className="flex h-[280px] items-end gap-1 border-b border-gray-500 sm:gap-2 md:h-[400px] md:gap-3">
+          {SEARCH.map(([m, v], i) => (
+            <div key={`${m}-${i}`} className="flex h-full min-w-0 flex-1 flex-col justify-end text-center">
+              <span className="mb-1 text-[11px] tabular-nums text-gray-700 sm:text-base">
+                <span className="sm:hidden">{v < 10 ? v.toFixed(1) : Math.round(v)}</span>
+                <span className="hidden sm:inline">{v.toFixed(1)}</span>
+              </span>
+              <div className="rounded-t bg-gray-900" style={{ height: `${(v / 26) * 100}%` }} />
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 flex justify-between text-base text-gray-700">
+          <span>Nov 2025</span>
+          <span>Dec 2026</span>
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+/** Course pages among the 12 most visited, from Clarity: 8 Apr to 7 May, and 22 Nov to 21 Dec 2026. */
+const TOP_PAGES: [string, number][] = [
+  ['Spring 2026', 1],
+  ['December 2026', 6],
+];
+
+export function TopPages() {
+  return (
+    <Panel note="The twelve most visited pages. Dark blocks are course pages. From Microsoft Clarity, 30 days each time.">
+      <div className="space-y-10">
+        {TOP_PAGES.map(([when, n]) => (
+          <div key={when} role="img" aria-label={`${when}: ${n} of the 12 most visited pages were course pages.`}>
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 text-gray-900">
+              <span className="text-lg font-medium md:text-xl">{when}</span>
+              <span>
+                <span className={BIG}>{n}</span> <span className="text-lg text-gray-700">of 12</span>
+              </span>
+            </div>
+            <div className="mt-4 grid grid-cols-6 gap-2 sm:grid-cols-12">
+              {Array.from({ length: 12 }, (_, i) => (
+                <span key={i} className={`h-14 rounded md:h-24 ${i < n ? 'bg-gray-900' : 'bg-gray-300'}`} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+const DOWNLOADS: [string, number][] = [
+  ['18 days before', 8],
+  ['18 days after', 23],
+];
+
+export function TakeAway() {
+  return (
+    <Panel note="Skill downloads before and after 3 December 2026, one figure per person. Newsletter clicks cover four weeks.">
+      <div className="grid gap-10 sm:grid-cols-2">
+        {DOWNLOADS.map(([when, n], row) => (
+          <div key={when} role="img" aria-label={`${when}: ${n} people downloaded skills.`}>
+            <span className={`${BIG} text-gray-900`}>{n}</span>
+            <p className="mt-2 text-lg text-gray-700">people downloaded skills, {when}</p>
+            <div className="mt-4 flex flex-wrap gap-1">
+              {Array.from({ length: n }, (_, i) => (
+                <MdPerson
+                  key={i}
+                  aria-hidden
+                  className={`h-8 w-8 md:h-10 md:w-10 ${row ? 'text-gray-900' : 'text-gray-500'}`}
+                />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div
+        role="img"
+        aria-label="About one in eight newsletter readers clicked a story over four weeks."
+        className="mt-10 border-t border-gray-300 pt-10"
+      >
+        <span className={`${BIG} text-gray-900`}>1 in 8</span>
+        <p className="mt-2 text-lg text-gray-700">newsletter readers clicked a story</p>
+        <div className="mt-4 grid grid-cols-8 gap-1 sm:gap-3">
+          {Array.from({ length: 8 }, (_, i) => (
+            <MdMail
+              key={i}
+              aria-hidden
+              className={`h-auto w-full max-w-[88px] ${i ? 'text-gray-300' : 'text-gray-900'}`}
+            />
+          ))}
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+/** The old bar, drawn on a 45-second scale. */
+const SCALE = 45;
+const at = (s: number) => `${(s / SCALE) * 100}%`;
+const STRIPES = 'repeating-linear-gradient(135deg, #9ca3af 0 6px, #e5e7eb 6px 12px)';
+
+export function WaitScreen() {
+  return (
+    <Panel note="The bar covers 45 seconds. The second picture is a simple redraw of the current screen.">
+      <div className="space-y-12">
+        <div
+          role="img"
+          aria-label="Before: the screen promised 10 to 15 seconds. The bar was full after 12 seconds, but the audit took about 40."
+        >
+          <p className="text-lg text-gray-700">Before, the screen said</p>
+          <p className="mt-1 text-[26px] font-bold leading-tight text-gray-900 md:text-[40px]">10 to 15 seconds</p>
+          <div className="mt-5 flex h-14 overflow-hidden rounded bg-white md:h-20">
+            <span className="bg-gray-900" style={{ width: at(12) }} />
+            <span style={{ width: at(28), background: STRIPES }} />
+          </div>
+          <div className="mt-3 flex text-base leading-snug text-gray-700">
+            <span className="pr-3" style={{ width: at(12) }}>
+              Full at 12s
+            </span>
+            <span className="flex-1">Looked finished, but people waited until about 40s</span>
+          </div>
+        </div>
+        <div
+          role="img"
+          aria-label="Now: the screen says about 40 seconds, and shows an outline of the results in place of a progress bar."
+          className="border-t border-gray-300 pt-12"
+        >
+          <p className="text-lg text-gray-700">Now, the screen says</p>
+          <p className="mt-1 text-[26px] font-bold leading-tight text-gray-900 md:text-[40px]">about 40 seconds</p>
+          <div className="mt-5 rounded-lg bg-white p-5 md:p-8">
+            <p className="text-lg font-bold text-gray-900 md:text-xl">Reading your interface</p>
+            <p className="mt-1 text-base text-gray-700">
+              Checking it against 38 patterns. This usually takes about 40 seconds.
+            </p>
+            <div className="mt-6 space-y-4">
+              {[0, 1].map(i => (
+                <div key={i} className="rounded-lg border border-gray-300 p-5">
+                  <div className="h-5 w-1/2 rounded bg-gray-300" />
+                  <div className="mt-4 h-3 w-full rounded bg-gray-200" />
+                  <div className="mt-2 h-3 w-4/5 rounded bg-gray-200" />
+                </div>
+              ))}
+            </div>
+          </div>
+          <p className="mt-3 text-base leading-snug text-gray-700">No bar. Just an outline of the results to come.</p>
+        </div>
+      </div>
+    </Panel>
+  );
+}

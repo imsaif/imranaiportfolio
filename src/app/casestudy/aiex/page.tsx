@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ReactNode } from 'react';
 
 import { Figure, Pull, Section } from '../cognition/sections';
+import { SearchChart, TakeAway, TopPages, WaitScreen } from './AudienceVisuals';
 import HistoryBrowser from './HistoryBrowser';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
@@ -29,12 +30,6 @@ const HOMEPAGE_OPTIONS = [
     verdict: 'Chosen',
     why: 'The same action in simpler words. AI tools already know the word skills, more than patterns.',
   },
-];
-
-/** Course pages among the 12 most visited, from Clarity exports: 8 Apr to 7 May, and 22 Nov to 21 Dec 2026. */
-const TOP_PAGES: [string, number][] = [
-  ['Spring 2026', 1],
-  ['December 2026', 6],
 ];
 
 /** Dates are when each one was added to the aiux code. Newsletter counts read 21 December 2026. */
@@ -126,24 +121,6 @@ function Outbound({ href, className = LINK, children }: { href: string; classNam
     </a>
   );
 }
-
-/** Average Google search visits a day, from the 16-month Search Console export of 21 December 2026. */
-const SEARCH: [string, number][] = [
-  ['Nov 2025', 0.6],
-  ['Dec', 0.8],
-  ['Jan 2026', 2.2],
-  ['Feb', 3.0],
-  ['Mar', 4.9],
-  ['Apr', 5.4],
-  ['May', 5.5],
-  ['Jun', 7.2],
-  ['Jul', 11.0],
-  ['Aug', 13.4],
-  ['Sep', 17.9],
-  ['Oct', 19.4],
-  ['Nov', 19.4],
-  ['Dec', 22.6],
-];
 
 const CLICKS: { name: string; rows: [string, number][] }[] = [
   {
@@ -427,64 +404,30 @@ export default function AiexCaseStudy() {
       </Section>
 
       <Section index="07" title="It found its audience. Next is testing if people are willing to pay.">
-        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">1. More people find it</h3>
+        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">1. More people find it</h3>
         <p>Search visits grew from less than one a day to about twenty.</p>
-        <div
-          role="img"
-          aria-label="Average visits a day from Google search, rising from 0.6 in November 2025 to 11.0 in July 2026, 19.4 in November and 22.6 in December so far."
-          className="pt-2"
-        >
-          <div className="flex h-[220px] items-end gap-1 border-b border-gray-400 md:gap-2">
-            {SEARCH.map(([m, v], i) => (
-              <div key={`${m}-${i}`} className="flex h-full min-w-0 flex-1 flex-col justify-end text-center">
-                <span className="text-[11px] tabular-nums text-gray-700 sm:text-sm">
-                  <span className="sm:hidden">{v < 10 ? v.toFixed(1) : Math.round(v)}</span>
-                  <span className="hidden sm:inline">{v.toFixed(1)}</span>
-                </span>
-                <div className="rounded-t bg-gray-900" style={{ height: `${(v / 26) * 100}%` }} />
-              </div>
-            ))}
-          </div>
-          <div className="mt-2 flex justify-between text-sm text-gray-600">
-            <span>Nov 2025</span>
-            <span>Dec 2026</span>
-          </div>
-        </div>
-        <p className="!text-base">Average visits a day from Google search. December covers the first 19 days.</p>
-        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">2. They come to learn</h3>
+        <SearchChart />
+        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">2. They come to learn</h3>
         <p>
           In spring 2026, one of the twelve most visited pages was a course page. By December it was six. About 320
           people finished at least one lesson in the last four weeks I measured.
         </p>
-        <div className="space-y-4">
-          {TOP_PAGES.map(([when, n]) => (
-            <div key={when} role="img" aria-label={`${when}: ${n} of the 12 most visited pages were course pages.`}>
-              <div className="flex justify-between text-base text-gray-700">
-                <span>{when}</span>
-                <span>{n} of 12</span>
-              </div>
-              <div className="mt-1.5 flex gap-1">
-                {Array.from({ length: 12 }, (_, i) => (
-                  <span key={i} className={`h-6 flex-1 rounded-sm ${i < n ? 'bg-gray-900' : 'bg-gray-300'}`} />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="!text-base">Dark blocks are course pages. From Microsoft Clarity, 30 days each time.</p>
-        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">3. They take it with them</h3>
+        <TopPages />
+        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">3. They take it with them</h3>
         <p>
-          In the 18 days after skills moved to the front, 23 people downloaded them, up from 8 before. Hundreds of
-          people get the daily newsletter. Over four weeks, about one in eight readers clicked a story.
+          More people downloaded the skills once they moved to the front. Hundreds of people get the daily newsletter,
+          and some of them click through to read more.
         </p>
-        <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">4. I watch where they get stuck</h3>
+        <TakeAway />
+        <h3 className="!mb-0 pt-4 text-[24px] font-semibold text-gray-900">4. I watch where they get stuck</h3>
         <p>
-          I go through Clarity recordings, find faults and fix them. Mostly I saw people waiting for the audit. The
-          screen promised 10 to 15 seconds and the progress bar was full after 12, but a typical audit took about 40.
+          I go through Clarity recordings, find faults and fix them. Mostly I saw people waiting for the audit, on a
+          screen that promised it would be quick.
         </p>
+        <WaitScreen />
         <p>
-          In July 2026 I made the screen honest: it now says 30 to 45 seconds and the bar moves at the real pace. The
-          wait itself is still about 43 seconds. The recordings also led to fixes for dark mode and phones.
+          The wait is about the same, but the screen is now honest about it. The audit sends everything back at once, so
+          any progress bar was made up. I took it out. The recordings also led to fixes for dark mode and phones.
         </p>
         <h3 className="!mb-0 pt-4 text-[20px] font-semibold text-gray-900">What selling has taught me</h3>
         <p>
