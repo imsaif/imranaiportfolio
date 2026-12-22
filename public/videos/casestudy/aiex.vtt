@@ -1,160 +1,160 @@
 WEBVTT
 
-00:00.090 --> 00:01.540
+00:00.080 --> 00:01.620
 Hey, I'm Imran.
 
-00:01.540 --> 00:02.980
+00:01.620 --> 00:03.090
 You know when you look at a design and
 
-00:02.980 --> 00:06.500
+00:03.090 --> 00:06.880
 you just get that feeling, this is AI slop?
 
-00:06.500 --> 00:08.500
+00:06.880 --> 00:08.780
 Yeah, I get that too.
 
-00:08.500 --> 00:11.680
+00:08.780 --> 00:11.930
 I was working on AI products at NewGlobe, and I wanted to find
 
-00:11.680 --> 00:15.510
+00:11.930 --> 00:15.820
 the best way to design with AI and still make it feel human.
 
-00:15.510 --> 00:19.350
+00:15.820 --> 00:19.480
 So I looked at Figma templates, Dribbble shots, Mobbin.
 
-00:19.350 --> 00:21.890
+00:19.480 --> 00:22.200
 They showed me what an AI product looks like.
 
-00:21.890 --> 00:24.030
+00:22.200 --> 00:24.230
 But I couldn't find what happens when the
 
-00:24.030 --> 00:27.490
+00:24.230 --> 00:27.400
 AI is unsure, or wrong, or just slow.
 
-00:27.490 --> 00:30.080
+00:27.400 --> 00:29.750
 So I started saving screenshots.
 
-00:30.080 --> 00:32.240
+00:29.750 --> 00:31.970
 In April 2025 I just put them
 
-00:32.240 --> 00:35.300
+00:31.970 --> 00:34.830
 online, like a little library of examples.
 
-00:35.300 --> 00:36.400
+00:34.830 --> 00:35.930
 But here's the thing.
 
-00:36.400 --> 00:39.720
+00:35.930 --> 00:39.310
 You can't really tell how AI behaves from a picture, right?
 
-00:39.720 --> 00:41.560
+00:39.310 --> 00:41.200
 So I built working versions, so you
 
-00:41.560 --> 00:44.180
+00:41.200 --> 00:43.700
 can actually click around and try them.
 
-00:44.180 --> 00:47.600
+00:43.700 --> 00:47.060
 Then I ran a survey, just to ask people what they needed.
 
-00:47.600 --> 00:50.500
+00:47.060 --> 00:49.880
 And over 60% said the same kind of thing:
 
-00:50.500 --> 00:53.620
+00:49.880 --> 00:53.060
 help me with the gap between design and engineering.
 
-00:53.620 --> 00:56.120
+00:53.060 --> 00:55.480
 Okay, so I wrote courses for that.
 
-00:56.120 --> 00:59.630
+00:55.480 --> 00:58.880
 Three months later, the search visits to them had doubled.
 
-00:59.630 --> 01:01.170
+00:58.880 --> 01:00.500
 Then I wanted to see what it would
 
-01:01.170 --> 01:03.540
+01:00.500 --> 01:02.840
 take to build a tool that helps designers.
 
-01:03.540 --> 01:04.920
+01:02.840 --> 01:04.050
 You show it your screen, and it
 
-01:04.920 --> 01:07.000
+01:04.050 --> 01:06.240
 tells you what's wrong with the design.
 
-01:07.000 --> 01:09.960
+01:06.240 --> 01:09.000
 Turns out, the AI itself needed checking.
 
-01:09.960 --> 01:11.860
+01:09.000 --> 01:10.690
 I went through its answers, and 94
 
-01:11.860 --> 01:14.720
+01:10.690 --> 01:13.980
 out of 116 were just guesses.
 
-01:14.720 --> 01:14.950
+01:13.980 --> 01:14.060
 Yeah.
 
-01:14.950 --> 01:16.840
+01:14.060 --> 01:16.020
 So I fixed that.
 
-01:16.840 --> 01:20.140
+01:16.020 --> 01:19.100
 Now, if it can't see something, it just asks you.
 
-01:20.140 --> 01:22.520
+01:19.100 --> 01:21.540
 The homepage took me a few tries, honestly.
 
-01:22.520 --> 01:25.160
+01:21.540 --> 01:23.980
 People weren't really looking for another new tool.
 
-01:25.160 --> 01:28.750
+01:23.980 --> 01:27.210
 Then one of the users told me, these are skills, people can
 
-01:28.750 --> 01:31.620
+01:27.210 --> 01:30.240
 use them in their AI tools, you should just say so.
 
-01:31.620 --> 01:32.920
+01:30.240 --> 01:31.500
 So I did.
 
-01:32.920 --> 01:35.040
+01:31.500 --> 01:33.640
 I also stopped asking for an email.
 
-01:35.040 --> 01:37.960
+01:33.640 --> 01:36.520
 And downloads went from 8 people to 23.
 
-01:37.960 --> 01:40.610
+01:36.520 --> 01:39.010
 Still small, but it's going the right way.
 
-01:40.610 --> 01:42.310
+01:39.010 --> 01:40.730
 And that's pretty much how I work.
 
-01:42.310 --> 01:45.000
+01:40.730 --> 01:43.400
 I listen, I decide, I build something, I
 
-01:45.000 --> 01:47.500
+01:43.400 --> 01:46.030
 check it, I watch how people use it.
 
-01:47.500 --> 01:50.030
+01:46.030 --> 01:48.460
 And then I do it all over again.
 
-01:50.030 --> 01:52.540
+01:48.460 --> 01:50.920
 Right now, about 3,000 people use it every
 
-01:52.540 --> 01:54.920
+01:50.920 --> 01:53.140
 month, which is kind of wild for something
 
-01:54.920 --> 01:57.290
+01:53.140 --> 01:55.660
 that started as a folder of screenshots.
 
-01:57.290 --> 02:00.520
+01:55.660 --> 01:58.800
 Next, I want to see if people would actually pay for it.
 
-02:00.520 --> 02:03.820
+01:58.800 --> 02:02.000
 These days, I'm turning the design patterns into little games.
 
-02:03.820 --> 02:07.180
+02:02.000 --> 02:05.280
 You see two AI screens, and you pick the one you'd ship.
 
-02:07.180 --> 02:08.320
+02:05.280 --> 02:06.440
 Want to try a few?
 
-02:08.320 --> 02:11.900
-Head to aiuxdesign.guide/game.
+02:06.440 --> 02:10.080
+Head to aiuxdesign.guide/games.
 
-02:11.900 --> 02:15.900
+02:10.080 --> 02:13.063
 And thanks for watching.
