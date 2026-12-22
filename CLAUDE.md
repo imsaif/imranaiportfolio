@@ -90,6 +90,7 @@ public/
 - **Tests Added/Modified:** 0
 - **Notes:** `/casestudy/aiex` now tells the whole aiux journey: a date browser (`HistoryBrowser.tsx`), navy data panels (`AudienceVisuals.tsx`), a "How I worked" loop, and a 2:15 narrated video under the title (`StoryVideo.tsx`; no autoplay, nothing downloads before play, captions file plus a live caption line on phones, seen/started/finished events). The homepage aiux card and one Cognition claim were corrected to match.
 - **Notes:** `Section` in `casestudy/cognition/sections.tsx` is shared by both case studies. Change spacing for one page through its `className` prop, not the default. The global `p { margin-bottom: 1.5rem }` adds hidden space, so panels reset it with `[&_p]:!mb-0`.
+- **Notes:** 2026-12-22 (PR #24): the video was re-recorded so its ending points to aiuxdesign.guide/games (plural, more games planned). Video, captions file, `story-captions.json` and poster all come from the build in the Desktop video folder; replace them together.
 - **Open:** PR #21 (resume numbers, draft) still says 36 patterns; the site has 38.
 
 ### Session 2026-12-17 (MacBook) - Cognition Depth + Homepage Rework
