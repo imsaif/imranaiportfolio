@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 import { useRef } from 'react';
 
 import HomeHero from '@/components/sections/hero/HomeHero';
+import HowIWork from '@/components/sections/home/HowIWork';
 
 // Lazy load non-critical components for better LCP
 // const Process = dynamic(() => import('@/components/sections/Process'), {
@@ -32,6 +33,7 @@ export default function Home() {
       style={{ minHeight: 'calc(100vh - 56px - 72px)' }}
     >
       <HomeHero />
+      <HowIWork />
       <Projects />
       {/* Hidden — kept for future use */}
       {/* <Process /> */}
