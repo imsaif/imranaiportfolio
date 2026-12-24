@@ -123,7 +123,7 @@ const HomeHero = () => {
         >
           <span className="sr-only">Hi, I&rsquo;m Imran. </span>
           I blend my design roots with <br className="hidden md:inline" />
-          <span ref={dragRef} className="relative inline-block cursor-grab">
+          <span ref={dragRef} className="relative inline-block">
             <span ref={ghostRef} style={{ color: 'rgba(22,32,54,0)' }}>engineering</span>
             <span ref={liftRef} aria-hidden="true" className="absolute left-0 top-0 whitespace-nowrap" style={{ transformOrigin: '20% 50%' }}>
               engineering
