@@ -11,7 +11,7 @@ const NAVY = '#162036';
 
 // The marker blob behind "make sense", drawn as an inline SVG background.
 const SENSE_BG =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 130' preserveAspectRatio='none'%3E%3Cpath fill='%23162036' d='M22 44C70 10 300 6 520 12c40 2 68 14 74 34 6 22-2 50-18 64-60 14-300 18-470 10C40 116 18 104 10 86 2 70 8 54 22 44z'/%3E%3Cpath fill='%23162036' d='M14 58c-8 4-12 12-8 20 6 2 10-6 8-20zM588 40c8 6 10 16 4 24-4-4-6-14-4-24z'/%3E%3C/svg%3E\") center/100% 100% no-repeat";
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 130' preserveAspectRatio='none'%3E%3Cpath fill='%23162036' d='M22 44C70 10 300 6 520 12c40 2 68 14 74 34 6 22-2 50-18 64-60 14-300 18-470 10C40 116 18 104 10 86 2 70 8 54 22 44z'/%3E%3C/svg%3E\") center/100% 100% no-repeat";
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const out = (t: number) => 1 - Math.pow(1 - t, 3);
