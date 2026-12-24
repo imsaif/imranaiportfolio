@@ -102,28 +102,16 @@ export default function Experience() {
           <ul className="relative m-0 h-60 list-none p-0">
             {ROLES.map((r, i) => {
               const on = active === i;
-              // Labels near the right edge open leftwards so they stay on screen.
-              const flip = r.left > 70;
               return (
                 <li key={r.company} className="absolute bottom-0" style={{ left: `${r.left}%` }}>
                   <button
                     type="button"
+                    aria-label={`${r.company}, ${r.role}, ${r.dates}. ${r.desc}`}
                     onMouseEnter={() => setActive(i)}
                     onFocus={() => setActive(i)}
                     onBlur={() => setActive(NOW)}
                     className="flex min-h-[44px] flex-col justify-end border-0 bg-transparent p-0 pb-2 pr-2 text-left focus:outline-none focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring-focus)]"
                   >
-                    <span
-                      className={`mb-6 whitespace-nowrap text-[15px] leading-[1.65] text-text-tertiary ${on ? 'block' : 'hidden'} ${flip ? 'self-end text-right' : ''}`}
-                      style={flip ? { marginRight: -8 } : undefined}
-                    >
-                      <b className="mb-1.5 block text-base font-semibold text-text-primary">{r.company}</b>
-                      {r.role}
-                      <br />
-                      {r.dates}
-                      <span className={`mt-4 block w-[280px] whitespace-normal text-text-secondary ${flip ? 'ml-auto' : ''}`}>{r.desc}</span>
-                    </span>
-                    <span className="sr-only">{on ? '' : r.company}</span>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={r.logo}
@@ -135,6 +123,24 @@ export default function Experience() {
                 </li>
               );
             })}
+            {/* One details card for the active role. Near the right edge it pins to the edge so it never spills. */}
+            {(() => {
+              const r = ROLES[active]!;
+              const flip = r.left > 60;
+              return (
+                <li
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute bottom-[68px] whitespace-nowrap text-[15px] leading-[1.65] text-text-tertiary ${flip ? 'right-0 text-right' : ''}`}
+                  style={flip ? undefined : { left: `${r.left}%` }}
+                >
+                  <b className="mb-1.5 block text-base font-semibold text-text-primary">{r.company}</b>
+                  {r.role}
+                  <br />
+                  {r.dates}
+                  <span className={`mt-4 block w-[280px] whitespace-normal text-text-secondary ${flip ? 'ml-auto' : ''}`}>{r.desc}</span>
+                </li>
+              );
+            })()}
           </ul>
 
           <div
