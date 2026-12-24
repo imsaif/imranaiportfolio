@@ -7,8 +7,8 @@ import { useEffect, useState } from 'react';
 
 const LINKS = [
   { href: '/', label: 'Home' },
-  { href: '/projects', label: 'Case studies' },
-  { href: '/writing', label: 'Writing' },
+  { href: '/#work', label: 'Case studies' },
+  { href: '/#writing', label: 'Writing' },
   { href: '/resume', label: 'Résumé' },
 ];
 
@@ -22,6 +22,26 @@ const Header = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Case studies and Writing point at homepage sections. Arriving from another page, Next
+  // lands at the top, so scroll to the section once it has rendered.
+  useEffect(() => {
+    if (pathname !== '/' || !window.location.hash) return;
+    const id = window.location.hash.slice(1);
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 150);
+    return () => clearTimeout(t);
+  }, [pathname]);
+
+  // Already on the homepage: glide to the section instead of jumping.
+  const toSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (pathname !== '/' || !href.startsWith('/#')) return;
+    const el = document.getElementById(href.slice(2));
+    if (!el) return;
+    e.preventDefault();
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    history.replaceState(null, '', href);
+  };
 
   // The homepage hero sits on the grain tint, so the bar matches it there.
   const tint = pathname === '/' ? 'bg-background-grain' : 'bg-background';
@@ -61,6 +81,7 @@ const Header = () => {
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href) ? 'page' : undefined}
+                  onClick={e => toSection(e, l.href)}
                   className={`inline-flex min-h-[44px] items-center border-b-2 px-3 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] ${
                     isActive(l.href)
                       ? 'border-[#162036] font-semibold text-text-primary'
@@ -87,7 +108,10 @@ const Header = () => {
                     href={l.href}
                     aria-current={isActive(l.href) ? 'page' : undefined}
                     className={`block py-3 ${isActive(l.href) ? 'font-semibold text-text-primary' : 'text-text-secondary'}`}
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={e => {
+                      setMobileMenuOpen(false);
+                      toSection(e, l.href);
+                    }}
                   >
                     {l.label}
                   </Link>
