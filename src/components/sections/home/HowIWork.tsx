@@ -51,7 +51,7 @@ export default function HowIWork() {
   };
 
   return (
-    <section aria-labelledby="h-how" className="mx-auto max-w-[920px] px-6 pt-16">
+    <section aria-labelledby="h-how" className="mx-auto w-full max-w-[920px] px-6 pt-16">
       <h2 id="h-how" className="!mb-0 text-[32px] font-semibold leading-[1.2] tracking-[-0.02em] text-text-primary">
         How I work
       </h2>
