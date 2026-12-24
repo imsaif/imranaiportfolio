@@ -20,9 +20,6 @@ const LeadershipPhilosophy = dynamic(() => import('@/components/sections/Leaders
 const Collaboration = dynamic(() => import('@/components/sections/Collaboration'), {
   loading: () => <div className="h-96 bg-background" />
 });
-const CursorDot = dynamic(() => import('@/components/ui').then(module => ({ default: module.CursorDot })), {
-  ssr: false
-});
 
 export default function Home() {
   // Ref for the scroll container (main)
@@ -34,7 +31,6 @@ export default function Home() {
       className="flex flex-col justify-center w-full bg-background relative"
       style={{ minHeight: 'calc(100vh - 56px - 72px)' }}
     >
-      <CursorDot size={14} />
       <HomeHero />
       <Projects />
       {/* Hidden — kept for future use */}
