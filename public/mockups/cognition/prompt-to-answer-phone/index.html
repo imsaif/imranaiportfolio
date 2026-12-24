@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cognition on a phone: asking a question</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="phone.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+
+      <!-- ---------- Main ---------- -->
+      <main class="main">
+        <header class="bar">
+          <span class="menu" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="bar-title">Cognition</span>
+        </header>
+        <header class="thread-title" id="threadTitle" hidden>Lesson Completion Comparison</header>
+
+        <div class="canvas" id="canvas">
+          <!-- Welcome -->
+          <section class="welcome" id="welcome">
+            <h1 class="greeting">Hello, Tosin.</h1>
+            <p class="subgreeting">Ask anything about your programmes</p>
+
+            <p class="try">Try one of these</p>
+            <div class="prompts" id="prompts">
+              <button class="prompt" type="button" data-answer="completion">
+                What was lesson completion last week in JigawaUNITE?
+              </button>
+              <button class="prompt" type="button" data-answer="attendance">
+                How is staff attendance trending in Jigawa this term?
+              </button>
+              <button class="prompt" type="button" data-answer="enrollment">
+                Show pupil enrollment by region in Jigawa?
+              </button>
+            </div>
+          </section>
+
+          <!-- Thread -->
+          <section class="thread" id="thread" hidden></section>
+        </div>
+
+        <!-- Composer -->
+        <div class="composer-wrap">
+          <div class="composer">
+            <span class="composer-text" id="composerText">Ask about your education data…</span>
+            <div class="composer-actions">
+              <button class="icon-btn send" type="button" tabindex="-1" aria-hidden="true">
+                <svg viewBox="0 0 16 16"><polyline points="4,8 8,4 12,8" /><line x1="8" y1="4" x2="8" y2="12" /></svg>
+              </button>
+              <button class="icon-btn" type="button" tabindex="-1" aria-hidden="true">
+                <svg viewBox="0 0 16 16">
+                  <rect x="6" y="2.5" width="4" height="7" rx="2" />
+                  <path d="M4 8a4 4 0 0 0 8 0" />
+                  <line x1="8" y1="12" x2="8" y2="14" />
+                </svg>
+              </button>
+              <div class="modes">
+                <span class="mode is-active">Lite</span>
+                <span class="mode">Pro</span>
+              </div>
+            </div>
+          </div>
+          <p class="disclaimer">Cognition is an AI and can make mistakes. Please double check important information.</p>
+        </div>
+
+        <!-- Replay -->
+        <button class="replay" id="replay" type="button" hidden>Replay</button>
+      </main>
+
+      <!-- The pointer that walks to the chosen prompt. Decorative. -->
+      <span class="pointer" id="pointer" aria-hidden="true"></span>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="loop.js"></script>
+  </body>
+</html>

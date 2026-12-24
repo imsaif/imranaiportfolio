@@ -17,19 +17,22 @@ const cta = 'mt-3 inline-block text-[15px] font-semibold leading-[1.4] text-text
 const SPECIALISTS = ['design-empathy', 'information-architect', 'accessibility-specialist', 'design-critic', 'anti-slop-designer'];
 
 /**
- * "Work": three projects in a mixed grid. On wide screens the cards land one by one on a small
- * tilted pile as the section scrolls in, then the pile grows into the grid. Phones and reduced
+ * "Work": three projects in a mixed grid. On wide screens, once the section is fully in view,
+ * the cards land one by one on a small tilted pile, then the pile grows into the grid. Phones and reduced
  * motion get the grid as it is.
  */
 export default function Work() {
   const gridRef = useRef<HTMLDivElement>(null);
+  const headRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const grid = gridRef.current;
-    if (!grid) return;
+    const head = headRef.current;
+    if (!grid || !head) return;
     const wide = window.matchMedia('(min-width: 768px)');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const cards = Array.from(grid.children) as HTMLElement[];
+    const DURATION = 2400;
     const reset = () =>
       cards.forEach(c => {
         c.style.transform = '';
@@ -37,19 +40,21 @@ export default function Work() {
         c.style.zIndex = '';
         c.style.transition = '';
       });
+    const hide = () =>
+      cards.forEach(c => {
+        c.style.transition = 'none';
+        c.style.opacity = '0';
+      });
 
-    let raf = 0;
-    const frame = () => {
-      raf = 0;
-      if (!wide.matches) return reset();
-      const h = window.innerHeight;
-      const g = grid.getBoundingClientRect();
-      const raw = clamp((h * 0.5 - g.top) / (h * 0.38));
+    // Time-based: nothing moves while scrolling in. Once the heading and the whole grid are on
+    // screen, the cards land one by one on a tilted pile, then the pile grows into the grid.
+    const draw = (raw: number) => {
       const expand = ease(clamp((raw - 0.5) / 0.5));
       const q = 1 - expand;
       if (q < 0.001) return reset();
+      const g = grid.getBoundingClientRect();
       const gx = g.left + g.width / 2;
-      const gy = Math.max(g.top + 120, Math.min(g.top + g.height / 2, h * 0.6));
+      const gy = g.top + g.height / 2;
       cards.forEach((c, i) => {
         c.style.transition = 'none';
         c.style.transform = 'none';
@@ -64,15 +69,45 @@ export default function Work() {
         c.style.zIndex = String(10 + i);
       });
     };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(frame);
+
+    let state: 'waiting' | 'playing' | 'done' = 'waiting';
+    let raf = 0;
+    let t0 = 0;
+    const tick = () => {
+      const raw = clamp((performance.now() - t0) / DURATION);
+      draw(raw);
+      if (raw < 1) raf = requestAnimationFrame(tick);
+      else state = 'done';
     };
-    frame();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    const check = () => {
+      if (!wide.matches) {
+        cancelAnimationFrame(raf);
+        state = 'done';
+        return reset();
+      }
+      const h = window.innerHeight;
+      const top = head.getBoundingClientRect().top;
+      const g = grid.getBoundingClientRect();
+      // In full view: heading below the fixed header and the grid's bottom edge on screen.
+      // On a screen too short for both, starting once the grid's top is in the upper quarter.
+      const inView = (top >= 64 && g.bottom <= h) || (g.height + 140 > h && g.top <= h * 0.25 && g.bottom > 0);
+      const gone = g.top >= h || g.bottom <= 0;
+      if (state === 'waiting' && inView) {
+        state = 'playing';
+        t0 = performance.now();
+        tick();
+      } else if (state === 'done' && gone) {
+        state = 'waiting';
+        hide();
+      }
+    };
+    hide();
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
       cancelAnimationFrame(raf);
       reset();
     };
@@ -81,7 +116,7 @@ export default function Work() {
   return (
     <section aria-labelledby="h-work" className="mx-auto w-full max-w-[920px] px-6 pt-24">
       <div className="flex flex-col gap-6 border-t border-border pt-20">
-        <div className="flex flex-wrap items-baseline gap-4">
+        <div ref={headRef} className="flex flex-wrap items-baseline gap-4">
           <h2 id="h-work" className="!mb-0 text-[32px] font-semibold leading-[1.2] tracking-[-0.02em] text-text-primary">
             Work
           </h2>
@@ -106,11 +141,11 @@ export default function Work() {
               aria-hidden="true"
               className="absolute right-14 top-10 hidden w-[184px] rounded-[26px] bg-gray-900 p-[6px] shadow-[0_2px_6px_rgba(16,24,40,0.10),0_18px_40px_-8px_rgba(16,24,40,0.22)] md:block"
             >
-              {/* The live voice mockup from the case study, drawn at 360 x 800 and scaled to fit (172 / 360). */}
+              {/* The case study mockup in its phone layout, drawn at 360 x 800 and scaled to fit (172 / 360). */}
               <span className="relative block overflow-hidden rounded-[20px] bg-white" style={{ aspectRatio: '360 / 800' }}>
                 <iframe
-                  src="/mockups/cognition/voice/index.html"
-                  title="Cognition, asking by voice"
+                  src="/mockups/cognition/prompt-to-answer-phone/index.html"
+                  title="Cognition on a phone, answering a question"
                   tabIndex={-1}
                   loading="lazy"
                   className="pointer-events-none absolute left-0 top-0 border-0"

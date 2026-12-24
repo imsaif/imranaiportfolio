@@ -1,0 +1,58 @@
+/*
+  The phone layout of "ask a question, watch the answer arrive", for the homepage
+  Work card. Same script and answers as the case study prototype; this file only
+  reshapes it to a 360 px phone, the way the product itself lays out on one:
+  no sidebar, an app bar, and type at a fixed phone size instead of scaling.
+*/
+.app {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.sidebar {
+  display: none;
+}
+
+.main {
+  flex: 1;
+  padding: 0 1.1em 1em;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  flex: none;
+  padding: 1.1em 0.2em 0.9em;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22em;
+  width: 1.15em;
+}
+
+.menu i {
+  height: 0.13em;
+  border-radius: 1px;
+  background: var(--text-primary);
+}
+
+.bar-title {
+  font-size: 1em;
+  font-weight: 700;
+}
+
+.greeting {
+  font-size: 1.6em;
+}
+
+.disclaimer {
+  display: none;
+}
+
+.replay {
+  display: none !important;
+}
