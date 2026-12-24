@@ -180,14 +180,11 @@ const HomeHero = () => {
 
         <div className="mt-14 flex flex-wrap gap-3">
           <a
-            href="https://wa.me/919150686857?text=Hi%20Imran%2C%20I%20saw%20your%20portfolio"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:imranrizom@gmail.com"
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-[22px] text-[15px] font-medium leading-none text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--ring-focus)]"
             style={{ background: NAVY }}
           >
             Let&rsquo;s talk
-            <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
           </a>
           <a
             href="/casestudy/aiex"
