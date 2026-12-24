@@ -4,6 +4,7 @@ import { useRef } from 'react';
 
 import HomeHero from '@/components/sections/hero/HomeHero';
 import Experience from '@/components/sections/home/Experience';
+import Closing from '@/components/sections/home/Closing';
 import HowIWork from '@/components/sections/home/HowIWork';
 import Work from '@/components/sections/home/Work';
 
@@ -11,9 +12,6 @@ import Work from '@/components/sections/home/Work';
 // const Process = dynamic(() => import('@/components/sections/Process'), {
 //   loading: () => <div className="h-96 bg-background" />
 // });
-const Projects = dynamic(() => import('@/components/sections/Projects'), {
-  loading: () => <div className="h-96 bg-background" />
-});
 const StrategicVision = dynamic(() => import('@/components/sections/StrategicVision'), {
   loading: () => <div className="h-96 bg-background" />
 });
@@ -38,7 +36,7 @@ export default function Home() {
       <HowIWork />
       <Experience />
       <Work />
-      <Projects />
+      <Closing />
       {/* Hidden — kept for future use */}
       {/* <Process /> */}
       {/* <StrategicVision /> */}
