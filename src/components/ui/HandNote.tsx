@@ -9,8 +9,8 @@ const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
 /**
  * A handwritten note beside a heading. When it scrolls fully into view a small
- * pencil writes it in, letter by letter, at an uneven human pace. It resets
- * once it leaves, so it writes again on the way back. On phones and with
+ * pencil writes it in, letter by letter, at an uneven human pace, once per
+ * visit; after that it stays written. On phones and with
  * reduced motion it simply shows written. Screen readers get the whole phrase once.
  */
 export default function HandNote({ children }: { children: string }) {
@@ -61,28 +61,20 @@ export default function HandNote({ children }: { children: string }) {
 
     let raf = 0;
     let t0 = 0;
-    let seen = false;
-    let done = false;
     const tick = () => {
       const ms = performance.now() - t0;
       draw(ms);
       if (ms < total + 450) raf = requestAnimationFrame(tick);
-      else done = true;
     };
     draw(0);
 
+    // Writes once per visit, the first time it is fully in view, then stays written.
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e) return;
-        if (e.isIntersecting && !seen) {
-          seen = true;
-          done = false;
-          t0 = performance.now();
-          tick();
-        } else if (!e.isIntersecting && seen && done) {
-          seen = false;
-          draw(0);
-        }
+        if (!e?.isIntersecting) return;
+        io.disconnect();
+        t0 = performance.now();
+        tick();
       },
       { threshold: 1 }
     );
