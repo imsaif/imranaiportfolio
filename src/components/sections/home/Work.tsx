@@ -44,7 +44,7 @@ export default function Work() {
       if (!wide.matches) return reset();
       const h = window.innerHeight;
       const g = grid.getBoundingClientRect();
-      const raw = clamp((h * 0.95 - g.top) / (h * 0.75));
+      const raw = clamp((h * 0.5 - g.top) / (h * 0.38));
       const expand = ease(clamp((raw - 0.5) / 0.5));
       const q = 1 - expand;
       if (q < 0.001) return reset();
@@ -106,9 +106,16 @@ export default function Work() {
               aria-hidden="true"
               className="absolute right-14 top-10 hidden w-[184px] rounded-[26px] bg-gray-900 p-[6px] shadow-[0_2px_6px_rgba(16,24,40,0.10),0_18px_40px_-8px_rgba(16,24,40,0.22)] md:block"
             >
-              <span className="block overflow-hidden rounded-[20px] bg-white" style={{ aspectRatio: '360 / 800' }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/casestudy/cognition/screen-360.png" alt="" className="block h-full w-full object-cover object-top" />
+              {/* The live voice mockup from the case study, drawn at 360 x 800 and scaled to fit (172 / 360). */}
+              <span className="relative block overflow-hidden rounded-[20px] bg-white" style={{ aspectRatio: '360 / 800' }}>
+                <iframe
+                  src="/mockups/cognition/voice/index.html"
+                  title="Cognition, asking by voice"
+                  tabIndex={-1}
+                  loading="lazy"
+                  className="pointer-events-none absolute left-0 top-0 border-0"
+                  style={{ width: 360, height: 800, transform: 'scale(0.4778)', transformOrigin: '0 0' }}
+                />
               </span>
             </span>
           </Link>
