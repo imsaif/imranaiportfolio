@@ -46,36 +46,56 @@ const ROLES = [
 const YEARS = Array.from({ length: 16 }, (_, i) => 2011 + i);
 const NOW = ROLES.length - 1;
 
-const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export default function Experience() {
   const [active, setActive] = useState(NOW);
   const drawRef = useRef<HTMLDivElement>(null);
 
-  // The scale draws in from left to right as the section scrolls up the screen.
+  // Once the whole timeline is on screen, the scale draws in from left to right, 2011 to now.
+  // Time-based, so it never races ahead of the reader while they scroll. Replays on return.
   useEffect(() => {
     const el = drawRef.current;
     if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const h = window.innerHeight;
-      const p = easeOut(clamp((h * 0.95 - r.top) / (h * 0.6)));
+    const DURATION = 2400;
+    const clip = (p: number) => {
       el.style.clipPath = p >= 1 ? '' : `inset(-260px ${(1 - p) * 100}% -40px -20px)`;
     };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+    let state: 'waiting' | 'playing' | 'done' = 'waiting';
+    let raf = 0;
+    let t0 = 0;
+    const tick = () => {
+      const t = Math.min(1, (performance.now() - t0) / DURATION);
+      clip(easeOut(t));
+      if (t < 1) raf = requestAnimationFrame(tick);
+      else state = 'done';
     };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    const check = () => {
+      const r = el.getBoundingClientRect();
+      if (r.height === 0) return; // hidden on phones
+      const h = window.innerHeight;
+      // The labels sit up to 240px above the scale, so "in view" means all of it, below the header.
+      const inView = r.top >= 64 && r.bottom <= h;
+      const gone = r.top >= h || r.bottom <= 0;
+      if (state === 'waiting' && inView) {
+        state = 'playing';
+        t0 = performance.now();
+        tick();
+      } else if (state === 'done' && gone) {
+        state = 'waiting';
+        clip(0);
+      }
+    };
+    clip(0);
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
       cancelAnimationFrame(raf);
+      el.style.clipPath = '';
     };
   }, []);
 
