@@ -83,6 +83,14 @@ public/
 
 ## Recent Sessions
 
+### Session 2026-12-24 (MacBook) - Homepage Revamp from the C7/C8 Canvas
+- **Pattern:** Homepage rebuilt section by section from the Claude Design canvas (C7 hero, C8 below the fold)
+- **Status:** Complete (PRs #26 to #31, all merged and live)
+- **Files Changed:** 20 (+2,926 / -88)
+- **Tests Added/Modified:** 0
+- **Notes:** New homepage in `src/components/sections/home/`: `HomeHero` (Caveat notes, "make sense" blob, eyes, Anthropic side note, Let's talk = email only), `HowIWork` (aiux video behind a navy cover; the hero's Watch button scrolls there and starts it), `Experience` (navy logo timeline, draws in once fully in view), `Work` (Cognition links to its case study with a live phone mockup; dwc and Optum have no link yet; cards pile then spread once in view), `Closing` (GitHub grid from GitHub's own data, Writing, Get in touch with logo links). Old Selected work/Projects removed from the homepage. Header Case studies and Writing now jump to `/#work` and `/#writing`.
+- **Notes:** `HandNote` (`src/components/ui/`) writes a handwritten note with a pencil once per visit; phones and reduced motion show it written. New mockup `public/mockups/cognition/prompt-to-answer-phone/` reuses the case study prototype's script with a phone layout ("Hello, Tosin.") and loops; the case study page and its mockups are untouched. The user's phone number briefly went into PR #26 and was reverted; it survives only in that PR's history (only GitHub support can scrub it).
+
 ### Session 2026-12-21 (MacBook) - aiux Case Study Rewrite + Video
 - **Pattern:** Case study rewrite, narrated video, homepage card
 - **Status:** Complete (PR #22, merged as `b719f65`, live)
@@ -184,6 +192,15 @@ public/
   one of them is its own tell.
 - The em-dashes used as **list bullets** in `Shipped` (`&#8212;`) are a typographic marker,
   not a sentence connector. Leave those.
+
+### Tailwind size classes carry their own line height
+- `text-4xl` (and the other named sizes) set a fixed line height that overrides a `leading-*`
+  class at larger breakpoints. The aiux video cover title looked cramped for this reason.
+  Use an arbitrary size (`sm:text-[36px]`), which leaves line height alone.
+
+### Hash links from another page land at the top (Next 13)
+- Navigating to `/#work` from another route does not scroll to the section. `Header.tsx`
+  scrolls to `location.hash` after the homepage renders; keep that if the nav changes.
 
 ### Never run `next build` while `next dev` is running
 - They share the same `.next` directory and the production build corrupts the dev webpack
