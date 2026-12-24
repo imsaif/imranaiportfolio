@@ -1,8 +1,16 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+
+const LINKS = [
+  { href: '/', label: 'Home' },
+  { href: '/projects', label: 'Case studies' },
+  { href: '/writing', label: 'Writing' },
+  { href: '/resume', label: 'Résumé' },
+];
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -10,105 +18,81 @@ const Header = () => {
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // The homepage hero sits on the grain tint, so the bar matches it there.
+  const tint = pathname === '/' ? 'bg-background-grain' : 'bg-background';
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname?.startsWith(href));
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 w-full backdrop-blur-md transition-all duration-300 z-50 ${
-        scrolled ? 'py-3 bg-background/95 border-b border-border shadow-sm' : 'py-3 bg-background/80'
+      className={`fixed top-0 left-0 right-0 z-50 w-full py-2 transition-[box-shadow,border-color] duration-200 ${tint} ${
+        scrolled ? 'border-b border-border shadow-sm' : 'border-b border-transparent'
       }`}
     >
-      <div className="container mx-auto px-6 md:px-8 flex justify-between items-center">
-        <Link href="/" className="flex items-center gap-3 hover:text-accent transition-colors group">
-          <div className="flex flex-col">
-            <span className="text-xl font-bold tracking-tight">IMRAN</span>
-          </div>
+      <div className="mx-auto flex max-w-[1100px] items-center justify-between gap-3 px-6">
+        <Link
+          href="/"
+          className="inline-flex min-h-[44px] items-center gap-2.5 text-[17px] font-bold text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] rounded"
+        >
+          <Image src="/images/profile/avatar.jpg" alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover" priority />
+          imran
         </Link>
 
-        {/* Mobile menu button */}
         <button
-          className="md:hidden flex flex-col gap-1.5 p-2 focus:outline-none focus:ring-2 focus:ring-accent/20 rounded"
+          className="md:hidden flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-1.5 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-menu"
         >
-          <span
-            className={`block w-6 h-0.5 bg-foreground transition-all duration-300 ${
-              mobileMenuOpen ? 'rotate-45 translate-y-2' : ''
-            }`}
-          ></span>
-          <span
-            className={`block w-6 h-0.5 bg-foreground transition-all duration-300 ${
-              mobileMenuOpen ? 'opacity-0' : 'opacity-100'
-            }`}
-          ></span>
-          <span
-            className={`block w-6 h-0.5 bg-foreground transition-all duration-300 ${
-              mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
-            }`}
-          ></span>
+          <span className={`block h-0.5 w-6 bg-foreground transition-transform duration-200 ${mobileMenuOpen ? 'translate-y-2 rotate-45' : ''}`} />
+          <span className={`block h-0.5 w-6 bg-foreground transition-opacity duration-200 ${mobileMenuOpen ? 'opacity-0' : 'opacity-100'}`} />
+          <span className={`block h-0.5 w-6 bg-foreground transition-transform duration-200 ${mobileMenuOpen ? '-translate-y-2 -rotate-45' : ''}`} />
         </button>
 
-        {/* Desktop navigation */}
-        <nav className="hidden md:block">
-          <ul className="flex gap-8 items-center">
-            <li>
-              <Link
-                href={pathname === '/' ? '#work' : '/#work'}
-                className="link-effect text-foreground hover:text-accent transition-colors relative"
-              >
-                About
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/resume"
-                className="link-effect text-foreground hover:text-accent transition-colors relative"
-              >
-                Resume
-              </Link>
-            </li>
+        <nav aria-label="Main" className="hidden md:block">
+          <ul className="flex gap-1 text-[15px]">
+            {LINKS.map(l => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  aria-current={isActive(l.href) ? 'page' : undefined}
+                  className={`inline-flex min-h-[44px] items-center border-b-2 px-3 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] ${
+                    isActive(l.href)
+                      ? 'border-[#162036] font-semibold text-text-primary'
+                      : 'border-transparent text-text-secondary hover:text-text-primary'
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
-        {/* Mobile navigation */}
         <div
-          className={`md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-md border-b border-border py-4 shadow-md transition-all duration-300 ${
-            mobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4 pointer-events-none'
+          className={`md:hidden absolute top-full left-0 right-0 border-b border-border bg-background/95 py-4 shadow-md backdrop-blur-md transition-[opacity,transform,visibility] duration-200 ${
+            mobileMenuOpen ? 'visible translate-y-0 opacity-100' : 'invisible pointer-events-none -translate-y-4 opacity-0'
           }`}
         >
-          <nav className="container mx-auto px-6">
-            <ul className="flex flex-col gap-4">
-              <li>
-                <Link
-                  href={pathname === '/' ? '#work' : '/#work'}
-                  className="block py-3 text-foreground hover:text-accent transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/resume"
-                  className="block py-3 text-foreground hover:text-accent transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Resume
-                </Link>
-              </li>
+          <nav id="mobile-menu" aria-label="Main mobile" className="px-6">
+            <ul className="flex flex-col gap-1">
+              {LINKS.map(l => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    aria-current={isActive(l.href) ? 'page' : undefined}
+                    className={`block py-3 ${isActive(l.href) ? 'font-semibold text-text-primary' : 'text-text-secondary'}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
         </div>
