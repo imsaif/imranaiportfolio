@@ -120,7 +120,7 @@ export default function Closing() {
 
       <section aria-label="Writing and contact" className="mx-auto w-full max-w-[920px] px-6 pb-20 pt-24">
         <div className="grid grid-cols-1 gap-16 border-t border-border pt-20 md:grid-cols-2">
-          <div className="flex flex-col gap-4">
+          <div id="writing" className="flex scroll-mt-28 flex-col gap-4">
             <div className="flex flex-wrap items-baseline gap-4">
               <h2 className={h2}>Writing</h2>
               <HandNote>when I get bored of building :)</HandNote>
