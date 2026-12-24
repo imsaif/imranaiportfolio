@@ -5,6 +5,7 @@ import { useRef } from 'react';
 import HomeHero from '@/components/sections/hero/HomeHero';
 import Experience from '@/components/sections/home/Experience';
 import HowIWork from '@/components/sections/home/HowIWork';
+import Work from '@/components/sections/home/Work';
 
 // Lazy load non-critical components for better LCP
 // const Process = dynamic(() => import('@/components/sections/Process'), {
@@ -36,6 +37,7 @@ export default function Home() {
       <HomeHero />
       <HowIWork />
       <Experience />
+      <Work />
       <Projects />
       {/* Hidden — kept for future use */}
       {/* <Process /> */}

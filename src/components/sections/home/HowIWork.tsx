@@ -45,10 +45,19 @@ export default function HowIWork() {
 
   const play = () => {
     setStarted(true);
-    video.current?.focus();
+    video.current?.focus({ preventScroll: true });
     // If the browser refuses, the normal video controls are already showing.
     video.current?.play().catch(() => undefined);
   };
+
+  // The hero's "Watch the 2-minute story" button asks this video to start.
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const onPlay = () => play();
+    el.addEventListener('story:play', onPlay);
+    return () => el.removeEventListener('story:play', onPlay);
+  }, []);
 
   return (
     <section aria-labelledby="h-how" className="mx-auto w-full max-w-[920px] px-6 pt-16">
@@ -100,10 +109,10 @@ export default function HowIWork() {
               }}
             >
               <span className="block text-xs font-medium uppercase tracking-[0.06em] text-white/60 md:text-sm">Case study</span>
-              <span className="mt-3 block max-w-[640px] text-[26px] font-bold leading-[1.16] tracking-[-0.03em] text-white sm:text-4xl md:mt-5 lg:text-[52px]">
+              <span className="mt-4 block max-w-[640px] text-[26px] font-bold leading-[1.25] tracking-[-0.03em] text-white sm:text-[36px] md:mt-6 lg:text-[52px]">
                 Designing and building aiuxdesign.guide
               </span>
-              <span className="mt-6 hidden text-lg leading-[1.6] text-white/75 md:block">38 AI UX patterns · 3,000+ people a month</span>
+              <span className="mt-7 hidden text-lg leading-[1.6] text-white/75 md:block">38 AI UX patterns · 3,000+ people a month</span>
 
               <span className="mt-auto flex w-full flex-wrap items-center justify-between gap-5">
                 <span className="inline-flex items-center gap-3.5 text-base font-semibold leading-none text-white">

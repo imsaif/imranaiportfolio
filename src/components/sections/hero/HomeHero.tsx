@@ -101,6 +101,8 @@ const HomeHero = () => {
     event.preventDefault();
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    // The click says they want to watch, so the video starts while the page scrolls to it.
+    target.dispatchEvent(new Event('story:play'));
   };
 
   return (
