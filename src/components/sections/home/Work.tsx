@@ -14,6 +14,21 @@ const card =
 const eyebrow = '!mb-0 text-[13px] font-medium leading-[1.4] text-text-tertiary';
 const cta = 'mt-3 inline-block text-[15px] font-semibold leading-[1.4] text-text-primary underline underline-offset-[3px]';
 
+const VENTURES = [
+  {
+    href: '/casestudy/servtude',
+    eyebrow: 'Servtude · 2011 to 2013',
+    title: 'A social network connecting volunteers with NGOs',
+    line: '106 members across ten NGO and volunteer groups.',
+  },
+  {
+    href: '/casestudy/blue-angels',
+    eyebrow: 'Blue Angels · 2014',
+    title: 'Training women as domestic workers for homes nearby',
+    line: 'Surveyed about 80 households, then trained women and placed six in homes.',
+  },
+];
+
 const SPECIALISTS = ['design-empathy', 'information-architect', 'accessibility-specialist', 'design-critic', 'anti-slop-designer'];
 
 /**
@@ -185,6 +200,29 @@ export default function Work() {
             <p className="!mb-0 mt-3 text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-text-primary">HSA reimbursement redesign</p>
             <p className="!mb-0 mt-2 text-base leading-[1.5]">A healthcare payments product used by patients and employers</p>
           </div>
+        </div>
+
+        {/* Earlier ventures: smaller and quieter than the grid, outside the pile effect. */}
+        <div className="mt-10">
+          <h3 className="!mb-0 text-[17px] font-semibold leading-[1.4] text-text-primary">Earlier: ventures with NGOs</h3>
+          <p className="!mb-0 mt-1 text-[15px] leading-[1.5] text-text-tertiary">
+            Long before Cognition, I built two ventures with SAFA, an NGO in Hyderabad.
+          </p>
+          <ul className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {VENTURES.map(v => (
+              <li key={v.href}>
+                <Link
+                  href={v.href}
+                  className={`${card} block h-full !shadow-none no-underline transition-colors hover:border-text-tertiary focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring-focus)] md:!p-6`}
+                >
+                  <p className={eyebrow}>{v.eyebrow}</p>
+                  <p className="!mb-0 mt-2 text-[20px] font-bold leading-[1.3] tracking-[-0.01em] text-text-primary">{v.title}</p>
+                  <p className="!mb-0 mt-2 text-[15px] leading-[1.5]">{v.line}</p>
+                  <span className={cta}>Read the case study</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -71,6 +71,7 @@ export function Figure({
   priority = false,
   width = 1459,
   height = 812,
+  narrow = false,
 }: {
   src: string;
   alt: string;
@@ -82,10 +83,12 @@ export function Figure({
   // otherwise the reserved box is wrong and the page shifts as it loads.
   width?: number;
   height?: number;
+  /** Small or tall captures: hold them to the text column instead of stretching them. */
+  narrow?: boolean;
 }) {
   const rise = useRise();
   return (
-    <motion.figure {...rise} className="mx-auto w-full max-w-5xl px-6 py-10">
+    <motion.figure {...rise} className={`mx-auto w-full ${narrow ? 'max-w-[820px]' : 'max-w-5xl'} px-6 py-10`}>
       <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
         <Image
           src={src}
