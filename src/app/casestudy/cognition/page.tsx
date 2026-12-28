@@ -146,9 +146,8 @@ export default function CognitionCaseStudy() {
           >
             Education World Forum
           </a>{' '}
-          in London in May 2026, in front of some 150 ministers of education from more than 100 nations. I led the design from problem
-          framing to the shipped interface, working with NewGlobe&rsquo;s product director, solution architect and
-          engineering leads.
+          in London in May 2026, to some 150 ministers of education. I led the design, working with NewGlobe&rsquo;s
+          product director, solution architect and engineering leads.
         </p>
 
       </header>
@@ -175,17 +174,17 @@ export default function CognitionCaseStudy() {
           title="Cognition: a question picked from the opening screen, answered in Lite"
           ratio="1400 / 720"
           eager
-          caption="The opening screen. Three example questions do the work an empty text box cannot. Cognition was designed for NewGlobe first, with programme branding applied on top: the same product, themed per state. These are the NewGlobe base screens."
+          caption="The opening screen. Three example questions do the work an empty text box cannot. Designed for NewGlobe first, then themed per state."
         />
       </div>
 
       {/* ---------- 01 ---------- */}
       <Section index="01" title="Data, not answers">
         <p>
-          NewGlobe held one of the richest education datasets anywhere, captured daily across every school, and the dashboards on top of it were real and used. They answered a different question. A dashboard leaves the interpretation to you: pick the filters, cross-reference two views, work out which district moved and why. That is analyst work, and this audience has no time for it.
+          NewGlobe captured data daily across every school, and its dashboards were real and used. But a dashboard leaves the work to you: pick the filters, compare two views, work out what moved.
         </p>
         <p>
-          They had a specific question, a meeting in an hour and a phone in hand. The gap was never access to the data. It was the distance between a chart and a sentence they could say out loud.
+          These officials had a question, a meeting in an hour and a phone in hand. They needed a sentence they could say out loud.
         </p>
       </Section>
 
@@ -196,10 +195,10 @@ export default function CognitionCaseStudy() {
       {/* ---------- 02 ---------- */}
       <Section index="02" title="Three readers, one accountability">
         <p>
-          Every decision traced back to who was holding the phone: senior people in their forties and fifties whose expertise is education policy, not software. All three groups answer upward, none are analysts, and none have time to learn a tool. The unfamiliarity sits with the tool, not with them.
+          Every decision traced back to who held the phone: senior people whose expertise is education policy. None are analysts, and none have time to learn a tool.
         </p>
         <p>
-          NewGlobe already held extensive persona research on this audience, and I ran a further round of interviews on top of it. The three below came out of that work, so the shape of the product was settled before anything was built.
+          NewGlobe already had persona research on this audience. I ran further interviews on top of it, and the three groups below came out of that.
         </p>
       </Section>
 
@@ -226,36 +225,35 @@ export default function CognitionCaseStudy() {
       {/* ---------- 03 ---------- */}
       <Section index="03" title="What we tried before a conversation">
         <p>
-          A conversation was not the obvious answer. Three other shapes were explored before it.
+          Three other shapes came before a conversation.
         </p>
         <Steps
           items={[
             {
               label: 'A smarter dashboard',
-              body: 'The cheapest to build, and it kept the original problem: the numbers are still somewhere you have to go and find. A minister does not apply filters, and should not have to.',
+              body: 'Cheapest to build, and it kept the problem: the numbers are still somewhere you have to go and find.',
             },
             {
               label: 'A WhatsApp bot',
-              body: 'It met officials where they already were, phone in hand. It also put a government system inside a teacher\u2019s personal WhatsApp, and neither the privacy exposure nor who owned that thread had a good answer.',
+              body: 'It met officials where they were. It also put a government system inside personal WhatsApp, and nobody could say who owned that thread.',
             },
             {
               label: 'A desktop app built around a teacher\u2019s persona',
-              body: 'The closest to a product with a personality. It ran into a reasonable fear that anything installed and always running was NewGlobe, or the government, watching. We dropped the shape rather than argue with the suspicion.',
+              body: 'It ran into a fair fear that anything installed and always running meant someone was watching. We dropped it.',
             },
           ]}
         />
         <p>
-          What won was a chat at a URL. It sits behind a login on NewGlobe&rsquo;s own domain, carrying NewGlobe&rsquo;s
-          identity, which answers the ownership and surveillance questions the other three shapes could not.
+          What won was a chat at a URL, behind a login on NewGlobe&rsquo;s own domain. That settled the ownership and surveillance questions the other three could not.
         </p>
         <p>
-          That login carries the access rules. A user cannot retrieve data for a programme they are not cleared for, under any phrasing, and asking sideways returns a refusal that names the programmes they do have. No official sees another state&rsquo;s numbers, or a control hinting they might. Chat history belongs to the individual, so nobody browses a colleague&rsquo;s questions.
+          The login also carries the access rules. Nobody can reach another programme&rsquo;s data however they phrase it, and chat history is private to each person.
         </p>
       </Section>
 
       <Pull>
-        A conversation was not a familiar form for this audience either. It is why the opening screen leads with
-        example questions instead of an empty box: the blank prompt is the part of chat they cannot use.
+        The blank prompt is the part of chat this audience cannot use, so the opening screen leads with example
+        questions.
       </Pull>
 
       {/* The opening screen four months apart, both from the build. January explains the product and offers
@@ -263,7 +261,7 @@ export default function CognitionCaseStudy() {
       <StagedTwoUp
         variant="bare"
         size="full"
-        caption="The opening screen, four months apart. In January it explained itself in a paragraph and offered four prompts that read like database queries, across three programmes. By May it greets the official by name, offers three questions about their own programme, and puts the Lite and Pro switch in the composer."
+        caption="Four months apart. January explained itself in a paragraph and offered prompts that read like database queries. May greets the official by name and asks about their own programme."
         items={[
           {
             src: '/images/casestudy/cognition/welcome-jan-2026.png',
@@ -287,36 +285,33 @@ export default function CognitionCaseStudy() {
       {/* ---------- 05 ---------- */}
       <Section index="04" title="When it does not know">
         <p>
-          Leadership scoped Cognition to programme data, so it declines anything else in one plain line and points elsewhere. My part was the wording: no apology, no hedging, nothing an official would be embarrassed to read aloud. That is the easy half. The harder half is a fair question it cannot answer well, because that is the answer an official repeats to a minister.
-        </p>
-        <p>
-          Cognition does not search the open internet, speculate or fabricate. Every answer comes from authorised programme data, and where there is none, it says so. Internet access was left out of the release for exactly this reason.
+          Cognition answers from authorised programme data only. It does not search the internet or guess, and it declines anything outside that scope in one plain line. The harder case is a fair question it cannot answer well, because that is the answer an official repeats to a minister.
         </p>
         <Steps
           items={[
             {
               label: 'No data for the question',
-              body: 'It says what it checked and what it did not find, and it does not present an empty result as a meaningful zero. A period with no data is not a term where nothing happened.',
+              body: 'It says what it checked and that it found nothing. An empty result is never shown as a zero.',
             },
             {
               label: 'A question it cannot answer',
-              body: 'A plain explanation of why, and a suggestion for rephrasing or narrowing. No fabrication, and no half-answer that leaves the reader to work out which part to trust.',
+              body: 'It explains why, and suggests how to narrow the question. No half-answers.',
             },
             {
               label: 'Data outside the user\u2019s programme',
-              body: 'It declines and names the programmes the user does have. It never returns partial data, and never implies a figure exists but is being withheld.',
+              body: 'It names the programmes the user does have, and never hints that a figure is being withheld.',
             },
             {
               label: 'Something goes wrong on our side',
-              body: 'It says so and offers a retry on the same question. Errors do not arrive dressed as answers.',
+              body: 'It says so and offers to retry the same question.',
             },
           ]}
         />
         <p>
-          The sharpest version was carrying less. Assessment and teacher observation data existed, but had not been prepared well enough to answer accurately, and assessment is the highest-stakes thing this audience asks about. Both were switched off before launch. A narrower product was cheaper than a confident wrong answer about a child&rsquo;s learning.
+          Assessment and teacher observation data were switched off before launch. They were not ready to answer accurately, and assessment is what this audience asks about most. A narrower product beat a confident wrong answer about a child&rsquo;s learning.
         </p>
         <p>
-          A vague question gets a question back. &ldquo;Worst performing&rdquo; could mean five different things, so rather than pick one and answer confidently, Cognition names the measures it has and asks which one is meant.
+          A vague question gets a question back. &ldquo;Worst performing&rdquo; can mean five things, so Cognition lists the measures and asks which one.
         </p>
       </Section>
 
@@ -326,7 +321,7 @@ export default function CognitionCaseStudy() {
         variant="bare"
         stacked
         sizes="(max-width: 1024px) 100vw, 1024px"
-        caption="From the running build. Asked for the worst performing school, it asks which measure first and lists the five it can rank by. The answer that followed is cropped away because it names real schools."
+        caption="From the running build: it asks which measure before ranking schools. The answer is cropped because it names real schools."
         items={[
           {
             src: '/images/casestudy/cognition/clarifying-question.png',
@@ -342,7 +337,7 @@ export default function CognitionCaseStudy() {
       <StagedTwoUp
         variant="bare"
         size="full"
-        caption="An early build ran its own debugging in front of the reader: failed queries, retries and the name of the database, all inside the thought trace. The designed version says something went wrong and offers the same question again."
+        caption="An early build showed its own debugging as the answer: failed queries, retries, the database name. The designed version says something went wrong and offers a retry."
         items={[
           {
             src: '/images/casestudy/cognition/error-before-leak.png',
@@ -368,167 +363,10 @@ export default function CognitionCaseStudy() {
       <FileWindow
         src="/images/casestudy/cognition/figma-file-clean.png"
         alt="The Cognition design file zoomed out: rows of desktop screens, mobile and tablet sets with notes beside them, and icon rounds"
-        caption="The design file zoomed out. About 120 screens: every desktop state, each device size with its notes alongside, and the rounds of the icon."
+        caption="The design file: about 120 screens, every state and device size, with notes beside each."
         width={1304}
         height={1480}
       />
-
-      {/* ---------- 06 ---------- */}
-      <Section index="05" title="What a good answer looks like">
-        <p>
-          Answers are set as prose at a comfortable measure: a chart for a trend, a table for genuinely tabular content, and a sentence after either saying what it means. No chat bubbles, gradients or chrome signalling &ldquo;AI&rdquo;. The register borrows from a well-set annual report, the document this audience already trusts.
-        </p>
-        <p>
-          The voice was mine to set. I read what good practice looked like for assistants of this kind and wrote the guidelines the answers are held to: what it calls things, how much it hedges, how it declines, and how long it runs.
-        </p>
-        <p>
-          What it calls things changes by programme. Streams in one are arms in another, pupils in one are students in another, and head teacher, head master and school leader name a single role. Cognition maps what you type to a canonical term before it reaches the data, then answers in your own programme&rsquo;s vocabulary. Without that, everyone outside the programme that set the terms would translate twice: once to ask, and again to read the answer.
-        </p>
-      </Section>
-
-      {/* No visual here on purpose. This section is about language: register, who
-          owned the voice, and the vocabulary mapping. A screenshot of an answer
-          evidences none of that, the hero already plays one, and section 07 shows
-          the table. The rest between two running demos is worth having. */}
-
-      {/* ---------- 06 ---------- */}
-      <Section index="06" title="The decision: two modes, not three">
-        <p>
-          The solution architect&rsquo;s model was three effort levels: low, medium and high. It described the system accurately and told an official nothing, because they have no way to judge how hard a model is working.
-        </p>
-        <p>
-          I argued for two, named for the question rather than the machine, and sat down with the product director and the solution architect until we agreed. The difference is whether the answer is checked before anyone sees it. Lite returns what it generates, which suits the arithmetic most officials ask for. Pro takes a further pass to verify it first. We designed against 30 seconds for Lite and 60 to 90 for Pro. Lite is for a question you can sanity-check yourself; Pro is for one you intend to act on.
-        </p>
-        <p>
-          The system picks the mode itself, and we instrumented the switch to see which one people used. Lite was the default in practice.
-        </p>
-        <p>
-          Every answer carries the mode that produced it. Pro shows its working: what was compared, against which baseline, and the step where it checks itself. How much of that to show, and when, took three attempts.
-        </p>
-        <p>
-          None of this started from a blank page. Alongside my job I had been recording AI interface patterns in{' '}
-          <a
-            href="/casestudy/aiex"
-            className="border-b border-gray-400 text-text-primary transition-colors hover:border-gray-900"
-          >
-            aiuxdesign.guide
-          </a>
-          , and I brought them into Cognition: how an assistant shows its working, how it declines, how it says what it
-          is unsure of. They gave the team shared names for decisions that are otherwise argued from taste.
-        </p>
-        <Steps
-          items={[
-            {
-              label: 'Two separate boxes',
-              body: 'A thinking indicator above a list of steps. Accurate, and visually noisy: two containers competing before the answer had even arrived.',
-            },
-            {
-              label: 'One merged box',
-              body: 'Collapsed into a single panel showing the active step and a live timer. Better, but it sat open after completion and pushed the answer down the page.',
-            },
-            {
-              label: 'Collapse on completion',
-              body: 'It now folds itself away shortly after finishing, leaving one quiet line: how long it thought, and how many steps. The steps persist on the message, so anyone who wants the working can reopen it.',
-            },
-          ]}
-        />
-      </Section>
-
-      {/* The switch itself, from the design file: each mode explains itself on hover, in terms of the job rather
-          than the model. */}
-      <StagedTwoUp
-        variant="bare"
-        sizes="(max-width: 640px) 100vw, 480px"
-        caption="The switch sits in the composer, and each side says what it is for when you hover it. Lite is for quick answers and everyday questions. Pro is for briefs, reports and anything complex. Neither label mentions the model."
-        items={[
-          {
-            src: '/images/casestudy/cognition/mode-lite-tooltip.png',
-            alt: 'The Lite and Pro switch with a tooltip over Lite reading Quick answers and short summaries. Best for everyday questions.',
-            label: 'Lite',
-            width: 520,
-            height: 195,
-          },
-          {
-            src: '/images/casestudy/cognition/mode-pro-tooltip.png',
-            alt: 'The same switch with a tooltip over Pro reading Deeper analysis and longer responses. Best for briefs, reports, and complex questions.',
-            label: 'Pro',
-            width: 520,
-            height: 195,
-          },
-        ]}
-      />
-
-      <Pull>Show the working when someone asks for it. Hide it when they don&rsquo;t.</Pull>
-
-      {/* The Pro half, running. It opens with the Lite exchange already on screen,
-          placed rather than replayed, so this is a follow-up rather than a repeat
-          of the hero. */}
-      <StagedEmbed
-        src="/mockups/cognition/prompt-to-answer/index.html?scene=pro"
-        title="Cognition in Pro: the working shown while it thinks, then folded away"
-        ratio="1400 / 720"
-        caption="Pro, once it has finished. The working is folded to a single line saying how long it thought and how many steps, above the comparison it was asked for."
-      />
-
-      {/* The wait in Pro, frame by frame from the design file. */}
-      <StagedTwoUp
-        variant="frame"
-        size="wide"
-        sizes="(max-width: 640px) 100vw, 340px"
-        caption="Pro takes longer, so the wait was designed in steps. For the first second it only says it is reading the question. By seven it lists the steps it is working through, and by ten the reasoning is open for anyone who wants it. It folds away once the answer lands."
-        items={[
-          {
-            src: '/images/casestudy/cognition/pro-thinking-7s.png',
-            alt: 'The thinking panel open with three steps, the third still in progress',
-            label: '7 seconds',
-            width: 660,
-            height: 340,
-          },
-          {
-            src: '/images/casestudy/cognition/pro-thinking-10s.png',
-            alt: 'The thinking panel with all three steps done and the reasoning text visible',
-            label: '10 seconds',
-            width: 660,
-            height: 340,
-          },
-        ]}
-      />
-
-      {/* The composer while an answer is being worked on. */}
-      <StagedTwoUp
-        variant="bare"
-        stacked
-        sizes="(max-width: 1024px) 100vw, 1024px"
-        caption="While an answer is being worked on, send turns into stop, so a long answer to the wrong question can be cut short. The mode it is running in stays visible beside it."
-        items={[
-          {
-            src: '/images/casestudy/cognition/composer-stop.png',
-            alt: 'The composer with a red stop button in place of send, and Pro selected',
-            label: 'Stop, while an answer is in progress',
-            width: 2168,
-            height: 184,
-          },
-        ]}
-      />
-
-      {/* ---------- 08 ---------- */}
-      <Section index="07" title="Getting it used">
-        <p>
-          The officials work from Android tablets, where an app is an icon on the home screen rather than a URL, so Cognition ships as an installable PWA.
-        </p>
-        <p>
-          NewGlobe already ran a PWA for Spotlight, its dashboard product, so Cognition took the same shell. The work was everything around it: 15 icon sizes, splash screens held to a 3.0-second cold start and a 1.8-second warm start, breakpoints from 360 pixels to tablet, and a sidebar that becomes a drawer below 1024. It still needs a connection.
-        </p>
-        <p>
-          Voice lands in the composer as editable text instead of sending straight away. Speech recognition is trained mostly on other accents, and a misheard question returns a confident answer about a district nobody asked about. Showing the transcript first puts the correction in the user&rsquo;s hands.
-        </p>
-        <p>
-          An in-product tour would have cost time we did not have, for an audience unlikely to follow one. So we taught it outside the product: Marketing ran live online training on what Cognition is, what it is not and what to ask it. I made the material they taught from.
-        </p>
-        <p>
-          The scope decision made that possible. A tool defined as much by what it declines as by what it answers can be taught in one session, because the boundary is the lesson.
-        </p>
-      </Section>
 
       {/* One pinned strip for every device screen. The page holds while the row
           scrolls sideways, and the caption follows whichever set is in view. The
@@ -538,7 +376,7 @@ export default function CognitionCaseStudy() {
           {
             frame: 'none',
             caption:
-              "The whole reason it is a PWA. These officials work from Android tablets, where an app means an icon on the home screen rather than a URL in a browser. Below tablet width the sidebar stops being a rail and becomes a drawer.",
+              "Installed from the browser, on the home screen, and the sidebar as a drawer below tablet width.",
             items: [
           {
             src: '/images/casestudy/cognition/tablet-install-prompt.png',
@@ -566,7 +404,7 @@ export default function CognitionCaseStudy() {
           {
             frame: 'device',
             caption:
-              "Every screen was drawn from a 360 pixel budget Android phone up to an iPad, with notes beside each size. Tablets get larger touch targets than phones because they are used at arm's length, and the install hint on iPad reads Share, then Add to Home Screen, because iOS has no install button.",
+              "Every screen was drawn from a 360-pixel budget Android phone up to an iPad. On iPad the install hint reads Share, then Add to Home Screen, because iOS has no install button.",
             items: [
           {
             src: '/images/casestudy/cognition/screen-360.png',
@@ -594,7 +432,7 @@ export default function CognitionCaseStudy() {
           {
             frame: 'device',
             caption:
-              "On a phone, a question typed with the keyboard up: the suggestions and the composer stay above it. On a tablet, the install prompt sits above the composer instead of covering the conversation.",
+              "With the keyboard up, the suggestions and the composer stay visible. On a tablet, the install prompt sits above the composer.",
             items: [
           {
             src: '/images/casestudy/cognition/phone-typing.png',
@@ -614,6 +452,160 @@ export default function CognitionCaseStudy() {
           },
         ]}
       />
+      {/* ---------- 06 ---------- */}
+      <Section index="05" title="What a good answer looks like">
+        <p>
+          Answers read as prose: a chart for a trend, a table where the content is a table, and a sentence saying what it means. No chat bubbles or AI decoration. The model was a well-set annual report, a document this audience already trusts.
+        </p>
+        <p>
+          I wrote the voice guidelines: what it calls things, how much it hedges, how it declines and how long it runs.
+        </p>
+        <p>
+          Terms differ by programme: streams and arms, pupils and students, head teacher and school leader. Cognition maps what you type to one term for the data, then answers in your programme&rsquo;s words.
+        </p>
+      </Section>
+
+      {/* No visual here on purpose. This section is about language: register, who
+          owned the voice, and the vocabulary mapping. A screenshot of an answer
+          evidences none of that, the hero already plays one, and section 07 shows
+          the table. The rest between two running demos is worth having. */}
+
+      {/* ---------- 06 ---------- */}
+      <Section index="06" title="The decision: two modes, not three">
+        <p>
+          The solution architect proposed three effort levels: low, medium and high. Accurate, but an official has no way to judge how hard a model is working.
+        </p>
+        <p>
+          I proposed two modes named for the question, and worked it through with the product director and the solution architect. Lite answers fast, for a number you can check yourself. Pro checks its own work first, for a decision you plan to act on. We designed for 30 seconds in Lite and 60 to 90 in Pro.
+        </p>
+        <p>
+          Every answer shows the mode that produced it. We tracked the switch, and Lite was what people used.
+        </p>
+        <p>
+          Pro shows its working: what it compared, and the step where it checks itself. How much to show took three attempts.
+        </p>
+        <p>
+          I brought in the patterns I had been recording in{' '}
+          <a
+            href="/casestudy/aiex"
+            className="border-b border-gray-400 text-text-primary transition-colors hover:border-gray-900"
+          >
+            aiuxdesign.guide
+          </a>
+          : how an assistant shows its working, declines, and says what it is unsure of. They gave the team shared names
+          for decisions otherwise argued from taste.
+        </p>
+        <Steps
+          items={[
+            {
+              label: 'Two separate boxes',
+              body: 'A thinking indicator above a list of steps: two containers competing before the answer arrived.',
+            },
+            {
+              label: 'One merged box',
+              body: 'One panel with the active step and a timer. It stayed open afterwards and pushed the answer down.',
+            },
+            {
+              label: 'Collapse on completion',
+              body: 'It folds to one line, how long it thought and how many steps, and opens again on a tap.',
+            },
+          ]}
+        />
+      </Section>
+
+      {/* The switch itself, from the design file: each mode explains itself on hover, in terms of the job rather
+          than the model. */}
+      <StagedTwoUp
+        variant="bare"
+        sizes="(max-width: 640px) 100vw, 480px"
+        caption="Each side of the switch says what it is for on hover. Neither mentions the model."
+        items={[
+          {
+            src: '/images/casestudy/cognition/mode-lite-tooltip.png',
+            alt: 'The Lite and Pro switch with a tooltip over Lite reading Quick answers and short summaries. Best for everyday questions.',
+            label: 'Lite',
+            width: 520,
+            height: 195,
+          },
+          {
+            src: '/images/casestudy/cognition/mode-pro-tooltip.png',
+            alt: 'The same switch with a tooltip over Pro reading Deeper analysis and longer responses. Best for briefs, reports, and complex questions.',
+            label: 'Pro',
+            width: 520,
+            height: 195,
+          },
+        ]}
+      />
+
+      <Pull>Show the working when someone asks for it. Hide it when they don&rsquo;t.</Pull>
+
+      {/* The Pro half, running. It opens with the Lite exchange already on screen,
+          placed rather than replayed, so this is a follow-up rather than a repeat
+          of the hero. */}
+      <StagedEmbed
+        src="/mockups/cognition/prompt-to-answer/index.html?scene=pro"
+        title="Cognition in Pro: the working shown while it thinks, then folded away"
+        ratio="1400 / 720"
+        caption="Pro, finished: the working folded to one line above the answer."
+      />
+
+      {/* The wait in Pro, frame by frame from the design file. */}
+      <StagedTwoUp
+        variant="frame"
+        size="wide"
+        sizes="(max-width: 640px) 100vw, 340px"
+        caption="Pro’s wait, in steps. First it says it is reading the question, by seven seconds it lists its steps, and by ten the reasoning is open. It folds away when the answer lands."
+        items={[
+          {
+            src: '/images/casestudy/cognition/pro-thinking-7s.png',
+            alt: 'The thinking panel open with three steps, the third still in progress',
+            label: '7 seconds',
+            width: 660,
+            height: 340,
+          },
+          {
+            src: '/images/casestudy/cognition/pro-thinking-10s.png',
+            alt: 'The thinking panel with all three steps done and the reasoning text visible',
+            label: '10 seconds',
+            width: 660,
+            height: 340,
+          },
+        ]}
+      />
+
+      {/* The composer while an answer is being worked on. */}
+      <StagedTwoUp
+        variant="bare"
+        stacked
+        sizes="(max-width: 1024px) 100vw, 1024px"
+        caption="While it works, send becomes stop, so a long answer to the wrong question can be cut short."
+        items={[
+          {
+            src: '/images/casestudy/cognition/composer-stop.png',
+            alt: 'The composer with a red stop button in place of send, and Pro selected',
+            label: 'Stop, while an answer is in progress',
+            width: 2168,
+            height: 184,
+          },
+        ]}
+      />
+
+      {/* ---------- 08 ---------- */}
+      <Section index="07" title="Getting it used">
+        <p>
+          Officials work from Android tablets, where an app is an icon on the home screen. So Cognition installs as a web app, on the same shell as NewGlobe&rsquo;s Spotlight dashboard.
+        </p>
+        <p>
+          The design work was around that shell: 15 icon sizes, splash screens held to a 3-second cold start, layouts from 360 pixels to tablet, and a sidebar that becomes a drawer. It still needs a connection.
+        </p>
+        <p>
+          Voice lands in the composer as editable text instead of sending. Speech recognition handles these accents poorly, and a misheard question gets a confident answer about the wrong district.
+        </p>
+        <p>
+          We skipped an in-product tour. Marketing ran live online training instead, from material I made, and the narrow scope meant one session covered it.
+        </p>
+      </Section>
+
 
       {/* Three versions of the home-screen icon from the design file. */}
       <StagedTwoUp
@@ -656,7 +648,7 @@ export default function CognitionCaseStudy() {
         ratio="488 / 991"
         device="phone"
         maxWidth="340px"
-        caption="Speech lands in the composer as text the official can correct. The keyboard is up and nothing has been sent yet, which is the whole point: a mis-heard question gets fixed before it becomes an answer about the wrong district."
+        caption="Speech lands as text the official can correct before anything is sent."
       />
 
       {/* This block is making a point about a state change, which two still frames
@@ -667,22 +659,19 @@ export default function CognitionCaseStudy() {
         title="Cognition: the send button stays disabled until there is text to check"
         ratio="1260 / 150"
         size="full"
-        caption="Closer in. While it is listening the send button is disabled, so the only thing the official can do is finish speaking and read back what was heard. It only becomes available once there is text to check."
+        caption="While it listens, send is disabled. It turns on once there is text to check."
       />
 
       {/* ---------- 08 ---------- */}
       <Section index="08" title="Where the research ran out">
         <p>
-          The persona research, and the interviews I ran on top of it, said these officials would not meet a blank chat box halfway. I proposed leading with example questions, and the team agreed. That call held.
+          The research said these officials would not meet a blank chat box halfway, so I proposed leading with example questions. That held.
         </p>
         <p>
-          What the research missed was more ordinary. An early version put logout behind a click, as most interfaces do. Watching officials use it, nobody found it: their habits formed when logout was always on screen. It is permanently visible now.
+          What it missed was ordinary. Logout sat behind a click, and in testing nobody found it. It is always visible now.
         </p>
         <p>
-          Two neighbouring controls had the same problem. The sun-and-moon theme switch meant nothing here, so it became the words Light and Dark under a heading that says Theme, and the control that collapses the sidebar was made explicit alongside them.
-        </p>
-        <p>
-          The parts I had reasoned about hardest held. What broke was the conventional furniture around them.
+          The sun-and-moon theme icon meant nothing to them either, so it now says Light and Dark under the word Theme.
         </p>
       </Section>
 
@@ -693,7 +682,7 @@ export default function CognitionCaseStudy() {
         variant="bare"
         size="narrow"
         sizes="(max-width: 640px) 100vw, 280px"
-        caption="The whole finding, in one corner. Sign out moved out of a menu and onto the sidebar, and the theme switch stopped being a moon and started saying which theme you are in."
+        caption="Sign out moved onto the sidebar, and the theme switch now names the theme."
         items={[
           {
             src: '/images/casestudy/cognition/sidebar-footer-before.png',
@@ -716,63 +705,58 @@ export default function CognitionCaseStudy() {
 
       <Section index="09" title="Building it with engineering">
         <p>
-          I did not write the front end. The team had a front-end engineer, engineering leads and the solution
-          architect, and my job was to leave them as little as possible to interpret.
+          A front-end engineer built it, with the engineering leads and the solution architect. I sat in the engineering stand-up every day, reviewed each day&rsquo;s build, and filed what I found as tickets.
         </p>
         <p>
           I sat in the engineering stand-up every day and reviewed each day&rsquo;s build. What I
           found went in as tickets, not chat messages, so nothing depended on someone remembering a conversation.
         </p>
         <p>
-          The handover was a system rather than a set of pictures. Colour, type and spacing lived as tokens in Figma,
-          with a component library built on them. I also made a Figma Make document from the same tokens: a working
-          version engineers could click through and inspect instead of measuring screens. The front end took its
-          values from those tokens directly, which is why light and dark share one set and contrast held in both.
+          The handover was tokens. Colour, type and spacing lived in Figma with a component library on top, and I built a
+          Figma Make prototype from the same tokens so engineers could click through it instead of measuring screens.
+          The front end used those tokens directly.
         </p>
       </Section>
 
       {/* ---------- 10 ---------- */}
       <Section index="10" title="How accurate it had to be">
         <p>
-          The floor was 80% accuracy against Spotlight, the dashboard this audience already treats as the record, with 85% as the aim. The test was whether an answer matched the number the organisation had already agreed on.
+          The floor was 80% accuracy against Spotlight, the dashboard this audience treats as the record, with 85% as the aim.
         </p>
         <p>
-          The first release went to about 25 people inside NewGlobe: 10 from the executive and commercial side asking the questions they would really ask, and 15 from the technology and Cognition teams checking answers against Spotlight and filing the ones that did not match. Staff attendance took longest to reach standard. Officials followed in a staged rollout, roughly 20 per programme across Bayelsa and Jigawa states in Nigeria, and Liberia.
+          About 25 people inside NewGlobe tested the first release: 10 from the executive and commercial side asking real questions, and 15 from technology checking answers against Spotlight. Officials followed in a staged rollout, about 20 per programme.
         </p>
         <p>
-          80% means 1 answer in 5 is wrong, and the interface has to carry that honestly. Every answer shows its mode and can be marked useful or not, and nothing on screen claims more confidence than the system has earned. The feedback control was the point of that first release: without it, wrong answers arrive as screenshots in chat threads, stripped of which question, mode and session produced them.
+          80% means one answer in five is wrong, and the interface had to admit it. Every answer shows its mode and can be marked useful or not. Without that control, wrong answers arrive as screenshots in chat, missing the question, mode and session behind them.
         </p>
         <p>
-          Those 25 people were also the usability test. There is no clean protocol for an interface around an answer that differs every run, so we ran a weekly loop: the group met, what they hit became tickets, and fixes went into the next build. My job was to turn that hour into design fast enough to be in it. Underneath ran a daily conversation with the solution architect and the product director about what went out next and what waited.
+          The same 25 were the usability test. We met weekly, what they hit became tickets, and fixes went into the next build.
         </p>
         <p>
-          Most of what the product became came out of those weeks. Three of the larger changes:
+          Three of the larger changes:
         </p>
         <Steps
           items={[
             {
               label: 'Search, and how history is grouped',
-              body: 'Grouping history by day, week or month, and what search needed to match, were both settled by watching people fail to find something they had asked before.',
+              body: 'How history is grouped, and what search matches, were settled by watching people fail to find an earlier question.',
             },
             {
               label: 'The programme selector, removed',
-              body: 'I had designed Cognition in every programme\u2019s brand colours, NewGlobe\u2019s included, with a selector in a modal at the start. The loop killed it. The programme now lives in the URL and each person is sent to theirs, so most users never see a control.',
+              body: 'I had designed a programme selector in a modal at the start. Testing removed it. Each person now lands in their own programme, so most never see a control.',
             },
             {
               label: 'Dark mode, moved to second',
-              body: 'Engineering had started dark-first, with a theme built from NewGlobe\u2019s brand colours. I argued it would fail on contrast before it reached anyone, and that this audience did not need a dark mode at all. White became the primary theme. Dark mode stayed as the secondary one, and every screen was redrawn for it.',
+              body: 'Engineering started dark-first, in NewGlobe\u2019s brand colours. I argued it would fail contrast and that this audience did not need dark mode. White became primary, and dark stayed as the second theme.',
             },
           ]}
         />
         <p>
-          The brand colours came back as a request for a blue theme, so I measured it before anyone drew it. Every pair below was checked against WCAG 2.1 AA on NewGlobe&rsquo;s blue, #1F3B90. Text held up. Almost everything else built from the brand family did not, and only three of the seven brand colours survived as chart lines, too alike to tell apart.
+          When a blue brand theme was requested, I measured it first against WCAG 2.1 AA on NewGlobe&rsquo;s blue, #1F3B90. Text passed. Most of the rest failed, and only three of the seven brand colours worked as chart lines.
         </p>
         <ContrastAudit />
         <p>
-          My proposal was one rule: if blue ships, every answer sits on a white card and the blue only owns the page around it, scoped as a third theme with its own build rather than a recolour of dark mode. The team went further and dropped blue altogether. White stayed the primary theme.
-        </p>
-        <p>
-          The same weeks produced the smaller fixes: the feedback control itself, and tooltips for people meeting these options for the first time. Starring and renaming a conversation came out of the loop too, designed and not built before I left.
+          I proposed white answer cards on a blue page, as a separate theme. The team dropped blue instead. White stayed the primary theme.
         </p>
       </Section>
 
@@ -781,7 +765,7 @@ export default function CognitionCaseStudy() {
         variant="bare"
         size="narrow"
         sizes="(max-width: 640px) 100vw, 320px"
-        caption="The feedback control that carried the first release. Hovering names it, so nobody has to guess what a thumb means, and a marked answer stays marked so the reviewer can see what they already flagged."
+        caption="The feedback control. Hover names it, and a marked answer stays marked."
         items={[
           {
             src: '/images/casestudy/cognition/feedback-good-hover.png',
@@ -815,20 +799,15 @@ export default function CognitionCaseStudy() {
           >
             Education World Forum
           </a>{' '}
-          in London in May 2026, the largest annual gathering of education ministers in the world. NewGlobe presented
-          it as &ldquo;Education Ministry Superintelligence&rdquo;, one of seven tools in its Enterprise AI for Public
-          Education suite, and ministers queried live systems rather than watching a concept video. Their
-          announcement page carries the film of the unveiling.
+          in London in May 2026. NewGlobe presented it as &ldquo;Education Ministry Superintelligence&rdquo;, one of seven
+          tools in its Enterprise AI suite, and ministers queried live systems.
         </p>
         <NewGlobeClips />
       </Section>
 
       <div className="mx-auto w-full max-w-[820px] px-6 pb-8">
         <p className="border-t border-gray-200 pt-8 text-base leading-relaxed text-gray-600">
-          Most screens are the design files, running on synthetic figures. Three are captures from the build: the
-          two opening screens and the clarifying question, cropped so no school or person is named. The partner
-          data behind them is not mine to publish. NewGlobe&rsquo;s names and the Commissioner&rsquo;s words are
-          quoted from their announcement.
+          Most screens are design files running on synthetic figures. Three are build captures, cropped so no school or person is named. NewGlobe&rsquo;s names and the Commissioner&rsquo;s words are quoted from NewGlobe.
         </p>
       </div>
 
