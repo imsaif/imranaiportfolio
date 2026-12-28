@@ -298,27 +298,23 @@ export default function CognitionCaseStudy() {
           items={[
             {
               label: 'A smarter dashboard',
-              body: 'Cheapest to build, and it kept the problem: the numbers are still somewhere you have to go and find.',
+              body: 'Cheapest to build, but the numbers stay somewhere you have to go and find.',
             },
             {
               label: 'A WhatsApp bot',
-              body: 'It met officials where they were. It also put a government system inside personal WhatsApp, and nobody could say who owned that thread.',
+              body: 'It met education leaders where they were, but it put a government system inside personal WhatsApp with no clear owner.',
             },
             {
               label: 'A desktop app built around a teacher\u2019s persona',
-              body: 'It ran into a fair fear that anything installed and always running meant someone was watching. We dropped it.',
+              body: 'Installed and always running felt like being watched. We dropped it.',
             },
           ]}
         />
         <p>
-          What won was a chat at a URL, behind a login on NewGlobe&rsquo;s own domain. That settled the ownership and
-          surveillance questions the other three could not.
+          What won was a chat at a URL, behind a login on NewGlobe&rsquo;s own domain. That settled who owned it and who
+          could see what.
         </p>
         <ChatVersus />
-        <p>
-          The login also carries the access rules. Nobody can reach another programme&rsquo;s data however they phrase
-          it, and chat history is private to each person.
-        </p>
       </Section>
 
       {/* The opening screen four months apart, cropped to the same area at the same scale so the
@@ -453,49 +449,39 @@ export default function CognitionCaseStudy() {
 
       <Section index="06" title="Designing for being wrong">
         <p>
-          The floor was 80% accuracy against Spotlight, the dashboard this audience treats as the record, with 85% as
-          the aim.
+          The floor was 80% accuracy against Spotlight, the dashboard this audience treats as the record. At 80%, one
+          answer in five could still be off, and an education leader about to repeat it to a minister needs to know when
+          to check. So every answer shows its mode and can be marked useful or not.
         </p>
         <p>
-          AI can get things wrong. At 80%, up to one answer in five could still be off, and an education leader about to
-          repeat it to a minister needed to know when to double-check. Every answer shows its mode and can be marked
-          useful or not. Without that control, wrong answers arrive as screenshots in chat, missing the question, mode
-          and session behind them.
-        </p>
-        <p>
-          Cognition answers from authorised programme data only. It does not search the internet or guess, and it
-          declines anything outside that scope in one plain line. The harder case is a fair question it cannot answer
-          well, because that is the answer an education leader repeats to a minister.
+          It answers from programme data only, and declines anything else in one line. The harder case is a fair
+          question it cannot answer well:
         </p>
         <Steps
           items={[
             {
               label: 'No data for the question',
-              body: 'It says what it checked and that it found nothing. An empty result is never shown as a zero.',
+              body: 'It says what it checked. An empty result is never shown as a zero.',
             },
             {
               label: 'A question it cannot answer',
-              body: 'It explains why, and suggests how to narrow the question. No half-answers.',
+              body: 'It explains why, and how to narrow the question.',
             },
             {
               label: 'Data outside the user\u2019s programme',
-              body: 'It names the programmes the user does have, and never hints that a figure is being withheld.',
+              body: 'It names the programmes the user has, and never hints that a figure is withheld.',
             },
             {
               label: 'Something goes wrong on our side',
-              body: 'It says so and offers to retry the same question.',
+              body: 'It says so and offers to retry.',
             },
           ]}
         />
         <p>
-          Assessment and teacher observation data were switched off before launch. They were not ready to answer
-          accurately, and assessment is what this audience asks about most. A narrower product beat a confident wrong
-          answer about a child&rsquo;s learning.
+          Assessment and teacher observation data were switched off before launch because they were not yet accurate. A
+          narrower product beat a confident wrong answer about a child&rsquo;s learning.
         </p>
-        <p>
-          A vague question gets a question back. &ldquo;Worst performing&rdquo; can mean five things, so Cognition lists
-          the measures and asks which one.
-        </p>
+        <p>A vague question gets a question back: &ldquo;worst performing&rdquo; can mean five things.</p>
       </Section>
 
       {/* A real session from the running build, cropped above the answer. Everything below this point names
@@ -662,52 +648,34 @@ export default function CognitionCaseStudy() {
 
       <Section index="09" title="Proof over opinion">
         <p>
-          About 25 people inside NewGlobe tested the first release: 10 from the executive and commercial side asking
-          real questions, and 15 from technology checking answers against Spotlight. Officials followed in a staged
-          rollout, about 20 per programme.
+          About 25 people inside NewGlobe tested the first release: 10 asking real questions and 15 checking answers
+          against Spotlight. We met weekly, and what they hit went into the next build. Education leaders followed in a
+          staged rollout, about 20 per programme.
         </p>
-        <p>
-          The same 25 were the usability test. We met weekly, what they hit became tickets, and fixes went into the next
-          build.
-        </p>
-        <p>Three of the larger changes:</p>
+        <p>What testing changed:</p>
         <Steps
           items={[
             {
-              label: 'Search, and how history is grouped',
-              body: 'How history is grouped, and what search matches, were settled by watching people fail to find an earlier question.',
-            },
-            {
               label: 'The programme selector, removed',
-              body: 'I had designed a programme selector in a modal at the start. Testing removed it. Each person now lands in their own programme, so most never see a control.',
+              body: 'I had designed one at the start. Now each person lands in their own programme.',
             },
             {
-              label: 'Dark mode, moved to second',
-              body: 'Engineering started dark-first, in NewGlobe\u2019s brand colours. I argued it would fail contrast and that this audience did not need dark mode. White became primary, and dark stayed as the second theme.',
+              label: 'Logout, always visible',
+              body: 'It sat behind a click, and nobody found it.',
+            },
+            {
+              label: 'Theme, in words',
+              body: 'The sun-and-moon icon meant nothing; it now says Light and Dark.',
             },
           ]}
         />
         <p>
-          The research said these officials would not meet a blank chat box halfway, so I proposed leading with example
-          questions. That held.
-        </p>
-        <p>
-          What it missed was ordinary. Logout sat behind a click, and in testing nobody found it. It is always visible
-          now.
-        </p>
-        <p>
-          The sun-and-moon theme icon meant nothing to them either, so it now says Light and Dark under the word Theme.
-        </p>
-        <p>
-          When a blue brand theme was requested, I measured it first against WCAG 2.1 AA on NewGlobe&rsquo;s blue,
-          #1F3B90. Text passed. Most of the rest failed, and only three of the seven brand colours worked as chart
-          lines.
+          Engineering started dark-first, in NewGlobe&rsquo;s brand colours. I argued it would fail contrast, and white
+          became the primary theme. When a blue theme was requested, I measured NewGlobe&rsquo;s blue (#1F3B90) against
+          WCAG 2.1 AA first. Text passed; most of the rest failed.
         </p>
         <ContrastAudit />
-        <p>
-          I proposed white answer cards on a blue page, as a separate theme. The team dropped blue instead. White stayed
-          the primary theme.
-        </p>
+        <p>The team dropped blue. White stayed primary.</p>
       </Section>
 
       {/* ================= Part 4: The outcome ================= */}
