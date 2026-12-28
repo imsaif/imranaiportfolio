@@ -720,7 +720,7 @@ export default function CognitionCaseStudy() {
           architect, and my job was to leave them as little as possible to interpret.
         </p>
         <p>
-          I sat in the engineering stand-up every day and reviewed that day&rsquo;s build the same afternoon. What I
+          I sat in the engineering stand-up every day and reviewed each day&rsquo;s build. What I
           found went in as tickets, not chat messages, so nothing depended on someone remembering a conversation.
         </p>
         <p>
