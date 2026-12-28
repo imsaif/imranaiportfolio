@@ -712,8 +712,8 @@ export default function CognitionCaseStudy() {
               body: 'I had designed Cognition in every programme\u2019s brand colours, NewGlobe\u2019s included, with a selector in a modal at the start. The loop killed it. The programme now lives in the URL and each person is sent to theirs, so most users never see a control.',
             },
             {
-              label: 'Dark mode, argued down',
-              body: 'The proposal was a dark theme built from NewGlobe\u2019s brand colours. I argued it would fail on contrast before it reached anyone, and we shipped a conventional dark theme instead. Every screen was redrawn for it.',
+              label: 'Dark mode, moved to second',
+              body: 'Engineering had started dark-first, with a theme built from NewGlobe\u2019s brand colours. I argued it would fail on contrast before it reached anyone, and that this audience did not need a dark mode at all. White became the primary theme. Dark mode stayed as the secondary one, and every screen was redrawn for it.',
             },
           ]}
         />
@@ -722,7 +722,7 @@ export default function CognitionCaseStudy() {
         </p>
         <ContrastAudit />
         <p>
-          My proposal to the leadership team was one rule: every answer sits on a white card, and the blue only owns the page around it. That fixes the surfaces, charts, tables and logos in a single decision. I also asked for blue to be scoped as a third theme with its own build, rather than estimated as a recolour of dark mode.
+          My proposal was one rule: if blue ships, every answer sits on a white card and the blue only owns the page around it, scoped as a third theme with its own build rather than a recolour of dark mode. The team went further and dropped blue altogether. White stayed the primary theme.
         </p>
         <p>
           The same weeks produced the smaller fixes: the feedback control itself, and tooltips for people meeting these options for the first time. Starring and renaming a conversation came out of the loop too, designed and not built before I left.
