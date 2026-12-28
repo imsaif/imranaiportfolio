@@ -107,10 +107,10 @@ function NewGlobeClips() {
 const VERSUS: [string, string, string][] = [
   ['Answers from', 'Its training and the web', 'The programme\u2019s own data only'],
   ['Checked against', 'Nothing', 'The official record, with an 80% floor'],
-  ['Who sees what', 'Whatever you paste in', 'Only your programme; history is private'],
-  ['A vague question', 'It guesses', 'It asks which measure you mean'],
+  ['Who sees what', 'Whatever is pasted in', 'Only the official\u2019s own programme; chat history is private'],
+  ['A vague question', 'It guesses', 'It asks the official which measure they mean'],
   ['When it is wrong', 'It looks like any other answer', 'The mode is on every answer, and it can be marked'],
-  ['Words it uses', 'Its own', 'Your programme\u2019s terms'],
+  ['Words it uses', 'Its own', 'The terms each programme already uses'],
 ];
 
 function ChatVersus() {
