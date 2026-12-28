@@ -26,8 +26,9 @@ export default function BlueAngelsCaseStudy() {
         lead={
           <p>
             I started Blue Angels in 2014 with the NGO SAFA to train women from low income families as professional
-            domestic workers and place them in nearby homes. We made money and worked with volunteers. I shut it down
-            because of cultural and operational problems I had not seen coming.
+            domestic workers and place them in nearby homes. It made money, though never enough to grow
+            without funding we did not have. I shut it down because of that, and cultural and operational problems I
+            had not seen coming.
           </p>
         }
         meta={[
@@ -122,6 +123,10 @@ export default function BlueAngelsCaseStudy() {
           The women kept dropping out. For cultural reasons they were not allowed to work more than one or two
           kilometres from home. The operational work also
           took far more time than I had expected.
+        </p>
+        <p>
+          Money was the other limit. Households paid and the business made money, but not enough to grow into new
+          areas, and we were short of the funding that would have let us try.
         </p>
       </Section>
 
