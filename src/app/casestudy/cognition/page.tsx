@@ -538,20 +538,31 @@ export default function CognitionCaseStudy() {
           than the model. */}
       <StagedTwoUp
         variant="bare"
+        size="full"
         sizes="(max-width: 640px) 100vw, 480px"
-        caption="Each side of the switch says what it is for on hover. Neither mentions the model."
+        caption="Before: the proposal was three effort levels, which describe the model and leave the official to guess what each one costs. Redrawn here; it was never built. After: two modes, and each says on hover what it is for. Neither mentions the model."
         items={[
+          {
+            src: '/images/casestudy/cognition/mode-three-levels-proposal.png',
+            alt: 'A redrawn composer with an Effort control offering Low, Medium and High, and no explanation of any of them',
+            label: 'Proposed: three effort levels',
+            tag: 'Before',
+            width: 1040,
+            height: 390,
+          },
           {
             src: '/images/casestudy/cognition/mode-lite-tooltip.png',
             alt: 'The Lite and Pro switch with a tooltip over Lite reading Quick answers and short summaries. Best for everyday questions.',
-            label: 'Lite',
+            label: 'Lite, on hover',
+            tag: 'After',
             width: 520,
             height: 195,
           },
           {
             src: '/images/casestudy/cognition/mode-pro-tooltip.png',
             alt: 'The same switch with a tooltip over Pro reading Deeper analysis and longer responses. Best for briefs, reports, and complex questions.',
-            label: 'Pro',
+            label: 'Pro, on hover',
+            tag: 'After',
             width: 520,
             height: 195,
           },
