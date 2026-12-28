@@ -45,6 +45,64 @@ function ContrastAudit() {
   );
 }
 
+const CLIPS: { src: string; who: string; role: string; quote: string }[] = [
+  {
+    src: 'ng-jigawa-delegation',
+    who: 'Jigawa State\u2019s delegation',
+    role: 'asked to stand by Dr Shannon May',
+    quote: 'Some of those people are in the room. From Jigawa State, please stand up.',
+  },
+  {
+    src: 'ng-shannon-cognition',
+    who: 'Jay Kimmelman, co-founder, NewGlobe',
+    role: 'presenting to ministers, with Dr Shannon May speaking',
+    quote: 'They can use Cognition to do deep analysis and have complex reports in seconds.',
+  },
+  {
+    src: 'ng-commissioner-emelah',
+    who: 'HCE Gentle Emelah',
+    role: 'Commissioner of Education, Bayelsa State',
+    quote: 'I interact with Cognition, and Cognition gives me what I need in a split second. For me, it\u2019s a great leap educationally.',
+  },
+  {
+    src: 'ng-haruna-musa',
+    who: 'Haruna Musa',
+    role: 'Executive Chairman, Universal Basic Education Board, Jigawa State',
+    quote: 'We have a tool already on NewGlobe, which is called the Cognitive AI.',
+  },
+];
+
+/** Four short moments from NewGlobe's film of the unveiling, with sound. Nothing loads until played. */
+function NewGlobeClips() {
+  return (
+    <figure className="!my-10">
+      <ul className="grid grid-cols-2 gap-4 md:grid-cols-4" role="list">
+        {CLIPS.map(({ src, who, role, quote }) => (
+          <li key={src} className="flex flex-col">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={`/videos/casestudy/cognition/${src}.jpg`}
+              className="aspect-[9/16] w-full rounded-xl bg-gray-900 object-cover"
+              aria-label={`${who}: ${quote}`}
+            >
+              <source src={`/videos/casestudy/cognition/${src}.mp4`} type="video/mp4" />
+            </video>
+            <p className="!mb-0 mt-3 text-[15px] leading-[1.45] text-text-primary">&ldquo;{quote}&rdquo;</p>
+            <p className="!mb-0 mt-2 text-sm leading-[1.4] text-gray-600">
+              <span className="font-medium text-text-primary">{who}</span>, {role}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <figcaption className="mt-6 text-sm text-gray-600">
+        Footage: NewGlobe, Education World Forum, London, May 2026. Quotes transcribed from the film.
+      </figcaption>
+    </figure>
+  );
+}
+
 const META: { label: string; value: string }[] = [
   { label: 'Role', value: 'Design lead' },
   { label: 'Scope', value: 'Research, product design, design system' },
@@ -744,6 +802,7 @@ export default function CognitionCaseStudy() {
           Education suite, and ministers queried live systems rather than watching a concept video. Their
           announcement page carries the film of the unveiling.
         </p>
+        <NewGlobeClips />
         <p>
           At the point it was shown, the interface, the streaming, the sessions and the design system were real and
           stable, with the data layer held behind a single swap-in point. What follows is what existed then.
