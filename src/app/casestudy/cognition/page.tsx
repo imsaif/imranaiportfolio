@@ -5,6 +5,46 @@ import { DeviceStrip, FileWindow, StagedEmbed, StagedTwoUp } from './visuals';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 
+const AUDIT: { what: string; ratio: string; pass: boolean }[] = [
+  { what: 'White text on the blue', ratio: '10.06:1', pass: true },
+  { what: 'Muted labels and the disclaimer', ratio: '5.16 to 6.65:1', pass: true },
+  { what: 'A white answer card on the blue', ratio: '9.2 to 10.1:1', pass: true },
+  { what: 'A tonal blue chip against the page', ratio: '1.28:1', pass: false },
+  { what: 'A tonal blue input field', ratio: '1.13:1', pass: false },
+  { what: 'NewGlobe\u2019s standard logo ink', ratio: '1.00:1', pass: false },
+  { what: 'Orange as a chart line', ratio: '2.99:1', pass: false },
+  { what: 'Table header bands and zebra rows', ratio: 'about 1.2:1', pass: false },
+];
+
+/** The blue-theme contrast audit, as measured. Thresholds: 4.5:1 text, 3:1 large text and graphics. */
+function ContrastAudit() {
+  return (
+    <div className="!my-8 overflow-hidden rounded-xl border border-gray-200">
+      <table className="w-full border-collapse text-left text-[15px] leading-[1.45]">
+        <caption className="sr-only">Contrast on NewGlobe blue, #1F3B90, against WCAG 2.1 AA</caption>
+        <thead>
+          <tr className="border-b border-gray-200 bg-gray-50 text-sm text-gray-600">
+            <th scope="col" className="px-4 py-3 font-medium">On #1F3B90</th>
+            <th scope="col" className="px-4 py-3 font-medium">Contrast</th>
+            <th scope="col" className="px-4 py-3 font-medium">AA</th>
+          </tr>
+        </thead>
+        <tbody>
+          {AUDIT.map(({ what, ratio, pass }) => (
+            <tr key={what} className="border-b border-gray-100 last:border-0">
+              <td className="px-4 py-3 text-text-primary">{what}</td>
+              <td className="px-4 py-3 tabular-nums text-text-primary">{ratio}</td>
+              <td className={`px-4 py-3 font-medium ${pass ? 'text-text-primary' : 'text-[#b91c1c]'}`}>
+                {pass ? 'Pass' : 'Fail'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 const META: { label: string; value: string }[] = [
   { label: 'Role', value: 'Design lead' },
   { label: 'Scope', value: 'Research, product design, design system' },
@@ -29,8 +69,8 @@ export default function CognitionCaseStudy() {
           A quiet interface for asking hard questions.
         </h1>
         <p className="mt-6 text-[20px] leading-[1.6] tracking-[-0.01em] text-text-secondary md:text-[22px]">
-          Conversational AI for officials who run a national education programme and answer to ministers for it. In
-          Bayelsa State, Nigeria, it reports on 222 schools and 41,000 pupils.{' '}
+          Conversational AI for officials who run a national education programme and answer to ministers for it. It is
+          live in Bayelsa and Jigawa States, Nigeria.{' '}
           <a
             href="https://newglobe.education/enterprise-ai.html"
             target="_blank"
@@ -48,7 +88,7 @@ export default function CognitionCaseStudy() {
           >
             Education World Forum
           </a>{' '}
-          in London, to applause from education ministers of more than 100 nations. I led the design from problem
+          in London in May 2026, in front of some 150 ministers of education from more than 100 nations. I led the design from problem
           framing to the shipped interface.
         </p>
 
@@ -159,6 +199,32 @@ export default function CognitionCaseStudy() {
         example questions instead of an empty box: the blank prompt is the part of chat they cannot use.
       </Pull>
 
+      {/* The opening screen four months apart, both from the build. January explains the product and offers
+          prompts written like database queries; May greets the official and asks about their own programme. */}
+      <StagedTwoUp
+        variant="bare"
+        size="full"
+        caption="The opening screen, four months apart. In January it explained itself in a paragraph and offered four prompts that read like database queries, across three programmes. By May it greets the official by name, offers three questions about their own programme, and puts the Lite and Pro switch in the composer."
+        items={[
+          {
+            src: '/images/casestudy/cognition/welcome-jan-2026.png',
+            alt: 'January 2026: Welcome to Cognition, a paragraph about the product, and four sample prompts naming KwaraLEARN, JigawaUNITE and BayelsaPRIME',
+            label: 'January 2026',
+            tag: 'Before',
+            width: 1326,
+            height: 752,
+          },
+          {
+            src: '/images/casestudy/cognition/welcome-may-2026.png',
+            alt: 'May 2026: Hello, John. Ask anything about your programmes, three suggested questions about Jigawa, and a Lite and Pro switch in the composer',
+            label: 'May 2026',
+            tag: 'After',
+            width: 1570,
+            height: 752,
+          },
+        ]}
+      />
+
       {/* ---------- 04 ---------- */}
       <Section index="04" title="The decision: a tool that says no">
         <p>
@@ -230,7 +296,28 @@ export default function CognitionCaseStudy() {
         <p>
           The sharpest version was carrying less. Assessment and teacher observation data existed, but had not been prepared well enough to answer accurately, and assessment is the highest-stakes thing this audience asks about. Both were switched off before launch. A narrower product was cheaper than a confident wrong answer about a child&rsquo;s learning.
         </p>
+        <p>
+          A vague question gets a question back. &ldquo;Worst performing&rdquo; could mean five different things, so rather than pick one and answer confidently, Cognition names the measures it has and asks which one is meant.
+        </p>
       </Section>
+
+      {/* A real session from the running build, cropped above the answer. Everything below this point names
+          real schools, so it stays out. */}
+      <StagedTwoUp
+        variant="bare"
+        stacked
+        sizes="(max-width: 1024px) 100vw, 1024px"
+        caption="From the running build. Asked for the worst performing school, it asks which measure first and lists the five it can rank by. The answer that followed is cropped away because it names real schools."
+        items={[
+          {
+            src: '/images/casestudy/cognition/clarifying-question.png',
+            alt: 'The question show me the worst performing school in the last term, answered with a clarifying question listing five measures: lesson completion, teacher attendance, pupils present, teacher coverage and school leader present',
+            label: 'A clarifying question before an answer',
+            width: 1560,
+            height: 500,
+          },
+        ]}
+      />
 
       {/* Before and after, from the build itself. The early answer is a real UAT capture with test data; the error state is the design that replaced it. */}
       <StagedTwoUp
@@ -631,6 +718,13 @@ export default function CognitionCaseStudy() {
           ]}
         />
         <p>
+          The brand colours came back as a request for a blue theme, so I measured it before anyone drew it. Every pair below was checked against WCAG 2.1 AA on NewGlobe&rsquo;s blue, #1F3B90. Text held up. Almost everything else built from the brand family did not, and only three of the seven brand colours survived as chart lines, too alike to tell apart.
+        </p>
+        <ContrastAudit />
+        <p>
+          My proposal to the leadership team was one rule: every answer sits on a white card, and the blue only owns the page around it. That fixes the surfaces, charts, tables and logos in a single decision. I also asked for blue to be scoped as a third theme with its own build, rather than estimated as a recolour of dark mode.
+        </p>
+        <p>
           The same weeks produced the smaller fixes: the feedback control itself, and tooltips for people meeting these options for the first time. Starring and renaming a conversation came out of the loop too, designed and not built before I left.
         </p>
       </Section>
@@ -659,6 +753,10 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
+      <Pull cite="Hon. Gentle Emelah, Commissioner for Education, Bayelsa State, quoted by NewGlobe">
+        This is more powerful than the dashboard. I am talking to my education system.
+      </Pull>
+
       <Section index="11" title="What shipped, and what did not">
         <p>
           Cognition was unveiled at the{' '}
@@ -670,8 +768,10 @@ export default function CognitionCaseStudy() {
           >
             Education World Forum
           </a>{' '}
-          in London in May 2026, the largest annual gathering of education ministers in the world, as part of
-          NewGlobe&rsquo;s enterprise AI suite. Their announcement page carries the film of the unveiling.
+          in London in May 2026, the largest annual gathering of education ministers in the world. NewGlobe presented
+          it as &ldquo;Education Ministry Superintelligence&rdquo;, one of seven tools in its Enterprise AI for Public
+          Education suite, and ministers queried live systems rather than watching a concept video. Their
+          announcement page carries the film of the unveiling.
         </p>
         <p>
           At the point it was shown, the interface, the streaming, the sessions and the design system were real and
@@ -702,8 +802,10 @@ export default function CognitionCaseStudy() {
 
       <div className="mx-auto w-full max-w-[820px] px-6 pb-8">
         <p className="border-t border-gray-200 pt-8 text-base leading-relaxed text-gray-600">
-          Every figure in these screens is synthetic, and the screens are the design files rather than a running
-          build. The partner data behind them is not mine to publish.
+          Most screens are the design files, running on synthetic figures. Three are captures from the build: the
+          two opening screens and the clarifying question, cropped so no school or person is named. The partner
+          data behind them is not mine to publish. NewGlobe&rsquo;s names and the Commissioner&rsquo;s words are
+          quoted from their announcement.
         </p>
       </div>
 
