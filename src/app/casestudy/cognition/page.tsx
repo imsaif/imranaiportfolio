@@ -5,7 +5,26 @@ import { DeviceStrip, FileWindow, StagedEmbed, StagedTwoUp } from './visuals';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 
+import Image from 'next/image';
+
 import StoryVideo from './StoryVideo';
+
+const WELCOME = [
+  {
+    tag: 'Before',
+    when: 'January 2026',
+    src: '/images/casestudy/cognition/welcome-jan-2026-crop.png',
+    alt: 'January 2026: Welcome to Cognition, a paragraph about the product, and four sample prompts naming KwaraLEARN, JigawaUNITE and BayelsaPRIME',
+    note: 'Explains itself in a paragraph. The prompts read like database queries.',
+  },
+  {
+    tag: 'After',
+    when: 'May 2026',
+    src: '/images/casestudy/cognition/welcome-may-2026-crop.png',
+    alt: 'May 2026: Hello, Tosin. Ask anything about your programmes, and three suggested questions about Jigawa',
+    note: 'Greets the education leader by name and asks about their own programme.',
+  },
+];
 
 const AUDIT: { what: string; ratio: string; pass: boolean }[] = [
   { what: 'White text on the blue', ratio: '10.06:1', pass: true },
@@ -320,31 +339,28 @@ export default function CognitionCaseStudy() {
         questions.
       </Pull>
 
-      {/* The opening screen four months apart, both from the build. January explains the product and offers
-          prompts written like database queries; May greets the official and asks about their own programme. */}
-      <StagedTwoUp
-        variant="bare"
-        size="full"
-        caption="Four months apart. January explained itself in a paragraph and offered prompts that read like database queries. May greets the official by name and asks about their own programme."
-        items={[
-          {
-            src: '/images/casestudy/cognition/welcome-jan-2026.png',
-            alt: 'January 2026: Welcome to Cognition, a paragraph about the product, and four sample prompts naming KwaraLEARN, JigawaUNITE and BayelsaPRIME',
-            label: 'January 2026',
-            tag: 'Before',
-            width: 1326,
-            height: 752,
-          },
-          {
-            src: '/images/casestudy/cognition/welcome-may-2026.png',
-            alt: 'May 2026: Hello, Tosin. Ask anything about your programmes, three suggested questions about Jigawa, and a Lite and Pro switch in the composer',
-            label: 'May 2026',
-            tag: 'After',
-            width: 1570,
-            height: 752,
-          },
-        ]}
-      />
+      {/* The opening screen four months apart, cropped to the same area at the same scale so the
+          words can be read side by side. */}
+      <figure className="mx-auto !my-14 grid w-full max-w-[1100px] gap-10 px-6 md:grid-cols-2 md:gap-8">
+        {WELCOME.map(w => (
+          <div key={w.when}>
+            <p className="!mb-3 text-sm text-gray-600">
+              <span className="font-medium text-gray-900">{w.tag}</span> &middot; {w.when}
+            </p>
+            <div className="overflow-hidden rounded-xl border border-gray-200 shadow-sm">
+              <Image
+                src={w.src}
+                alt={w.alt}
+                width={900}
+                height={562}
+                sizes="(max-width: 768px) 100vw, 520px"
+                className="h-auto w-full"
+              />
+            </div>
+            <p className="!mb-0 mt-3 text-[16px] leading-[1.5] text-gray-700">{w.note}</p>
+          </div>
+        ))}
+      </figure>
 
       {/* ---------- 05 ---------- */}
       <Section index="04" title="When it does not know">
