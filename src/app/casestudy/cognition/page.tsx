@@ -273,7 +273,7 @@ export default function CognitionCaseStudy() {
           },
           {
             src: '/images/casestudy/cognition/welcome-may-2026.png',
-            alt: 'May 2026: Hello, John. Ask anything about your programmes, three suggested questions about Jigawa, and a Lite and Pro switch in the composer',
+            alt: 'May 2026: Hello, Tosin. Ask anything about your programmes, three suggested questions about Jigawa, and a Lite and Pro switch in the composer',
             label: 'May 2026',
             tag: 'After',
             width: 1570,
@@ -452,8 +452,29 @@ export default function CognitionCaseStudy() {
           },
         ]}
       />
+      <Pull cite="Hon. Gentle Emelah, Commissioner for Education, Bayelsa State, quoted by NewGlobe">
+        This is more powerful than the dashboard. I am talking to my education system.
+      </Pull>
+
+      <Section index="05" title="Unveiled in London">
+        <p>
+          Cognition was unveiled at the{' '}
+          <a
+            href="https://newglobe.education/enterprise-ai.html#unveiling"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-b border-gray-400 text-gray-900 transition-colors hover:border-gray-900"
+          >
+            Education World Forum
+          </a>{' '}
+          in London in May 2026. NewGlobe presented it as &ldquo;Education Ministry Superintelligence&rdquo;, one of seven
+          tools in its Enterprise AI suite, and ministers queried live systems.
+        </p>
+        <NewGlobeClips />
+      </Section>
+
       {/* ---------- 06 ---------- */}
-      <Section index="05" title="What a good answer looks like">
+      <Section index="06" title="What a good answer looks like">
         <p>
           Answers read as prose: a chart for a trend, a table where the content is a table, and a sentence saying what it means. No chat bubbles or AI decoration. The model was a well-set annual report, a document this audience already trusts.
         </p>
@@ -471,7 +492,7 @@ export default function CognitionCaseStudy() {
           the table. The rest between two running demos is worth having. */}
 
       {/* ---------- 06 ---------- */}
-      <Section index="06" title="The decision: two modes, not three">
+      <Section index="07" title="The decision: two modes, not three">
         <p>
           The solution architect proposed three effort levels: low, medium and high. Accurate, but an official has no way to judge how hard a model is working.
         </p>
@@ -591,7 +612,7 @@ export default function CognitionCaseStudy() {
       />
 
       {/* ---------- 08 ---------- */}
-      <Section index="07" title="Getting it used">
+      <Section index="08" title="Getting it used">
         <p>
           Officials work from Android tablets, where an app is an icon on the home screen. So Cognition installs as a web app, on the same shell as NewGlobe&rsquo;s Spotlight dashboard.
         </p>
@@ -663,7 +684,7 @@ export default function CognitionCaseStudy() {
       />
 
       {/* ---------- 08 ---------- */}
-      <Section index="08" title="Where the research ran out">
+      <Section index="09" title="Where the research ran out">
         <p>
           The research said these officials would not meet a blank chat box halfway, so I proposed leading with example questions. That held.
         </p>
@@ -703,7 +724,7 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
-      <Section index="09" title="Building it with engineering">
+      <Section index="10" title="Building it with engineering">
         <p>
           A front-end engineer built it, with the engineering leads and the solution architect. I sat in the engineering stand-up every day, reviewed each day&rsquo;s build, and filed what I found as tickets.
         </p>
@@ -719,7 +740,7 @@ export default function CognitionCaseStudy() {
       </Section>
 
       {/* ---------- 10 ---------- */}
-      <Section index="10" title="How accurate it had to be">
+      <Section index="11" title="How accurate it had to be">
         <p>
           The floor was 80% accuracy against Spotlight, the dashboard this audience treats as the record, with 85% as the aim.
         </p>
@@ -784,26 +805,6 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
-      <Pull cite="Hon. Gentle Emelah, Commissioner for Education, Bayelsa State, quoted by NewGlobe">
-        This is more powerful than the dashboard. I am talking to my education system.
-      </Pull>
-
-      <Section index="11" title="Unveiled in London">
-        <p>
-          Cognition was unveiled at the{' '}
-          <a
-            href="https://newglobe.education/enterprise-ai.html#unveiling"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border-b border-gray-400 text-gray-900 transition-colors hover:border-gray-900"
-          >
-            Education World Forum
-          </a>{' '}
-          in London in May 2026. NewGlobe presented it as &ldquo;Education Ministry Superintelligence&rdquo;, one of seven
-          tools in its Enterprise AI suite, and ministers queried live systems.
-        </p>
-        <NewGlobeClips />
-      </Section>
 
       <div className="mx-auto w-full max-w-[820px] px-6 pb-8">
         <p className="border-t border-gray-200 pt-8 text-base leading-relaxed text-gray-600">
