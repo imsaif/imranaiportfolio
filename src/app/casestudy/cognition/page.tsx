@@ -745,7 +745,7 @@ export default function CognitionCaseStudy() {
         </p>
         <p>
           The handover was tokens. Colour, type and spacing lived in Figma with a component library on top, and I built a
-          Figma Make prototype from the same tokens so engineers could click through it instead of measuring screens.
+          working prototype in code with Figma Make, on the same tokens, so engineers could use and inspect it.
           The front end used those tokens directly.
         </p>
       </Section>
