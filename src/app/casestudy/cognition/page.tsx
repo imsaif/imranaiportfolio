@@ -427,6 +427,27 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
+      <Pull cite="Hon. Gentle Emelah, Commissioner for Education, Bayelsa State, quoted by NewGlobe">
+        This is more powerful than the dashboard. I am talking to my education system.
+      </Pull>
+
+      <Section index="05" title="Unveiled in London">
+        <p>
+          Cognition was unveiled at the{' '}
+          <a
+            href="https://newglobe.education/enterprise-ai.html#unveiling"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-b border-gray-400 text-gray-900 transition-colors hover:border-gray-900"
+          >
+            Education World Forum
+          </a>{' '}
+          in London in May 2026. NewGlobe presented it as &ldquo;Education Ministry Superintelligence&rdquo;, one of
+          seven tools in its Enterprise AI suite, and ministers queried live systems.
+        </p>
+        <NewGlobeClips />
+      </Section>
+
       {/* The whole design file, as a window the page scrolls through. Sits mid-page as a break between the
           failure work in 05 and the language work in 06. */}
       <FileWindow
@@ -520,26 +541,6 @@ export default function CognitionCaseStudy() {
           },
         ]}
       />
-      <Pull cite="Hon. Gentle Emelah, Commissioner for Education, Bayelsa State, quoted by NewGlobe">
-        This is more powerful than the dashboard. I am talking to my education system.
-      </Pull>
-
-      <Section index="05" title="Unveiled in London">
-        <p>
-          Cognition was unveiled at the{' '}
-          <a
-            href="https://newglobe.education/enterprise-ai.html#unveiling"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border-b border-gray-400 text-gray-900 transition-colors hover:border-gray-900"
-          >
-            Education World Forum
-          </a>{' '}
-          in London in May 2026. NewGlobe presented it as &ldquo;Education Ministry Superintelligence&rdquo;, one of
-          seven tools in its Enterprise AI suite, and ministers queried live systems.
-        </p>
-        <NewGlobeClips />
-      </Section>
 
       {/* ---------- 06 ---------- */}
       <Section index="06" title="What a good answer looks like">
