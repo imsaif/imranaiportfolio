@@ -375,7 +375,7 @@ export default function CognitionCaseStudy() {
       {/* ---------- 06 ---------- */}
       <Section index="07" title="The second decision: two modes, not three">
         <p>
-          The solution architect&rsquo;s model was three modes: fast, medium and deep. It described the system accurately and told an official nothing, because they have no way to judge how hard a model is working.
+          The solution architect&rsquo;s model was three effort levels: low, medium and high. It described the system accurately and told an official nothing, because they have no way to judge how hard a model is working.
         </p>
         <p>
           I argued for two, named for the question rather than the machine, and sat down with the product director and the solution architect until we agreed. The difference is whether the answer is checked before anyone sees it. Lite returns what it generates, which suits the arithmetic most officials ask for. Pro takes a further pass to verify it first. We designed against 30 seconds for Lite and 60 to 90 for Pro. Lite is for a question you can sanity-check yourself; Pro is for one you intend to act on.
