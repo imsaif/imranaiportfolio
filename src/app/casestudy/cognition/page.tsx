@@ -103,6 +103,54 @@ function NewGlobeClips() {
   );
 }
 
+/** What sits behind the chat box, set against a general AI chat. Navy panel in the aiux case study's style. */
+const VERSUS: [string, string, string][] = [
+  ['Answers from', 'Its training and the web', 'The programme\u2019s own data only'],
+  ['Checked against', 'Nothing', 'The official record, with an 80% floor'],
+  ['Who sees what', 'Whatever you paste in', 'Only your programme; history is private'],
+  ['A vague question', 'It guesses', 'It asks which measure you mean'],
+  ['When it is wrong', 'It looks like any other answer', 'The mode is on every answer, and it can be marked'],
+  ['Words it uses', 'Its own', 'Your programme\u2019s terms'],
+];
+
+function ChatVersus() {
+  return (
+    <figure className="!mb-12 !mt-10 -mx-3 !max-w-none sm:mx-0 md:!mb-16 md:!mt-12">
+      <div
+        className="overflow-hidden rounded-xl border border-slate-700 bg-[#162036] p-6 text-white sm:p-10 [&_p]:!mb-0"
+        style={{ colorScheme: 'only light' }}
+      >
+        <div className="hidden grid-cols-[0.8fr_1fr_1fr] gap-6 pb-4 text-lg md:grid">
+          <span />
+          <span className="text-slate-300">A general AI chat</span>
+          <span className="font-bold">Cognition</span>
+        </div>
+        <dl>
+          {VERSUS.map(([row, chat, cog]) => (
+            <div
+              key={row}
+              className="grid gap-1 border-t border-slate-600 py-4 md:grid-cols-[0.8fr_1fr_1fr] md:gap-6 md:py-5"
+            >
+              <dt className="text-base text-slate-300 md:text-lg">{row}</dt>
+              <dd className="text-[17px] leading-snug text-slate-300 md:text-[19px]">
+                <span className="text-slate-400 md:hidden">General chat: </span>
+                {chat}
+              </dd>
+              <dd className="text-[17px] font-bold leading-snug md:text-[19px]">
+                <span className="font-normal text-slate-400 md:hidden">Cognition: </span>
+                {cog}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <figcaption className="mx-3 mt-4 text-base leading-relaxed text-gray-600 sm:mx-0">
+        The same chat box, held to different rules. Each row is covered later in this case study.
+      </figcaption>
+    </figure>
+  );
+}
+
 const META: { label: string; value: string }[] = [
   { label: 'Role', value: 'Design lead' },
   { label: 'Scope', value: 'Research, product design, design system' },
@@ -248,6 +296,7 @@ export default function CognitionCaseStudy() {
         <p>
           What won was a chat at a URL, behind a login on NewGlobe&rsquo;s own domain. That settled the ownership and surveillance questions the other three could not.
         </p>
+        <ChatVersus />
         <p>
           The login also carries the access rules. Nobody can reach another programme&rsquo;s data however they phrase it, and chat history is private to each person.
         </p>
