@@ -346,6 +346,17 @@ export default function CognitionCaseStudy() {
         <p>
           Every answer carries the mode that produced it. Pro shows its working: what was compared, against which baseline, and the step where it checks itself. How much of that to show, and when, took three attempts.
         </p>
+        <p>
+          None of this started from a blank page. Alongside my job I had been recording AI interface patterns in{' '}
+          <a
+            href="/casestudy/aiex"
+            className="border-b border-gray-400 text-text-primary transition-colors hover:border-gray-900"
+          >
+            aiuxdesign.guide
+          </a>
+          , and I brought them into Cognition: how an assistant shows its working, how it declines, how it says what it
+          is unsure of. They gave the team shared names for decisions that are otherwise argued from taste.
+        </p>
         <Steps
           items={[
             {
