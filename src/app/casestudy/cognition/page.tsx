@@ -107,7 +107,7 @@ const META: { label: string; value: string }[] = [
   { label: 'Role', value: 'Design lead' },
   { label: 'Scope', value: 'Research, product design, design system' },
   { label: 'Timeline', value: 'Nov 2025 \u2013 May 2026' },
-  { label: 'Team', value: 'Product director, solution architect, engineers' },
+  { label: 'Team', value: 'Product director, solution architect, engineering leads' },
 ];
 
 /**
@@ -147,7 +147,8 @@ export default function CognitionCaseStudy() {
             Education World Forum
           </a>{' '}
           in London in May 2026, in front of some 150 ministers of education from more than 100 nations. I led the design from problem
-          framing to the shipped interface.
+          framing to the shipped interface, working with NewGlobe&rsquo;s product director, solution architect and
+          engineering leads.
         </p>
 
       </header>
