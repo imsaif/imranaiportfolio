@@ -26,9 +26,15 @@ function ContrastAudit() {
         <caption className="sr-only">Contrast on NewGlobe blue, #1F3B90, against WCAG 2.1 AA</caption>
         <thead>
           <tr className="border-b border-gray-200 bg-gray-50 text-sm text-gray-600">
-            <th scope="col" className="px-4 py-3 font-medium">On #1F3B90</th>
-            <th scope="col" className="px-4 py-3 font-medium">Contrast</th>
-            <th scope="col" className="px-4 py-3 font-medium">AA</th>
+            <th scope="col" className="px-4 py-3 font-medium">
+              On #1F3B90
+            </th>
+            <th scope="col" className="px-4 py-3 font-medium">
+              Contrast
+            </th>
+            <th scope="col" className="px-4 py-3 font-medium">
+              AA
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -64,7 +70,8 @@ const CLIPS: { src: string; who: string; role: string; quote: string }[] = [
     src: 'ng-commissioner-emelah',
     who: 'HCE Gentle Emelah',
     role: 'Commissioner of Education, Bayelsa State',
-    quote: 'I interact with Cognition, and Cognition gives me what I need in a split second. For me, it\u2019s a great leap educationally.',
+    quote:
+      'I interact with Cognition, and Cognition gives me what I need in a split second. For me, it\u2019s a great leap educationally.',
   },
   {
     src: 'ng-haruna-musa',
@@ -91,7 +98,9 @@ function NewGlobeClips() {
             >
               <source src={`/videos/casestudy/cognition/${src}.mp4`} type="video/mp4" />
             </video>
-            <p className="!mb-0 mt-4 text-[17px] font-medium leading-[1.45] tracking-[-0.01em] text-text-primary">&ldquo;{quote}&rdquo;</p>
+            <p className="!mb-0 mt-4 text-[17px] font-medium leading-[1.45] tracking-[-0.01em] text-text-primary">
+              &ldquo;{quote}&rdquo;
+            </p>
             <p className="!mb-0 mt-2 text-[15px] leading-[1.45] text-gray-600">
               <span className="font-medium text-text-primary">{who}</span>, {role}
             </p>
@@ -177,11 +186,9 @@ export default function CognitionCaseStudy() {
           A quiet interface for asking hard questions.
         </h1>
         <p className="mt-6 text-[20px] leading-[1.6] tracking-[-0.01em] text-text-secondary md:text-[22px]">
-          Conversational AI for government education leaders: the people who run a state&rsquo;s schools and answer
-          to ministers for them. It looks like a
-          chat. The difference is underneath: it answers only from the programme&rsquo;s own data, is held to the official
-          record, and never shows one state another state&rsquo;s numbers. It is
-          live in Bayelsa and Jigawa States, Nigeria.{' '}
+          Conversational AI for government education leaders, the people who run a state&rsquo;s schools. It looks like
+          a chat, but it answers only from the programme&rsquo;s own data and never shows one state another&rsquo;s
+          numbers. Live in Bayelsa and Jigawa States, Nigeria, and unveiled by{' '}
           <a
             href="https://newglobe.education/enterprise-ai.html"
             target="_blank"
@@ -190,7 +197,7 @@ export default function CognitionCaseStudy() {
           >
             NewGlobe
           </a>{' '}
-          unveiled it at the{' '}
+          at the{' '}
           <a
             href="https://www.theewf.org/"
             target="_blank"
@@ -199,8 +206,7 @@ export default function CognitionCaseStudy() {
           >
             Education World Forum
           </a>{' '}
-          in London in May 2026, to some 150 ministers of education. I led the design, working with NewGlobe&rsquo;s
-          product director, solution architect and engineering leads.
+          in London, May 2026. I was design lead, working with NewGlobe&rsquo;s product and engineering leads.
         </p>
         <StoryVideo />
       </header>
@@ -234,10 +240,12 @@ export default function CognitionCaseStudy() {
       {/* ---------- 01 ---------- */}
       <Section index="01" title="Data, not answers">
         <p>
-          NewGlobe captured data daily across every school, and its dashboards were real and used. But a dashboard leaves the work to you: pick the filters, compare two views, work out what moved.
+          NewGlobe captured data daily across every school, and its dashboards were real and used. But a dashboard
+          leaves the work to you: pick the filters, compare two views, work out what moved.
         </p>
         <p>
-          These officials had a question, a meeting in an hour and a phone in hand. They needed a sentence they could say out loud.
+          These officials had a question, a meeting in an hour and a phone in hand. They needed a sentence they could
+          say out loud.
         </p>
       </Section>
 
@@ -248,10 +256,12 @@ export default function CognitionCaseStudy() {
       {/* ---------- 02 ---------- */}
       <Section index="02" title="Three readers, one accountability">
         <p>
-          Every decision traced back to who held the phone: senior people whose expertise is education policy. None are analysts, and none have time to learn a tool.
+          Every decision traced back to who held the phone: senior people whose expertise is education policy. None are
+          analysts, and none have time to learn a tool.
         </p>
         <p>
-          NewGlobe already had persona research on this audience. I ran further interviews on top of it, and the three groups below came out of that.
+          NewGlobe already had persona research on this audience. I ran further interviews on top of it, and the three
+          groups below came out of that.
         </p>
       </Section>
 
@@ -277,9 +287,7 @@ export default function CognitionCaseStudy() {
 
       {/* ---------- 03 ---------- */}
       <Section index="03" title="What we tried before a conversation">
-        <p>
-          Three other shapes came before a conversation.
-        </p>
+        <p>Three other shapes came before a conversation.</p>
         <Steps
           items={[
             {
@@ -297,11 +305,13 @@ export default function CognitionCaseStudy() {
           ]}
         />
         <p>
-          What won was a chat at a URL, behind a login on NewGlobe&rsquo;s own domain. That settled the ownership and surveillance questions the other three could not.
+          What won was a chat at a URL, behind a login on NewGlobe&rsquo;s own domain. That settled the ownership and
+          surveillance questions the other three could not.
         </p>
         <ChatVersus />
         <p>
-          The login also carries the access rules. Nobody can reach another programme&rsquo;s data however they phrase it, and chat history is private to each person.
+          The login also carries the access rules. Nobody can reach another programme&rsquo;s data however they phrase
+          it, and chat history is private to each person.
         </p>
       </Section>
 
@@ -339,7 +349,9 @@ export default function CognitionCaseStudy() {
       {/* ---------- 05 ---------- */}
       <Section index="04" title="When it does not know">
         <p>
-          Cognition answers from authorised programme data only. It does not search the internet or guess, and it declines anything outside that scope in one plain line. The harder case is a fair question it cannot answer well, because that is the answer an official repeats to a minister.
+          Cognition answers from authorised programme data only. It does not search the internet or guess, and it
+          declines anything outside that scope in one plain line. The harder case is a fair question it cannot answer
+          well, because that is the answer an official repeats to a minister.
         </p>
         <Steps
           items={[
@@ -362,10 +374,13 @@ export default function CognitionCaseStudy() {
           ]}
         />
         <p>
-          Assessment and teacher observation data were switched off before launch. They were not ready to answer accurately, and assessment is what this audience asks about most. A narrower product beat a confident wrong answer about a child&rsquo;s learning.
+          Assessment and teacher observation data were switched off before launch. They were not ready to answer
+          accurately, and assessment is what this audience asks about most. A narrower product beat a confident wrong
+          answer about a child&rsquo;s learning.
         </p>
         <p>
-          A vague question gets a question back. &ldquo;Worst performing&rdquo; can mean five things, so Cognition lists the measures and asks which one.
+          A vague question gets a question back. &ldquo;Worst performing&rdquo; can mean five things, so Cognition lists
+          the measures and asks which one.
         </p>
       </Section>
 
@@ -429,79 +444,78 @@ export default function CognitionCaseStudy() {
         groups={[
           {
             frame: 'none',
-            caption:
-              "Installed from the browser, on the home screen, and the sidebar as a drawer below tablet width.",
+            caption: 'Installed from the browser, on the home screen, and the sidebar as a drawer below tablet width.',
             items: [
-          {
-            src: '/images/casestudy/cognition/tablet-install-prompt.png',
-            alt: 'Cognition on a tablet in portrait, with an Install Cognition prompt above the composer',
-            label: 'Install prompt',
-            width: 1200,
-            height: 1848,
-          },
-          {
-            src: '/images/casestudy/cognition/tablet-installed.png',
-            alt: 'A tablet home screen with Cognition installed alongside the built-in apps',
-            label: 'Installed',
-            width: 1200,
-            height: 1848,
-          },
-          {
-            src: '/images/casestudy/cognition/tablet-drawer.png',
-            alt: 'The sidebar opened as a full-height drawer with new chat, history, theme and logout',
-            label: 'Sidebar as a drawer',
-            width: 1200,
-            height: 1848,
-          },
+              {
+                src: '/images/casestudy/cognition/tablet-install-prompt.png',
+                alt: 'Cognition on a tablet in portrait, with an Install Cognition prompt above the composer',
+                label: 'Install prompt',
+                width: 1200,
+                height: 1848,
+              },
+              {
+                src: '/images/casestudy/cognition/tablet-installed.png',
+                alt: 'A tablet home screen with Cognition installed alongside the built-in apps',
+                label: 'Installed',
+                width: 1200,
+                height: 1848,
+              },
+              {
+                src: '/images/casestudy/cognition/tablet-drawer.png',
+                alt: 'The sidebar opened as a full-height drawer with new chat, history, theme and logout',
+                label: 'Sidebar as a drawer',
+                width: 1200,
+                height: 1848,
+              },
             ],
           },
           {
             frame: 'device',
             caption:
-              "Every screen was drawn from a 360-pixel budget Android phone up to an iPad. On iPad the install hint reads Share, then Add to Home Screen, because iOS has no install button.",
+              'Every screen was drawn from a 360-pixel budget Android phone up to an iPad. On iPad the install hint reads Share, then Add to Home Screen, because iOS has no install button.',
             items: [
-          {
-            src: '/images/casestudy/cognition/screen-360.png',
-            alt: 'The opening screen at 360 by 800, a budget Android phone',
-            label: '360 × 800 budget Android',
-            width: 360,
-            height: 800,
-          },
-          {
-            src: '/images/casestudy/cognition/screen-600.png',
-            alt: 'The opening screen at 600 by 960, a small Android tablet',
-            label: '600 × 960 Android tablet',
-            width: 600,
-            height: 960,
-          },
-          {
-            src: '/images/casestudy/cognition/screen-820.png',
-            alt: 'The opening screen at 820 by 1180, an iPad, with an install hint above the composer',
-            label: '820 × 1180 iPad',
-            width: 820,
-            height: 1180,
-          },
+              {
+                src: '/images/casestudy/cognition/screen-360.png',
+                alt: 'The opening screen at 360 by 800, a budget Android phone',
+                label: '360 × 800 budget Android',
+                width: 360,
+                height: 800,
+              },
+              {
+                src: '/images/casestudy/cognition/screen-600.png',
+                alt: 'The opening screen at 600 by 960, a small Android tablet',
+                label: '600 × 960 Android tablet',
+                width: 600,
+                height: 960,
+              },
+              {
+                src: '/images/casestudy/cognition/screen-820.png',
+                alt: 'The opening screen at 820 by 1180, an iPad, with an install hint above the composer',
+                label: '820 × 1180 iPad',
+                width: 820,
+                height: 1180,
+              },
             ],
           },
           {
             frame: 'device',
             caption:
-              "With the keyboard up, the suggestions and the composer stay visible. On a tablet, the install prompt sits above the composer.",
+              'With the keyboard up, the suggestions and the composer stay visible. On a tablet, the install prompt sits above the composer.',
             items: [
-          {
-            src: '/images/casestudy/cognition/phone-typing.png',
-            alt: 'The opening screen on a phone with the keyboard open and a question typed into the composer',
-            label: 'Phone, typing',
-            width: 366,
-            height: 813,
-          },
-          {
-            src: '/images/casestudy/cognition/tablet-install.png',
-            alt: 'The opening screen on a tablet with an Install Cognition prompt above the composer',
-            label: 'Tablet, install prompt',
-            width: 519,
-            height: 831,
-          },
+              {
+                src: '/images/casestudy/cognition/phone-typing.png',
+                alt: 'The opening screen on a phone with the keyboard open and a question typed into the composer',
+                label: 'Phone, typing',
+                width: 366,
+                height: 813,
+              },
+              {
+                src: '/images/casestudy/cognition/tablet-install.png',
+                alt: 'The opening screen on a tablet with an Install Cognition prompt above the composer',
+                label: 'Tablet, install prompt',
+                width: 519,
+                height: 831,
+              },
             ],
           },
         ]}
@@ -521,8 +535,8 @@ export default function CognitionCaseStudy() {
           >
             Education World Forum
           </a>{' '}
-          in London in May 2026. NewGlobe presented it as &ldquo;Education Ministry Superintelligence&rdquo;, one of seven
-          tools in its Enterprise AI suite, and ministers queried live systems.
+          in London in May 2026. NewGlobe presented it as &ldquo;Education Ministry Superintelligence&rdquo;, one of
+          seven tools in its Enterprise AI suite, and ministers queried live systems.
         </p>
         <NewGlobeClips />
       </Section>
@@ -530,13 +544,16 @@ export default function CognitionCaseStudy() {
       {/* ---------- 06 ---------- */}
       <Section index="06" title="What a good answer looks like">
         <p>
-          Answers read as prose: a chart for a trend, a table where the content is a table, and a sentence saying what it means. No chat bubbles or AI decoration. The model was a well-set annual report, a document this audience already trusts.
+          Answers read as prose: a chart for a trend, a table where the content is a table, and a sentence saying what
+          it means. No chat bubbles or AI decoration. The model was a well-set annual report, a document this audience
+          already trusts.
         </p>
         <p>
           I wrote the voice guidelines: what it calls things, how much it hedges, how it declines and how long it runs.
         </p>
         <p>
-          Terms differ by programme: streams and arms, pupils and students, head teacher and school leader. Cognition maps what you type to one term for the data, then answers in your programme&rsquo;s words.
+          Terms differ by programme: streams and arms, pupils and students, head teacher and school leader. Cognition
+          maps what you type to one term for the data, then answers in your programme&rsquo;s words.
         </p>
       </Section>
 
@@ -548,16 +565,18 @@ export default function CognitionCaseStudy() {
       {/* ---------- 06 ---------- */}
       <Section index="07" title="The decision: two modes, not three">
         <p>
-          The solution architect proposed three effort levels: low, medium and high. Accurate, but an official has no way to judge how hard a model is working.
+          The solution architect proposed three effort levels: low, medium and high. Accurate, but an official has no
+          way to judge how hard a model is working.
         </p>
         <p>
-          I proposed two modes named for the question, and worked it through with the product director and the solution architect. Lite answers fast, for a number you can check yourself. Pro checks its own work first, for a decision you plan to act on. We designed for 30 seconds in Lite and 60 to 90 in Pro.
+          I proposed two modes named for the question, and worked it through with the product director and the solution
+          architect. Lite answers fast, for a number you can check yourself. Pro checks its own work first, for a
+          decision you plan to act on. We designed for 30 seconds in Lite and 60 to 90 in Pro.
         </p>
+        <p>Every answer shows the mode that produced it. We tracked the switch, and Lite was what people used.</p>
         <p>
-          Every answer shows the mode that produced it. We tracked the switch, and Lite was what people used.
-        </p>
-        <p>
-          Pro shows its working: what it compared, and the step where it checks itself. How much to show took three attempts.
+          Pro shows its working: what it compared, and the step where it checks itself. How much to show took three
+          attempts.
         </p>
         <p>
           I brought in the patterns I had been recording in{' '}
@@ -679,19 +698,22 @@ export default function CognitionCaseStudy() {
       {/* ---------- 08 ---------- */}
       <Section index="08" title="Getting it used">
         <p>
-          Officials work from Android tablets, where an app is an icon on the home screen. So Cognition installs as a web app, on the same shell as NewGlobe&rsquo;s Spotlight dashboard.
+          Officials work from Android tablets, where an app is an icon on the home screen. So Cognition installs as a
+          web app, on the same shell as NewGlobe&rsquo;s Spotlight dashboard.
         </p>
         <p>
-          The design work was around that shell: 15 icon sizes, splash screens held to a 3-second cold start, layouts from 360 pixels to tablet, and a sidebar that becomes a drawer. It still needs a connection.
+          The design work was around that shell: 15 icon sizes, splash screens held to a 3-second cold start, layouts
+          from 360 pixels to tablet, and a sidebar that becomes a drawer. It still needs a connection.
         </p>
         <p>
-          Voice lands in the composer as editable text instead of sending. Speech recognition handles these accents poorly, and a misheard question gets a confident answer about the wrong district.
+          Voice lands in the composer as editable text instead of sending. Speech recognition handles these accents
+          poorly, and a misheard question gets a confident answer about the wrong district.
         </p>
         <p>
-          We skipped an in-product tour. Marketing ran live online training instead, from material I made, and the narrow scope meant one session covered it.
+          We skipped an in-product tour. Marketing ran live online training instead, from material I made, and the
+          narrow scope meant one session covered it.
         </p>
       </Section>
-
 
       {/* Three versions of the home-screen icon from the design file. */}
       <StagedTwoUp
@@ -751,10 +773,12 @@ export default function CognitionCaseStudy() {
       {/* ---------- 08 ---------- */}
       <Section index="09" title="Where the research ran out">
         <p>
-          The research said these officials would not meet a blank chat box halfway, so I proposed leading with example questions. That held.
+          The research said these officials would not meet a blank chat box halfway, so I proposed leading with example
+          questions. That held.
         </p>
         <p>
-          What it missed was ordinary. Logout sat behind a click, and in testing nobody found it. It is always visible now.
+          What it missed was ordinary. Logout sat behind a click, and in testing nobody found it. It is always visible
+          now.
         </p>
         <p>
           The sun-and-moon theme icon meant nothing to them either, so it now says Light and Dark under the word Theme.
@@ -791,36 +815,42 @@ export default function CognitionCaseStudy() {
 
       <Section index="10" title="Building it with engineering">
         <p>
-          A front-end engineer built it, with the engineering leads and the solution architect. I sat in the engineering stand-up every day, reviewed each day&rsquo;s build, and filed what I found as tickets.
+          A front-end engineer built it, with the engineering leads and the solution architect. I sat in the engineering
+          stand-up every day, reviewed each day&rsquo;s build, and filed what I found as tickets.
         </p>
         <p>
-          I sat in the engineering stand-up every day and reviewed each day&rsquo;s build. What I
-          found went in as tickets, not chat messages, so nothing depended on someone remembering a conversation.
+          I sat in the engineering stand-up every day and reviewed each day&rsquo;s build. What I found went in as
+          tickets, not chat messages, so nothing depended on someone remembering a conversation.
         </p>
         <p>
-          The handover was tokens. Colour, type and spacing lived in Figma with a component library on top, and I built a
-          working prototype in code with Figma Make, on the same tokens, so engineers could use and inspect it.
-          The front end used those tokens directly.
+          The handover was tokens. Colour, type and spacing lived in Figma with a component library on top, and I built
+          a working prototype in code with Figma Make, on the same tokens, so engineers could use and inspect it. The
+          front end used those tokens directly.
         </p>
       </Section>
 
       {/* ---------- 10 ---------- */}
       <Section index="11" title="How accurate it had to be">
         <p>
-          The floor was 80% accuracy against Spotlight, the dashboard this audience treats as the record, with 85% as the aim.
+          The floor was 80% accuracy against Spotlight, the dashboard this audience treats as the record, with 85% as
+          the aim.
         </p>
         <p>
-          About 25 people inside NewGlobe tested the first release: 10 from the executive and commercial side asking real questions, and 15 from technology checking answers against Spotlight. Officials followed in a staged rollout, about 20 per programme.
+          About 25 people inside NewGlobe tested the first release: 10 from the executive and commercial side asking
+          real questions, and 15 from technology checking answers against Spotlight. Officials followed in a staged
+          rollout, about 20 per programme.
         </p>
         <p>
-          AI can get things wrong. At 80%, up to one answer in five could still be off, and an education leader about to repeat it to a minister needed to know when to double-check. Every answer shows its mode and can be marked useful or not. Without that control, wrong answers arrive as screenshots in chat, missing the question, mode and session behind them.
+          AI can get things wrong. At 80%, up to one answer in five could still be off, and an education leader about to
+          repeat it to a minister needed to know when to double-check. Every answer shows its mode and can be marked
+          useful or not. Without that control, wrong answers arrive as screenshots in chat, missing the question, mode
+          and session behind them.
         </p>
         <p>
-          The same 25 were the usability test. We met weekly, what they hit became tickets, and fixes went into the next build.
+          The same 25 were the usability test. We met weekly, what they hit became tickets, and fixes went into the next
+          build.
         </p>
-        <p>
-          Three of the larger changes:
-        </p>
+        <p>Three of the larger changes:</p>
         <Steps
           items={[
             {
@@ -838,11 +868,14 @@ export default function CognitionCaseStudy() {
           ]}
         />
         <p>
-          When a blue brand theme was requested, I measured it first against WCAG 2.1 AA on NewGlobe&rsquo;s blue, #1F3B90. Text passed. Most of the rest failed, and only three of the seven brand colours worked as chart lines.
+          When a blue brand theme was requested, I measured it first against WCAG 2.1 AA on NewGlobe&rsquo;s blue,
+          #1F3B90. Text passed. Most of the rest failed, and only three of the seven brand colours worked as chart
+          lines.
         </p>
         <ContrastAudit />
         <p>
-          I proposed white answer cards on a blue page, as a separate theme. The team dropped blue instead. White stayed the primary theme.
+          I proposed white answer cards on a blue page, as a separate theme. The team dropped blue instead. White stayed
+          the primary theme.
         </p>
       </Section>
 
@@ -870,10 +903,10 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
-
       <div className="mx-auto w-full max-w-[820px] px-6 pb-8">
         <p className="border-t border-gray-200 pt-8 text-base leading-relaxed text-gray-600">
-          Most screens are design files running on synthetic figures. Three are build captures, cropped so no school or person is named. NewGlobe&rsquo;s names and the Commissioner&rsquo;s words are quoted from NewGlobe.
+          Most screens are design files running on synthetic figures. Three are build captures, cropped so no school or
+          person is named. NewGlobe&rsquo;s names and the Commissioner&rsquo;s words are quoted from NewGlobe.
         </p>
       </div>
 
