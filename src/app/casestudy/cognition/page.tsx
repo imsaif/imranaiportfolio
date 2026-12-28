@@ -225,50 +225,10 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
-      {/* ---------- 04 ---------- */}
-      <Section index="04" title="The decision: a tool that says no">
-        <p>
-          The obvious build was a capable assistant that answers whatever it is asked. Leadership decided on the opposite, and it
-          became the shape of the whole product: Cognition answers about programme data and declines everything else.
-          My part was how it says no: out loud, citing its scope.
-        </p>
-        <p>
-          Refusal is usually treated as a failure state to be minimised. Here it was the feature. An assistant that
-          visibly declines is one an official can put in front of a minister without rehearsing it first.
-        </p>
-        <Steps
-          items={[
-            {
-              label: 'Trust',
-              body: 'Officials learn the edges of the tool in one turn. No invented policy, no opinion on a rival programme, no drift into territory nobody signed off.',
-            },
-            {
-              label: 'Procurement',
-              body: 'A narrowly scoped, predictable system is far easier to put through a government IT review than a general-purpose assistant.',
-            },
-            {
-              label: 'Composure',
-              body: 'It refuses in plain language, with no apology and no hedging. An official reading the reply aloud in a meeting is not embarrassed by it.',
-            },
-          ]}
-        />
-      </Section>
-
-      {/* The refusal, running rather than screenshotted. A still of a decline is the
-          thing a sceptical reader assumes was staged. Narrower than the hero so two
-          desktop frames do not read as the same picture twice. */}
-      <StagedEmbed
-        src="/mockups/cognition/refusal/index.html"
-        title="Cognition declining an out-of-scope question"
-        ratio="1400 / 760"
-        size="wide"
-        caption="Asked who someone is, it says what it is for, declines, and points elsewhere."
-      />
-
       {/* ---------- 05 ---------- */}
-      <Section index="05" title="When it does not know">
+      <Section index="04" title="When it does not know">
         <p>
-          Declining a question it was never for is the easy half. The harder half is a fair question it cannot answer well, because that is the answer an official repeats to a minister.
+          Leadership scoped Cognition to programme data, so it declines anything else in one plain line and points elsewhere. My part was the wording: no apology, no hedging, nothing an official would be embarrassed to read aloud. That is the easy half. The harder half is a fair question it cannot answer well, because that is the answer an official repeats to a minister.
         </p>
         <p>
           Cognition does not search the open internet, speculate or fabricate. Every answer comes from authorised programme data, and where there is none, it says so. Internet access was left out of the release for exactly this reason.
@@ -355,7 +315,7 @@ export default function CognitionCaseStudy() {
       />
 
       {/* ---------- 06 ---------- */}
-      <Section index="06" title="What a good answer looks like">
+      <Section index="05" title="What a good answer looks like">
         <p>
           Answers are set as prose at a comfortable measure: a chart for a trend, a table for genuinely tabular content, and a sentence after either saying what it means. No chat bubbles, gradients or chrome signalling &ldquo;AI&rdquo;. The register borrows from a well-set annual report, the document this audience already trusts.
         </p>
@@ -373,7 +333,7 @@ export default function CognitionCaseStudy() {
           the table. The rest between two running demos is worth having. */}
 
       {/* ---------- 06 ---------- */}
-      <Section index="07" title="The second decision: two modes, not three">
+      <Section index="06" title="The decision: two modes, not three">
         <p>
           The solution architect&rsquo;s model was three effort levels: low, medium and high. It described the system accurately and told an official nothing, because they have no way to judge how hard a model is working.
         </p>
@@ -482,7 +442,7 @@ export default function CognitionCaseStudy() {
       />
 
       {/* ---------- 08 ---------- */}
-      <Section index="08" title="Getting it used">
+      <Section index="07" title="Getting it used">
         <p>
           The officials work from Android tablets, where an app is an icon on the home screen rather than a URL, so Cognition ships as an installable PWA.
         </p>
@@ -641,7 +601,7 @@ export default function CognitionCaseStudy() {
       />
 
       {/* ---------- 08 ---------- */}
-      <Section index="09" title="Where the research ran out">
+      <Section index="08" title="Where the research ran out">
         <p>
           The persona research, and the interviews I ran on top of it, said these officials would not meet a blank chat box halfway. I proposed leading with example questions, and the team agreed. That call held.
         </p>
@@ -685,7 +645,7 @@ export default function CognitionCaseStudy() {
       />
 
       {/* ---------- 10 ---------- */}
-      <Section index="10" title="How accurate it had to be">
+      <Section index="09" title="How accurate it had to be">
         <p>
           The floor was 80% accuracy against Spotlight, the dashboard this audience already treats as the record, with 85% as the aim. The test was whether an answer matched the number the organisation had already agreed on.
         </p>
@@ -757,7 +717,7 @@ export default function CognitionCaseStudy() {
         This is more powerful than the dashboard. I am talking to my education system.
       </Pull>
 
-      <Section index="11" title="What shipped, and what did not">
+      <Section index="10" title="What shipped, and what did not">
         <p>
           Cognition was unveiled at the{' '}
           <a
