@@ -107,8 +107,8 @@ function NewGlobeClips() {
 const VERSUS: [string, string, string][] = [
   ['Answers from', 'Its training and the web', 'The programme\u2019s own data only'],
   ['Checked against', 'Nothing', 'The official record, with an 80% floor'],
-  ['Who sees what', 'Whatever is pasted in', 'Only the official\u2019s own programme; chat history is private'],
-  ['A vague question', 'It guesses', 'It asks the official which measure they mean'],
+  ['Who sees what', 'Whatever is pasted in', 'Only the education leader\u2019s own programme; chat history is private'],
+  ['A vague question', 'It guesses', 'It asks the education leader which measure they mean'],
   ['When it is wrong', 'It looks like any other answer', 'The mode is on every answer, and it can be marked'],
   ['Words it uses', 'Its own', 'The terms each programme already uses'],
 ];
@@ -175,7 +175,8 @@ export default function CognitionCaseStudy() {
           A quiet interface for asking hard questions.
         </h1>
         <p className="mt-6 text-[20px] leading-[1.6] tracking-[-0.01em] text-text-secondary md:text-[22px]">
-          Conversational AI for officials who run a national education programme and answer to ministers for it. It looks like a
+          Conversational AI for government education leaders: the people who run a state&rsquo;s schools and answer
+          to ministers for them. It looks like a
           chat. The difference is underneath: it answers only from the programme&rsquo;s own data, is held to the official
           record, and never shows one state another state&rsquo;s numbers. It is
           live in Bayelsa and Jigawa States, Nigeria.{' '}
@@ -810,7 +811,7 @@ export default function CognitionCaseStudy() {
           About 25 people inside NewGlobe tested the first release: 10 from the executive and commercial side asking real questions, and 15 from technology checking answers against Spotlight. Officials followed in a staged rollout, about 20 per programme.
         </p>
         <p>
-          80% means one answer in five is wrong, and the interface had to admit it. Every answer shows its mode and can be marked useful or not. Without that control, wrong answers arrive as screenshots in chat, missing the question, mode and session behind them.
+          AI can get things wrong. At 80%, up to one answer in five could still be off, and an education leader about to repeat it to a minister needed to know when to double-check. Every answer shows its mode and can be marked useful or not. Without that control, wrong answers arrive as screenshots in chat, missing the question, mode and session behind them.
         </p>
         <p>
           The same 25 were the usability test. We met weekly, what they hit became tickets, and fixes went into the next build.
