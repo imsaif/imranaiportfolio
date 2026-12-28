@@ -5,6 +5,8 @@ import { DeviceStrip, FileWindow, StagedEmbed, StagedTwoUp } from './visuals';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 
+import StoryVideo from './StoryVideo';
+
 const AUDIT: { what: string; ratio: string; pass: boolean }[] = [
   { what: 'White text on the blue', ratio: '10.06:1', pass: true },
   { what: 'Muted labels and the disclaimer', ratio: '5.16 to 6.65:1', pass: true },
@@ -200,7 +202,7 @@ export default function CognitionCaseStudy() {
           in London in May 2026, to some 150 ministers of education. I led the design, working with NewGlobe&rsquo;s
           product director, solution architect and engineering leads.
         </p>
-
+        <StoryVideo />
       </header>
 
       <dl className="mx-auto mt-14 grid w-full max-w-6xl grid-cols-2 gap-x-14 gap-y-10 border-t border-gray-200 px-6 pt-10 sm:grid-cols-4">
