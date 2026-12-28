@@ -75,8 +75,8 @@ const CLIPS: { src: string; who: string; role: string; quote: string }[] = [
 /** Four short moments from NewGlobe's film of the unveiling, with sound. Nothing loads until played. */
 function NewGlobeClips() {
   return (
-    <figure className="relative left-1/2 !my-12 w-[min(72rem,calc(100vw-3rem))] -translate-x-1/2">
-      <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6" role="list">
+    <figure className="relative left-1/2 !my-12 w-[calc(100vw-3rem)] max-w-[110rem] -translate-x-1/2">
+      <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5" role="list">
         {CLIPS.map(({ src, who, role, quote }) => (
           <li key={src} className="flex flex-col">
             <video
