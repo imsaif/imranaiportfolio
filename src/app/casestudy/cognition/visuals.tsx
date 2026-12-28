@@ -188,9 +188,7 @@ export function StagedEmbed({
   const rise = useRise();
   const full = size === 'full';
 
-  const page = (
-    <iframe src={src} title={title} loading={eager ? 'eager' : 'lazy'} className="h-full w-full border-0" />
-  );
+  const page = <iframe src={src} title={title} loading={eager ? 'eager' : 'lazy'} className="h-full w-full border-0" />;
 
   return (
     <motion.figure {...rise} className={shell(size)}>
@@ -387,7 +385,13 @@ export function StagedTwoUp({
                     className={`${variant === 'bare' ? 'overflow-hidden rounded-[6px]' : SCREEN} ${aspect ? 'relative' : ''}`}
                     // Bare crops never grow past their own pixel width: stretched, a 1x
                     // export goes soft and grey on a sharp screen.
-                    style={aspect ? { aspectRatio: aspect } : variant === 'bare' ? { width: item.width, maxWidth: '100%' } : undefined}
+                    style={
+                      aspect
+                        ? { aspectRatio: aspect }
+                        : variant === 'bare'
+                          ? { width: item.width, maxWidth: '100%' }
+                          : undefined
+                    }
                   >
                     {aspect ? (
                       <Image
@@ -429,7 +433,10 @@ export function StagedTwoUp({
               // near-identical aspect), so filling the width is what makes them
               // the same apparent size. Scaling them by their source widths
               // would preserve the capture difference, not cancel it.
-              <div key={item.src} className={`flex min-w-0 flex-col ${variant === 'bare' ? 'w-fit max-w-full justify-self-center' : ''}`}>
+              <div
+                key={item.src}
+                className={`flex min-w-0 flex-col ${variant === 'bare' ? 'w-fit max-w-full justify-self-center' : ''}`}
+              >
                 {body}
                 <p className={`${LABEL} mt-auto pt-3`}>{item.label}</p>
               </div>
@@ -514,7 +521,7 @@ export function DeviceStrip({ groups }: { groups: StripGroup[] }) {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
 
-  const flat = groups.flatMap((g, gi) => g.items.map((item) => ({ ...item, frame: g.frame, gi })));
+  const flat = groups.flatMap((g, gi) => g.items.map(item => ({ ...item, frame: g.frame, gi })));
   const images: LightboxImage[] = flat.map(({ src, alt, width, height }) => ({ src, alt, width, height }));
   const pinned = wide && !reduce;
 
@@ -537,7 +544,7 @@ export function DeviceStrip({ groups }: { groups: StripGroup[] }) {
   const { scrollYProgress } = useScroll({ target: outer, offset: ['start start', 'end end'] });
   // Distance read live from the row, so a stale measurement can never leave the
   // last screen short of the window.
-  const x = useTransform(scrollYProgress, (p) => {
+  const x = useTransform(scrollYProgress, p => {
     const live = view.current && track.current ? track.current.scrollWidth - view.current.clientWidth : travel;
     return -p * Math.max(live, 0);
   });
@@ -548,7 +555,7 @@ export function DeviceStrip({ groups }: { groups: StripGroup[] }) {
     const mid = view.current.getBoundingClientRect().left + view.current.clientWidth / 2;
     let best = 0;
     let dist = Infinity;
-    track.current.querySelectorAll<HTMLElement>('[data-gi]').forEach((el) => {
+    track.current.querySelectorAll<HTMLElement>('[data-gi]').forEach(el => {
       const r = el.getBoundingClientRect();
       const d = Math.abs(r.left + r.width / 2 - mid);
       if (d < dist) {
@@ -620,5 +627,48 @@ export function DeviceStrip({ groups }: { groups: StripGroup[] }) {
       </figure>
       <Lightbox images={images} index={open} onClose={() => setOpen(null)} onNavigate={setOpen} />
     </div>
+  );
+}
+
+/** Every device screen in one still row, all at the same height. Replaces the
+ *  pinned sideways strip: the screens make one point (it works on a budget phone
+ *  and on a tablet), so they read better side by side than one at a time. */
+export function DeviceRow({ groups }: { groups: StripGroup[] }) {
+  const flat = groups.flatMap(g => g.items.map(item => ({ ...item, frame: g.frame })));
+  const images: LightboxImage[] = flat.map(({ src, alt, width, height }) => ({ src, alt, width, height }));
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <figure className="mx-auto !my-14 w-full max-w-[1400px] px-6">
+      <ul className="flex flex-wrap items-end justify-center gap-x-4 gap-y-6" role="list">
+        {flat.map((item, i) => (
+          <li key={item.src} className="flex flex-col items-center">
+            <button
+              type="button"
+              onClick={() => setOpen(i)}
+              aria-label={`Enlarge: ${item.alt}`}
+              className={
+                item.frame === 'device'
+                  ? 'overflow-hidden rounded-[14px] border-[5px] border-gray-900 bg-gray-900'
+                  : 'overflow-hidden rounded-lg'
+              }
+            >
+              <Image
+                src={item.src}
+                alt={item.alt}
+                width={item.width}
+                height={item.height}
+                sizes="200px"
+                className="block h-[220px] w-auto md:h-[260px]"
+              />
+            </button>
+            <span className="mt-2 text-xs text-gray-600">{item.label}</span>
+          </li>
+        ))}
+      </ul>
+      <figcaption className="mx-auto mt-6 max-w-[720px] text-center text-sm leading-relaxed text-gray-600">
+        {groups.map(g => g.caption).join(' ')}
+      </figcaption>
+      <Lightbox images={images} index={open} onClose={() => setOpen(null)} onNavigate={setOpen} />
+    </figure>
   );
 }

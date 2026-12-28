@@ -1,7 +1,7 @@
 'use client';
 
 import { Pull, Readers, Section, Steps } from './sections';
-import { DeviceStrip, FileWindow, StagedEmbed, StagedTwoUp } from './visuals';
+import { DeviceRow, FileWindow, StagedEmbed, StagedTwoUp } from './visuals';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 
@@ -344,27 +344,12 @@ export default function CognitionCaseStudy() {
         ))}
       </figure>
 
-      <div className="mt-14">
-        {/* The product itself, running, rather than a picture of it. It opens on
-            the welcome screen the case study goes on to describe, then plays one
-            question through both modes.
-            CAPTION IS THE ORIGINAL FIGURE'S. It describes the opening screen
-            only, while the demo now runs past it. Imran to revise. */}
-        <StagedEmbed
-          src="/mockups/cognition/prompt-to-answer/index.html?scene=lite"
-          title="Cognition: a question picked from the opening screen, answered in Lite"
-          ratio="1400 / 720"
-          eager
-          caption="The opening screen. Three example questions do the work an empty text box cannot. Designed for NewGlobe first, then themed per state."
-        />
-      </div>
-
       {/* ================= Part 2: The decisions ================= */}
 
       <Section index="04" title="The decision: two modes, not three">
         <p>
-          The solution architect proposed three effort levels: low, medium and high. Accurate, but an official has no
-          way to judge how hard a model is working.
+          The solution architect proposed three effort levels: low, medium and high. Accurate, but an education leader
+          has no way to judge how hard a model is working.
         </p>
         <p>
           I proposed two modes named for the question, and worked it through with the product director and the solution
@@ -411,7 +396,7 @@ export default function CognitionCaseStudy() {
         variant="bare"
         size="full"
         sizes="(max-width: 640px) 100vw, 480px"
-        caption="Before: the proposal was three effort levels, which describe the model and leave the official to guess what each one costs. Redrawn here; it was never built. After: two modes, and each says on hover what it is for. Neither mentions the model."
+        caption="Before: the proposal was three effort levels, which describe the model and leave the education leader to guess what each one costs. Redrawn here; it was never built. After: two modes, and each says on hover what it is for. Neither mentions the model."
         items={[
           {
             src: '/images/casestudy/cognition/mode-three-levels-proposal.png',
@@ -440,46 +425,16 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
-      {/* The wait in Pro, frame by frame from the design file. */}
-      <StagedTwoUp
-        variant="frame"
-        size="wide"
-        sizes="(max-width: 640px) 100vw, 340px"
-        caption="Pro’s wait, in steps. First it says it is reading the question, by seven seconds it lists its steps, and by ten the reasoning is open. It folds away when the answer lands."
-        items={[
-          {
-            src: '/images/casestudy/cognition/pro-thinking-7s.png',
-            alt: 'The thinking panel open with three steps, the third still in progress',
-            label: '7 seconds',
-            width: 660,
-            height: 340,
-          },
-          {
-            src: '/images/casestudy/cognition/pro-thinking-10s.png',
-            alt: 'The thinking panel with all three steps done and the reasoning text visible',
-            label: '10 seconds',
-            width: 660,
-            height: 340,
-          },
-        ]}
-      />
-
-      {/* The composer while an answer is being worked on. */}
-      <StagedTwoUp
-        variant="bare"
-        stacked
-        sizes="(max-width: 1024px) 100vw, 1024px"
-        caption="While it works, send becomes stop, so a long answer to the wrong question can be cut short."
-        items={[
-          {
-            src: '/images/casestudy/cognition/composer-stop.png',
-            alt: 'The composer with a red stop button in place of send, and Pro selected',
-            label: 'Stop, while an answer is in progress',
-            width: 2168,
-            height: 184,
-          },
-        ]}
-      />
+      <div className="mt-14">
+        {/* The one live demo: a question in Lite, then a follow-up in Pro. */}
+        <StagedEmbed
+          src="/mockups/cognition/prompt-to-answer/index.html?scene=full"
+          title="Cognition: a question answered in Lite, then a follow-up in Pro"
+          ratio="1400 / 720"
+          eager
+          caption="One question answered in Lite, then a follow-up in Pro, with its working folded to one line above the answer."
+        />
+      </div>
 
       <Section index="05" title="What a good answer looks like">
         <p>
@@ -496,18 +451,6 @@ export default function CognitionCaseStudy() {
         </p>
       </Section>
 
-      <Pull>Show the working when someone asks for it. Hide it when they don&rsquo;t.</Pull>
-
-      {/* The Pro half, running. It opens with the Lite exchange already on screen,
-          placed rather than replayed, so this is a follow-up rather than a repeat
-          of the hero. */}
-      <StagedEmbed
-        src="/mockups/cognition/prompt-to-answer/index.html?scene=pro"
-        title="Cognition in Pro: the working shown while it thinks, then folded away"
-        ratio="1400 / 720"
-        caption="Pro, finished: the working folded to one line above the answer."
-      />
-
       <Section index="06" title="Designing for being wrong">
         <p>
           The floor was 80% accuracy against Spotlight, the dashboard this audience treats as the record, with 85% as
@@ -522,7 +465,7 @@ export default function CognitionCaseStudy() {
         <p>
           Cognition answers from authorised programme data only. It does not search the internet or guess, and it
           declines anything outside that scope in one plain line. The harder case is a fair question it cannot answer
-          well, because that is the answer an official repeats to a minister.
+          well, because that is the answer an education leader repeats to a minister.
         </p>
         <Steps
           items={[
@@ -569,31 +512,6 @@ export default function CognitionCaseStudy() {
             label: 'A clarifying question before an answer',
             width: 1560,
             height: 500,
-          },
-        ]}
-      />
-
-      {/* Before and after, from the build itself. The early answer is a real UAT capture with test data; the error state is the design that replaced it. */}
-      <StagedTwoUp
-        variant="bare"
-        size="full"
-        caption="An early build showed its own debugging as the answer: failed queries, retries, the database name. The designed version says something went wrong and offers a retry."
-        items={[
-          {
-            src: '/images/casestudy/cognition/error-before-leak.png',
-            alt: 'An early answer whose thought trace lists failed database queries and retries before the result',
-            label: 'Early build: the retries shown as the answer',
-            tag: 'Before',
-            width: 1530,
-            height: 330,
-          },
-          {
-            src: '/images/casestudy/cognition/error-after-retry.png',
-            alt: 'A red-outlined message reading Something went wrong on our end. Please try again, with a Retry button',
-            label: 'Designed: one line and a retry',
-            tag: 'After',
-            width: 1180,
-            height: 170,
           },
         ]}
       />
@@ -669,7 +587,7 @@ export default function CognitionCaseStudy() {
       {/* One pinned strip for every device screen. The page holds while the row
           scrolls sideways, and the caption follows whichever set is in view. The
           PWA tablet exports draw their own bodies; the rest get a drawn bezel. */}
-      <DeviceStrip
+      <DeviceRow
         groups={[
           {
             frame: 'none',
@@ -728,8 +646,7 @@ export default function CognitionCaseStudy() {
           },
           {
             frame: 'device',
-            caption:
-              'With the keyboard up, the suggestions and the composer stay visible. On a tablet, the install prompt sits above the composer.',
+            caption: 'With the keyboard up, the suggestions and the composer stay visible.',
             items: [
               {
                 src: '/images/casestudy/cognition/phone-typing.png',
@@ -738,71 +655,9 @@ export default function CognitionCaseStudy() {
                 width: 366,
                 height: 813,
               },
-              {
-                src: '/images/casestudy/cognition/tablet-install.png',
-                alt: 'The opening screen on a tablet with an Install Cognition prompt above the composer',
-                label: 'Tablet, install prompt',
-                width: 519,
-                height: 831,
-              },
             ],
           },
         ]}
-      />
-
-      {/* Three versions of the home-screen icon from the design file. */}
-      <StagedTwoUp
-        variant="bare"
-        outline={false}
-        size="narrow"
-        sizes="(max-width: 640px) 60vw, 220px"
-        caption="Three rounds of the home-screen icon, the first thing an official sees of Cognition on a crowded tablet."
-        items={[
-          {
-            src: '/images/casestudy/cognition/icon-v1.png',
-            alt: 'App icon: a teal C with a dot on dark blue',
-            label: 'Round 1',
-            width: 512,
-            height: 512,
-          },
-          {
-            src: '/images/casestudy/cognition/icon-v2.png',
-            alt: 'App icon: a white C with a dot on dark blue',
-            label: 'Round 2',
-            width: 512,
-            height: 512,
-          },
-          {
-            src: '/images/casestudy/cognition/icon-v3.png',
-            alt: 'App icon: a dark blue C with a dot on white',
-            label: 'Round 3',
-            width: 512,
-            height: 512,
-          },
-        ]}
-      />
-
-      {/* The voice interaction, running: the mic is tapped, speech lands in the
-          composer as editable text, and nothing is sent until send is pressed.
-          CAPTION IS THE ORIGINAL FIGURE'S. Imran to revise now that it moves. */}
-      <StagedEmbed
-        src="/mockups/cognition/voice/index.html"
-        title="Cognition on a phone: asking a question by voice"
-        ratio="488 / 991"
-        device="phone"
-        maxWidth="340px"
-        caption="Speech lands as text the official can correct before anything is sent."
-      />
-
-      {/* This block is making a point about a state change, which two still frames
-          make the reader reconstruct. It runs instead. Kept wide and short, the
-          shape of the crops it replaces. */}
-      <StagedEmbed
-        src="/mockups/cognition/send-state/index.html"
-        title="Cognition: the send button stays disabled until there is text to check"
-        ratio="1260 / 150"
-        size="full"
-        caption="While it listens, send is disabled. It turns on once there is text to check."
       />
 
       <Section index="09" title="Proof over opinion">
@@ -854,34 +709,6 @@ export default function CognitionCaseStudy() {
           the primary theme.
         </p>
       </Section>
-
-      {/* Cropped to the corner where the changes are, at the same slice of the
-          screen in each, rather than two full screens where the difference is a
-          few pixels the reader has to hunt for. */}
-      <StagedTwoUp
-        variant="bare"
-        size="narrow"
-        sizes="(max-width: 640px) 100vw, 280px"
-        caption="Sign out moved onto the sidebar, and the theme switch now names the theme."
-        items={[
-          {
-            src: '/images/casestudy/cognition/sidebar-footer-before.png',
-            alt: 'The old sidebar footer: an account name and a small moon icon, with no sign out',
-            label: 'A moon, and no way out',
-            tag: 'Before',
-            width: 280,
-            height: 241,
-          },
-          {
-            src: '/images/casestudy/cognition/sidebar-footer-after.png',
-            alt: 'The same corner after: a theme control labelled Light and Dark, and a labelled Logout row',
-            label: 'Both spelled out',
-            tag: 'After',
-            width: 280,
-            height: 241,
-          },
-        ]}
-      />
 
       {/* ================= Part 4: The outcome ================= */}
 
