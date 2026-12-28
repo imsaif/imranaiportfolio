@@ -1,6 +1,6 @@
 'use client';
 
-import { Pull, Readers, Section, Shipped, Steps } from './sections';
+import { Pull, Readers, Section, Steps } from './sections';
 import { DeviceStrip, FileWindow, StagedEmbed, StagedTwoUp } from './visuals';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
@@ -804,7 +804,7 @@ export default function CognitionCaseStudy() {
         This is more powerful than the dashboard. I am talking to my education system.
       </Pull>
 
-      <Section index="11" title="What shipped, and what did not">
+      <Section index="11" title="Unveiled in London">
         <p>
           Cognition was unveiled at the{' '}
           <a
@@ -821,31 +821,6 @@ export default function CognitionCaseStudy() {
           announcement page carries the film of the unveiling.
         </p>
         <NewGlobeClips />
-        <p>
-          At the point it was shown, the interface, the streaming, the sessions and the design system were real and
-          stable, with the data layer held behind a single swap-in point. What follows is what existed then.
-        </p>
-        <Shipped
-          built={[
-            'Conversational surface with token-by-token streaming',
-            'Persistent sessions with search and auto-titling',
-            'Lite and Pro modes with reasoning disclosure',
-            'Scope guard: out-of-scope questions decline and redirect',
-            'Voice input for use between school visits',
-            'Self-generating follow-up suggestions',
-            'Programme isolation: a user cannot reach data they are not cleared for, under any phrasing',
-            'Light and dark themes on a shared token set, WCAG AA contrast in both',
-            'Published design system with an accessibility gate: keyboard reachable, screen-reader labelled, never colour alone',
-          ]}
-          notBuilt={[
-            'Surfacing low confidence on a single answer, beyond the mode label',
-            'Assessment and teacher observation data, switched off rather than answered badly',
-            'Offline. It installs like an app but still needs a connection',
-            'Citations on the face of an answer. Designed, not shipped',
-            'Local languages. The interface is English, and speech recognition is the weaker half of that',
-            'Starring and renaming a conversation, so a piece of analysis can be found again',
-          ]}
-        />
       </Section>
 
       <div className="mx-auto w-full max-w-[820px] px-6 pb-8">
