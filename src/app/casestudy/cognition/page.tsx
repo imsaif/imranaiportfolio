@@ -241,20 +241,7 @@ export default function CognitionCaseStudy() {
         ))}
       </dl>
 
-      <div className="mt-14">
-        {/* The product itself, running, rather than a picture of it. It opens on
-            the welcome screen the case study goes on to describe, then plays one
-            question through both modes.
-            CAPTION IS THE ORIGINAL FIGURE'S. It describes the opening screen
-            only, while the demo now runs past it. Imran to revise. */}
-        <StagedEmbed
-          src="/mockups/cognition/prompt-to-answer/index.html?scene=lite"
-          title="Cognition: a question picked from the opening screen, answered in Lite"
-          ratio="1400 / 720"
-          eager
-          caption="The opening screen. Three example questions do the work an empty text box cannot. Designed for NewGlobe first, then themed per state."
-        />
-      </div>
+      {/* ================= Part 1: The problem ================= */}
 
       {/* ---------- 01 ---------- */}
       <Section index="01" title="Data, not answers">
@@ -334,11 +321,6 @@ export default function CognitionCaseStudy() {
         </p>
       </Section>
 
-      <Pull>
-        The blank prompt is the part of chat this audience cannot use, so the opening screen leads with example
-        questions.
-      </Pull>
-
       {/* The opening screen four months apart, cropped to the same area at the same scale so the
           words can be read side by side. */}
       <figure className="mx-auto !my-14 grid w-full max-w-[1100px] gap-10 px-6 md:grid-cols-2 md:gap-8">
@@ -362,8 +344,181 @@ export default function CognitionCaseStudy() {
         ))}
       </figure>
 
-      {/* ---------- 05 ---------- */}
-      <Section index="04" title="When it does not know">
+      <div className="mt-14">
+        {/* The product itself, running, rather than a picture of it. It opens on
+            the welcome screen the case study goes on to describe, then plays one
+            question through both modes.
+            CAPTION IS THE ORIGINAL FIGURE'S. It describes the opening screen
+            only, while the demo now runs past it. Imran to revise. */}
+        <StagedEmbed
+          src="/mockups/cognition/prompt-to-answer/index.html?scene=lite"
+          title="Cognition: a question picked from the opening screen, answered in Lite"
+          ratio="1400 / 720"
+          eager
+          caption="The opening screen. Three example questions do the work an empty text box cannot. Designed for NewGlobe first, then themed per state."
+        />
+      </div>
+
+      {/* ================= Part 2: The decisions ================= */}
+
+      <Section index="04" title="The decision: two modes, not three">
+        <p>
+          The solution architect proposed three effort levels: low, medium and high. Accurate, but an official has no
+          way to judge how hard a model is working.
+        </p>
+        <p>
+          I proposed two modes named for the question, and worked it through with the product director and the solution
+          architect. Lite answers fast, for a number you can check yourself. Pro checks its own work first, for a
+          decision you plan to act on. We designed for 30 seconds in Lite and 60 to 90 in Pro.
+        </p>
+        <p>Every answer shows the mode that produced it. We tracked the switch, and Lite was what people used.</p>
+        <p>
+          Pro shows its working: what it compared, and the step where it checks itself. How much to show took three
+          attempts.
+        </p>
+        <p>
+          I brought in the patterns I had been recording in{' '}
+          <a
+            href="/casestudy/aiex"
+            className="border-b border-gray-400 text-text-primary transition-colors hover:border-gray-900"
+          >
+            aiuxdesign.guide
+          </a>
+          : how an assistant shows its working, declines, and says what it is unsure of. They gave the team shared names
+          for decisions otherwise argued from taste.
+        </p>
+        <Steps
+          items={[
+            {
+              label: 'Two separate boxes',
+              body: 'A thinking indicator above a list of steps: two containers competing before the answer arrived.',
+            },
+            {
+              label: 'One merged box',
+              body: 'One panel with the active step and a timer. It stayed open afterwards and pushed the answer down.',
+            },
+            {
+              label: 'Collapse on completion',
+              body: 'It folds to one line, how long it thought and how many steps, and opens again on a tap.',
+            },
+          ]}
+        />
+      </Section>
+
+      {/* The switch itself, from the design file: each mode explains itself on hover, in terms of the job rather
+          than the model. */}
+      <StagedTwoUp
+        variant="bare"
+        size="full"
+        sizes="(max-width: 640px) 100vw, 480px"
+        caption="Before: the proposal was three effort levels, which describe the model and leave the official to guess what each one costs. Redrawn here; it was never built. After: two modes, and each says on hover what it is for. Neither mentions the model."
+        items={[
+          {
+            src: '/images/casestudy/cognition/mode-three-levels-proposal.png',
+            alt: 'A redrawn composer with an Effort control offering Low, Medium and High, and no explanation of any of them',
+            label: 'Proposed: three effort levels',
+            tag: 'Before',
+            width: 1040,
+            height: 390,
+          },
+          {
+            src: '/images/casestudy/cognition/mode-lite-tooltip.png',
+            alt: 'The Lite and Pro switch with a tooltip over Lite reading Quick answers and short summaries. Best for everyday questions.',
+            label: 'Lite, on hover',
+            tag: 'After',
+            width: 520,
+            height: 195,
+          },
+          {
+            src: '/images/casestudy/cognition/mode-pro-tooltip.png',
+            alt: 'The same switch with a tooltip over Pro reading Deeper analysis and longer responses. Best for briefs, reports, and complex questions.',
+            label: 'Pro, on hover',
+            tag: 'After',
+            width: 520,
+            height: 195,
+          },
+        ]}
+      />
+
+      {/* The wait in Pro, frame by frame from the design file. */}
+      <StagedTwoUp
+        variant="frame"
+        size="wide"
+        sizes="(max-width: 640px) 100vw, 340px"
+        caption="Pro’s wait, in steps. First it says it is reading the question, by seven seconds it lists its steps, and by ten the reasoning is open. It folds away when the answer lands."
+        items={[
+          {
+            src: '/images/casestudy/cognition/pro-thinking-7s.png',
+            alt: 'The thinking panel open with three steps, the third still in progress',
+            label: '7 seconds',
+            width: 660,
+            height: 340,
+          },
+          {
+            src: '/images/casestudy/cognition/pro-thinking-10s.png',
+            alt: 'The thinking panel with all three steps done and the reasoning text visible',
+            label: '10 seconds',
+            width: 660,
+            height: 340,
+          },
+        ]}
+      />
+
+      {/* The composer while an answer is being worked on. */}
+      <StagedTwoUp
+        variant="bare"
+        stacked
+        sizes="(max-width: 1024px) 100vw, 1024px"
+        caption="While it works, send becomes stop, so a long answer to the wrong question can be cut short."
+        items={[
+          {
+            src: '/images/casestudy/cognition/composer-stop.png',
+            alt: 'The composer with a red stop button in place of send, and Pro selected',
+            label: 'Stop, while an answer is in progress',
+            width: 2168,
+            height: 184,
+          },
+        ]}
+      />
+
+      <Section index="05" title="What a good answer looks like">
+        <p>
+          Answers read as prose: a chart for a trend, a table where the content is a table, and a sentence saying what
+          it means. No chat bubbles or AI decoration. The model was a well-set annual report, a document this audience
+          already trusts.
+        </p>
+        <p>
+          I wrote the voice guidelines: what it calls things, how much it hedges, how it declines and how long it runs.
+        </p>
+        <p>
+          Terms differ by programme: streams and arms, pupils and students, head teacher and school leader. Cognition
+          maps what you type to one term for the data, then answers in your programme&rsquo;s words.
+        </p>
+      </Section>
+
+      <Pull>Show the working when someone asks for it. Hide it when they don&rsquo;t.</Pull>
+
+      {/* The Pro half, running. It opens with the Lite exchange already on screen,
+          placed rather than replayed, so this is a follow-up rather than a repeat
+          of the hero. */}
+      <StagedEmbed
+        src="/mockups/cognition/prompt-to-answer/index.html?scene=pro"
+        title="Cognition in Pro: the working shown while it thinks, then folded away"
+        ratio="1400 / 720"
+        caption="Pro, finished: the working folded to one line above the answer."
+      />
+
+      <Section index="06" title="Designing for being wrong">
+        <p>
+          The floor was 80% accuracy against Spotlight, the dashboard this audience treats as the record, with 85% as
+          the aim.
+        </p>
+        <p>
+          AI can get things wrong. At 80%, up to one answer in five could still be off, and an education leader about to
+          repeat it to a minister needed to know when to double-check. Every answer shows its mode and can be marked
+          useful or not. Without that control, wrong answers arrive as screenshots in chat, missing the question, mode
+          and session behind them.
+        </p>
         <p>
           Cognition answers from authorised programme data only. It does not search the internet or guess, and it
           declines anything outside that scope in one plain line. The harder case is a fair question it cannot answer
@@ -443,25 +598,43 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
-      <Pull cite="Hon. Gentle Emelah, Commissioner for Education, Bayelsa State, quoted by NewGlobe">
-        This is more powerful than the dashboard. I am talking to my education system.
-      </Pull>
+      {/* The feedback control, from the design file at full size. */}
+      <StagedTwoUp
+        variant="bare"
+        size="narrow"
+        sizes="(max-width: 640px) 100vw, 320px"
+        caption="The feedback control. Hover names it, and a marked answer stays marked."
+        items={[
+          {
+            src: '/images/casestudy/cognition/feedback-good-hover.png',
+            alt: 'Under an answer, the thumbs-up control with a Good response label above it',
+            label: 'Hover: the control says what it does',
+            width: 320,
+            height: 159,
+          },
+          {
+            src: '/images/casestudy/cognition/feedback-bad-marked.png',
+            alt: 'The thumbs-down filled in red, with a Bad response label above it',
+            label: 'Marked: the flag stays visible',
+            width: 320,
+            height: 159,
+          },
+        ]}
+      />
 
-      <Section index="05" title="Unveiled in London">
+      {/* ================= Part 3: How it was made ================= */}
+
+      <Section index="07" title="Building it with engineering">
+        <p>A front-end engineer built it, with the engineering leads and the solution architect.</p>
         <p>
-          Cognition was unveiled at the{' '}
-          <a
-            href="https://newglobe.education/enterprise-ai.html#unveiling"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border-b border-gray-400 text-gray-900 transition-colors hover:border-gray-900"
-          >
-            Education World Forum
-          </a>{' '}
-          in London in May 2026. NewGlobe presented it as &ldquo;Education Ministry Superintelligence&rdquo;, one of
-          seven tools in its Enterprise AI suite, and ministers queried live systems.
+          I sat in the engineering stand-up every day and reviewed each day&rsquo;s build. What I found went in as
+          tickets, not chat messages, so nothing depended on someone remembering a conversation.
         </p>
-        <NewGlobeClips />
+        <p>
+          The handover was tokens. Colour, type and spacing lived in Figma with a component library on top, and I built
+          a working prototype in code with Figma Make, on the same tokens, so engineers could use and inspect it. The
+          front end used those tokens directly.
+        </p>
       </Section>
 
       {/* The whole design file, as a window the page scrolls through. Sits mid-page as a break between the
@@ -473,6 +646,25 @@ export default function CognitionCaseStudy() {
         width={1304}
         height={1480}
       />
+
+      <Section index="08" title="Getting it used">
+        <p>
+          Officials work from Android tablets, where an app is an icon on the home screen. So Cognition installs as a
+          web app, on the same shell as NewGlobe&rsquo;s Spotlight dashboard.
+        </p>
+        <p>
+          The design work was around that shell: 15 icon sizes, splash screens held to a 3-second cold start, layouts
+          from 360 pixels to tablet, and a sidebar that becomes a drawer. It still needs a connection.
+        </p>
+        <p>
+          Voice lands in the composer as editable text instead of sending. Speech recognition handles these accents
+          poorly, and a misheard question gets a confident answer about the wrong district.
+        </p>
+        <p>
+          We skipped an in-product tour. Marketing ran live online training instead, from material I made, and the
+          narrow scope meant one session covered it.
+        </p>
+      </Section>
 
       {/* One pinned strip for every device screen. The page holds while the row
           scrolls sideways, and the caption follows whichever set is in view. The
@@ -558,180 +750,6 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
-      {/* ---------- 06 ---------- */}
-      <Section index="06" title="What a good answer looks like">
-        <p>
-          Answers read as prose: a chart for a trend, a table where the content is a table, and a sentence saying what
-          it means. No chat bubbles or AI decoration. The model was a well-set annual report, a document this audience
-          already trusts.
-        </p>
-        <p>
-          I wrote the voice guidelines: what it calls things, how much it hedges, how it declines and how long it runs.
-        </p>
-        <p>
-          Terms differ by programme: streams and arms, pupils and students, head teacher and school leader. Cognition
-          maps what you type to one term for the data, then answers in your programme&rsquo;s words.
-        </p>
-      </Section>
-
-      {/* No visual here on purpose. This section is about language: register, who
-          owned the voice, and the vocabulary mapping. A screenshot of an answer
-          evidences none of that, the hero already plays one, and section 07 shows
-          the table. The rest between two running demos is worth having. */}
-
-      {/* ---------- 06 ---------- */}
-      <Section index="07" title="The decision: two modes, not three">
-        <p>
-          The solution architect proposed three effort levels: low, medium and high. Accurate, but an official has no
-          way to judge how hard a model is working.
-        </p>
-        <p>
-          I proposed two modes named for the question, and worked it through with the product director and the solution
-          architect. Lite answers fast, for a number you can check yourself. Pro checks its own work first, for a
-          decision you plan to act on. We designed for 30 seconds in Lite and 60 to 90 in Pro.
-        </p>
-        <p>Every answer shows the mode that produced it. We tracked the switch, and Lite was what people used.</p>
-        <p>
-          Pro shows its working: what it compared, and the step where it checks itself. How much to show took three
-          attempts.
-        </p>
-        <p>
-          I brought in the patterns I had been recording in{' '}
-          <a
-            href="/casestudy/aiex"
-            className="border-b border-gray-400 text-text-primary transition-colors hover:border-gray-900"
-          >
-            aiuxdesign.guide
-          </a>
-          : how an assistant shows its working, declines, and says what it is unsure of. They gave the team shared names
-          for decisions otherwise argued from taste.
-        </p>
-        <Steps
-          items={[
-            {
-              label: 'Two separate boxes',
-              body: 'A thinking indicator above a list of steps: two containers competing before the answer arrived.',
-            },
-            {
-              label: 'One merged box',
-              body: 'One panel with the active step and a timer. It stayed open afterwards and pushed the answer down.',
-            },
-            {
-              label: 'Collapse on completion',
-              body: 'It folds to one line, how long it thought and how many steps, and opens again on a tap.',
-            },
-          ]}
-        />
-      </Section>
-
-      {/* The switch itself, from the design file: each mode explains itself on hover, in terms of the job rather
-          than the model. */}
-      <StagedTwoUp
-        variant="bare"
-        size="full"
-        sizes="(max-width: 640px) 100vw, 480px"
-        caption="Before: the proposal was three effort levels, which describe the model and leave the official to guess what each one costs. Redrawn here; it was never built. After: two modes, and each says on hover what it is for. Neither mentions the model."
-        items={[
-          {
-            src: '/images/casestudy/cognition/mode-three-levels-proposal.png',
-            alt: 'A redrawn composer with an Effort control offering Low, Medium and High, and no explanation of any of them',
-            label: 'Proposed: three effort levels',
-            tag: 'Before',
-            width: 1040,
-            height: 390,
-          },
-          {
-            src: '/images/casestudy/cognition/mode-lite-tooltip.png',
-            alt: 'The Lite and Pro switch with a tooltip over Lite reading Quick answers and short summaries. Best for everyday questions.',
-            label: 'Lite, on hover',
-            tag: 'After',
-            width: 520,
-            height: 195,
-          },
-          {
-            src: '/images/casestudy/cognition/mode-pro-tooltip.png',
-            alt: 'The same switch with a tooltip over Pro reading Deeper analysis and longer responses. Best for briefs, reports, and complex questions.',
-            label: 'Pro, on hover',
-            tag: 'After',
-            width: 520,
-            height: 195,
-          },
-        ]}
-      />
-
-      <Pull>Show the working when someone asks for it. Hide it when they don&rsquo;t.</Pull>
-
-      {/* The Pro half, running. It opens with the Lite exchange already on screen,
-          placed rather than replayed, so this is a follow-up rather than a repeat
-          of the hero. */}
-      <StagedEmbed
-        src="/mockups/cognition/prompt-to-answer/index.html?scene=pro"
-        title="Cognition in Pro: the working shown while it thinks, then folded away"
-        ratio="1400 / 720"
-        caption="Pro, finished: the working folded to one line above the answer."
-      />
-
-      {/* The wait in Pro, frame by frame from the design file. */}
-      <StagedTwoUp
-        variant="frame"
-        size="wide"
-        sizes="(max-width: 640px) 100vw, 340px"
-        caption="Pro’s wait, in steps. First it says it is reading the question, by seven seconds it lists its steps, and by ten the reasoning is open. It folds away when the answer lands."
-        items={[
-          {
-            src: '/images/casestudy/cognition/pro-thinking-7s.png',
-            alt: 'The thinking panel open with three steps, the third still in progress',
-            label: '7 seconds',
-            width: 660,
-            height: 340,
-          },
-          {
-            src: '/images/casestudy/cognition/pro-thinking-10s.png',
-            alt: 'The thinking panel with all three steps done and the reasoning text visible',
-            label: '10 seconds',
-            width: 660,
-            height: 340,
-          },
-        ]}
-      />
-
-      {/* The composer while an answer is being worked on. */}
-      <StagedTwoUp
-        variant="bare"
-        stacked
-        sizes="(max-width: 1024px) 100vw, 1024px"
-        caption="While it works, send becomes stop, so a long answer to the wrong question can be cut short."
-        items={[
-          {
-            src: '/images/casestudy/cognition/composer-stop.png',
-            alt: 'The composer with a red stop button in place of send, and Pro selected',
-            label: 'Stop, while an answer is in progress',
-            width: 2168,
-            height: 184,
-          },
-        ]}
-      />
-
-      {/* ---------- 08 ---------- */}
-      <Section index="08" title="Getting it used">
-        <p>
-          Officials work from Android tablets, where an app is an icon on the home screen. So Cognition installs as a
-          web app, on the same shell as NewGlobe&rsquo;s Spotlight dashboard.
-        </p>
-        <p>
-          The design work was around that shell: 15 icon sizes, splash screens held to a 3-second cold start, layouts
-          from 360 pixels to tablet, and a sidebar that becomes a drawer. It still needs a connection.
-        </p>
-        <p>
-          Voice lands in the composer as editable text instead of sending. Speech recognition handles these accents
-          poorly, and a misheard question gets a confident answer about the wrong district.
-        </p>
-        <p>
-          We skipped an in-product tour. Marketing ran live online training instead, from material I made, and the
-          narrow scope meant one session covered it.
-        </p>
-      </Section>
-
       {/* Three versions of the home-screen icon from the design file. */}
       <StagedTwoUp
         variant="bare"
@@ -787,8 +805,33 @@ export default function CognitionCaseStudy() {
         caption="While it listens, send is disabled. It turns on once there is text to check."
       />
 
-      {/* ---------- 08 ---------- */}
-      <Section index="09" title="Where the research ran out">
+      <Section index="09" title="Proof over opinion">
+        <p>
+          About 25 people inside NewGlobe tested the first release: 10 from the executive and commercial side asking
+          real questions, and 15 from technology checking answers against Spotlight. Officials followed in a staged
+          rollout, about 20 per programme.
+        </p>
+        <p>
+          The same 25 were the usability test. We met weekly, what they hit became tickets, and fixes went into the next
+          build.
+        </p>
+        <p>Three of the larger changes:</p>
+        <Steps
+          items={[
+            {
+              label: 'Search, and how history is grouped',
+              body: 'How history is grouped, and what search matches, were settled by watching people fail to find an earlier question.',
+            },
+            {
+              label: 'The programme selector, removed',
+              body: 'I had designed a programme selector in a modal at the start. Testing removed it. Each person now lands in their own programme, so most never see a control.',
+            },
+            {
+              label: 'Dark mode, moved to second',
+              body: 'Engineering started dark-first, in NewGlobe\u2019s brand colours. I argued it would fail contrast and that this audience did not need dark mode. White became primary, and dark stayed as the second theme.',
+            },
+          ]}
+        />
         <p>
           The research said these officials would not meet a blank chat box halfway, so I proposed leading with example
           questions. That held.
@@ -799,6 +842,16 @@ export default function CognitionCaseStudy() {
         </p>
         <p>
           The sun-and-moon theme icon meant nothing to them either, so it now says Light and Dark under the word Theme.
+        </p>
+        <p>
+          When a blue brand theme was requested, I measured it first against WCAG 2.1 AA on NewGlobe&rsquo;s blue,
+          #1F3B90. Text passed. Most of the rest failed, and only three of the seven brand colours worked as chart
+          lines.
+        </p>
+        <ContrastAudit />
+        <p>
+          I proposed white answer cards on a blue page, as a separate theme. The team dropped blue instead. White stayed
+          the primary theme.
         </p>
       </Section>
 
@@ -830,95 +883,28 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
-      <Section index="10" title="Building it with engineering">
-        <p>
-          A front-end engineer built it, with the engineering leads and the solution architect. I sat in the engineering
-          stand-up every day, reviewed each day&rsquo;s build, and filed what I found as tickets.
-        </p>
-        <p>
-          I sat in the engineering stand-up every day and reviewed each day&rsquo;s build. What I found went in as
-          tickets, not chat messages, so nothing depended on someone remembering a conversation.
-        </p>
-        <p>
-          The handover was tokens. Colour, type and spacing lived in Figma with a component library on top, and I built
-          a working prototype in code with Figma Make, on the same tokens, so engineers could use and inspect it. The
-          front end used those tokens directly.
-        </p>
-      </Section>
+      {/* ================= Part 4: The outcome ================= */}
 
-      {/* ---------- 10 ---------- */}
-      <Section index="11" title="How accurate it had to be">
-        <p>
-          The floor was 80% accuracy against Spotlight, the dashboard this audience treats as the record, with 85% as
-          the aim.
-        </p>
-        <p>
-          About 25 people inside NewGlobe tested the first release: 10 from the executive and commercial side asking
-          real questions, and 15 from technology checking answers against Spotlight. Officials followed in a staged
-          rollout, about 20 per programme.
-        </p>
-        <p>
-          AI can get things wrong. At 80%, up to one answer in five could still be off, and an education leader about to
-          repeat it to a minister needed to know when to double-check. Every answer shows its mode and can be marked
-          useful or not. Without that control, wrong answers arrive as screenshots in chat, missing the question, mode
-          and session behind them.
-        </p>
-        <p>
-          The same 25 were the usability test. We met weekly, what they hit became tickets, and fixes went into the next
-          build.
-        </p>
-        <p>Three of the larger changes:</p>
-        <Steps
-          items={[
-            {
-              label: 'Search, and how history is grouped',
-              body: 'How history is grouped, and what search matches, were settled by watching people fail to find an earlier question.',
-            },
-            {
-              label: 'The programme selector, removed',
-              body: 'I had designed a programme selector in a modal at the start. Testing removed it. Each person now lands in their own programme, so most never see a control.',
-            },
-            {
-              label: 'Dark mode, moved to second',
-              body: 'Engineering started dark-first, in NewGlobe\u2019s brand colours. I argued it would fail contrast and that this audience did not need dark mode. White became primary, and dark stayed as the second theme.',
-            },
-          ]}
-        />
-        <p>
-          When a blue brand theme was requested, I measured it first against WCAG 2.1 AA on NewGlobe&rsquo;s blue,
-          #1F3B90. Text passed. Most of the rest failed, and only three of the seven brand colours worked as chart
-          lines.
-        </p>
-        <ContrastAudit />
-        <p>
-          I proposed white answer cards on a blue page, as a separate theme. The team dropped blue instead. White stayed
-          the primary theme.
-        </p>
-      </Section>
+      <Pull cite="Hon. Gentle Emelah, Commissioner for Education, Bayelsa State, quoted by NewGlobe">
+        This is more powerful than the dashboard. I am talking to my education system.
+      </Pull>
 
-      {/* The feedback control, from the design file at full size. */}
-      <StagedTwoUp
-        variant="bare"
-        size="narrow"
-        sizes="(max-width: 640px) 100vw, 320px"
-        caption="The feedback control. Hover names it, and a marked answer stays marked."
-        items={[
-          {
-            src: '/images/casestudy/cognition/feedback-good-hover.png',
-            alt: 'Under an answer, the thumbs-up control with a Good response label above it',
-            label: 'Hover: the control says what it does',
-            width: 320,
-            height: 159,
-          },
-          {
-            src: '/images/casestudy/cognition/feedback-bad-marked.png',
-            alt: 'The thumbs-down filled in red, with a Bad response label above it',
-            label: 'Marked: the flag stays visible',
-            width: 320,
-            height: 159,
-          },
-        ]}
-      />
+      <Section index="10" title="Unveiled in London">
+        <p>
+          Cognition was unveiled at the{' '}
+          <a
+            href="https://newglobe.education/enterprise-ai.html#unveiling"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-b border-gray-400 text-gray-900 transition-colors hover:border-gray-900"
+          >
+            Education World Forum
+          </a>{' '}
+          in London in May 2026. NewGlobe presented it as &ldquo;Education Ministry Superintelligence&rdquo;, one of
+          seven tools in its Enterprise AI suite, and ministers queried live systems.
+        </p>
+        <NewGlobeClips />
+      </Section>
 
       <div className="mx-auto w-full max-w-[820px] px-6 pb-8">
         <p className="border-t border-gray-200 pt-8 text-base leading-relaxed text-gray-600">
