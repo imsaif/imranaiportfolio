@@ -127,7 +127,9 @@ export default function CognitionCaseStudy() {
           A quiet interface for asking hard questions.
         </h1>
         <p className="mt-6 text-[20px] leading-[1.6] tracking-[-0.01em] text-text-secondary md:text-[22px]">
-          Conversational AI for officials who run a national education programme and answer to ministers for it. It is
+          Conversational AI for officials who run a national education programme and answer to ministers for it. It looks like a
+          chat. The difference is underneath: it answers only from the programme&rsquo;s own data, is held to the official
+          record, and never shows one state another state&rsquo;s numbers. It is
           live in Bayelsa and Jigawa States, Nigeria.{' '}
           <a
             href="https://newglobe.education/enterprise-ai.html"
