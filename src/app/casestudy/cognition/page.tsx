@@ -714,8 +714,25 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
+      <Section index="09" title="Building it with engineering">
+        <p>
+          I did not write the front end. The team had a front-end engineer, engineering leads and the solution
+          architect, and my job was to leave them as little as possible to interpret.
+        </p>
+        <p>
+          I sat in the engineering stand-up every day and reviewed that day&rsquo;s build the same afternoon. What I
+          found went in as tickets, not chat messages, so nothing depended on someone remembering a conversation.
+        </p>
+        <p>
+          The handover was a system rather than a set of pictures. Colour, type and spacing lived as tokens in Figma,
+          with a component library built on them. I also made a Figma Make document from the same tokens: a working
+          version engineers could click through and inspect instead of measuring screens. The front end took its
+          values from those tokens directly, which is why light and dark share one set and contrast held in both.
+        </p>
+      </Section>
+
       {/* ---------- 10 ---------- */}
-      <Section index="09" title="How accurate it had to be">
+      <Section index="10" title="How accurate it had to be">
         <p>
           The floor was 80% accuracy against Spotlight, the dashboard this audience already treats as the record, with 85% as the aim. The test was whether an answer matched the number the organisation had already agreed on.
         </p>
@@ -787,7 +804,7 @@ export default function CognitionCaseStudy() {
         This is more powerful than the dashboard. I am talking to my education system.
       </Pull>
 
-      <Section index="10" title="What shipped, and what did not">
+      <Section index="11" title="What shipped, and what did not">
         <p>
           Cognition was unveiled at the{' '}
           <a
