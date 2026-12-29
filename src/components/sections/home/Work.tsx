@@ -117,7 +117,7 @@ export default function Work() {
     <section id="work" aria-labelledby="h-work" className="mx-auto w-full max-w-[920px] px-6 pt-24">
       <div className="flex flex-col gap-6 border-t border-border pt-20">
         <div ref={headRef} className="flex flex-wrap items-baseline gap-4">
-          <h2 id="h-work" className="!mb-0 text-[32px] font-semibold leading-[1.2] tracking-[-0.02em] text-text-primary">
+          <h2 id="h-work" className="!mb-0 title-600 text-[36px] leading-[1.1] tracking-[-0.0425em] text-text-primary sm:text-[48px]">
             Work
           </h2>
           <HandNote>the ones I&apos;m proudest of</HandNote>
@@ -158,7 +158,7 @@ export default function Work() {
           {/* designwithclaude: no case study yet, so no link. */}
           <div className={`${card} flex flex-col md:col-start-3 md:row-span-2 md:row-start-1 md:!px-6`}>
             <p className={eyebrow}>designwithclaude · Claude plugin</p>
-            <p className="!mb-0 mt-4 text-[44px] font-bold leading-none tracking-[-0.03em] text-text-primary">200+</p>
+            <p className="!mb-0 mt-4 text-[44px] font-bold leading-none tracking-[-0.03em] text-text-primary">500+</p>
             <p className="!mb-0 mt-4 text-base leading-[1.65]">organisations use it, from its listing in Claude&apos;s plugin directory</p>
             <span
               aria-hidden="true"
