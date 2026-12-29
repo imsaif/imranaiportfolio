@@ -327,6 +327,76 @@ export function VoiceStrip() {
   );
 }
 
+/** Two calls made inside the build, each a small before and after drawn in code. */
+export function BuildCalls() {
+  const pane = (label: string, body: ReactNode) => (
+    <div>
+      <p className="mb-2 text-[13px] text-[#5b6475]">{label}</p>
+      {body}
+    </div>
+  );
+  const composer = (dark: boolean) => (
+    <div
+      aria-hidden
+      className={`flex h-[112px] items-end rounded-xl border p-3 ${dark ? 'border-[#1f3a8a] bg-[#14286b]' : 'border-[#dde2e9] bg-white'}`}
+    >
+      <div
+        className={`w-full rounded-[10px] border px-3 py-2.5 text-[13px] ${dark ? 'border-[#3b56a8] text-[#9fb0dd]' : 'border-[#cfd5de] text-[#5b6475]'}`}
+      >
+        Ask about your programme
+      </div>
+    </div>
+  );
+  const theme = (words: boolean) => (
+    <div aria-hidden className="flex h-[112px] items-center rounded-xl border border-[#dde2e9] bg-[#f7f8fa] px-4">
+      {words ? (
+        <div className="flex items-center gap-3 text-[13px] font-semibold text-text-primary">
+          <span className="hidden sm:inline">THEME</span>
+          <span className="flex overflow-hidden rounded-md border border-[#162036] text-[13px] font-medium">
+            <span className="bg-[#162036] px-2.5 py-1 text-white">Light</span>
+            <span className="px-2.5 py-1">Dark</span>
+          </span>
+        </div>
+      ) : (
+        <div className="flex w-full items-center justify-between text-[13px] text-text-primary">
+          <span>John Smith</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#162036" strokeWidth="1.8">
+            <path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" strokeLinejoin="round" />
+          </svg>
+        </div>
+      )}
+    </div>
+  );
+  const calls: { title: string; text: string; before: ReactNode; after: ReactNode }[] = [
+    {
+      title: 'White, not dark-first',
+      text: 'Engineering started dark-first, in brand colours. I argued it would fail contrast, and white became primary.',
+      before: composer(true),
+      after: composer(false),
+    },
+    {
+      title: 'Words, not a moon',
+      text: 'Testing replaced the sun-and-moon icon with the words Light and Dark.',
+      before: theme(false),
+      after: theme(true),
+    },
+  ];
+  return (
+    <div className={`${WIDE} mt-16 grid gap-10 md:grid-cols-2 md:gap-8`}>
+      {calls.map(c => (
+        <div key={c.title} className="rounded-2xl border border-[#e2e5ea] p-6">
+          <h4 className="text-[18px] font-semibold text-text-primary">{c.title}</h4>
+          <p className="mt-2 text-[16px] leading-[1.55] text-[#334155]">{c.text}</p>
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            {pane('Before', c.before)}
+            {pane('After', c.after)}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** The weekly testing loop. */
 export function TestingLoop() {
   const steps = [
@@ -383,6 +453,7 @@ const RAIL: [string, string][] = [
   ['change', 'Changing course'],
   ['d2', 'Being wrong'],
   ['d3', 'Testing'],
+  ['made', 'How it was made'],
   ['close', 'Unveiled'],
 ];
 

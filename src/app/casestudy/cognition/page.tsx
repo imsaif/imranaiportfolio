@@ -3,6 +3,7 @@
 import {
   Ask,
   BODY,
+  BuildCalls,
   CAP,
   Findings,
   H2,
@@ -427,6 +428,37 @@ export default function CognitionCaseStudy() {
         </div>
         <TestingLoop />
         <Findings rows={FINDINGS} />
+      </section>
+
+      {/* ---------- How it was made ---------- */}
+      <section id="made" className="scroll-mt-24 pt-24 md:pt-[120px]">
+        <div className={TEXT}>
+          <H2>How it was made</H2>
+          <p className={BODY}>
+            A front-end engineer built it, with the engineering leads and the solution architect. I sat in the daily
+            stand-up and reviewed each day&rsquo;s build, and what I found went in as tickets.
+          </p>
+        </div>
+        <figure className={`${WIDE} mt-12 grid items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-12`}>
+          <Screen bar={false}>
+            <Image
+              src="/images/casestudy/cognition/figma-file-clean.png"
+              alt="The Cognition Figma file zoomed out: rows of desktop, phone and tablet screens, and the app icon at every size"
+              width={1304}
+              height={1480}
+              sizes="(min-width: 1024px) 620px, 100vw"
+              className="h-auto w-full"
+            />
+          </Screen>
+          <figcaption>
+            <h3 className="text-[20px] font-bold text-text-primary">The handover was tokens</h3>
+            <p className="mt-3 text-[17px] leading-[1.6] text-[#334155]">
+              Colour, type and spacing in Figma, and a working prototype in Figma Make on the same tokens.
+            </p>
+            <p className={CAP}>The Figma file at handover: desktop, phone and tablet screens, and the app icon.</p>
+          </figcaption>
+        </figure>
+        <BuildCalls />
         <div className="mt-10">
           <DeviceRow
             groups={[
@@ -466,19 +498,6 @@ export default function CognitionCaseStudy() {
               },
             ]}
           />
-        </div>
-      </section>
-
-      {/* ---------- How it was made ---------- */}
-      <section className={`${WIDE} pt-24 md:pt-[120px]`}>
-        <div className="grid gap-4 border-t border-[#e2e5ea] pt-10 md:grid-cols-[280px_1fr] md:gap-12">
-          <h2 className="text-[20px] font-bold text-text-primary">How it was made</h2>
-          <p className="text-[17px] leading-[1.6] text-[#334155]">
-            A front-end engineer built it with the engineering leads and solution architect. I sat in the daily
-            stand-up, reviewed each day&rsquo;s build, and filed what I found as tickets. The handover was tokens in
-            Figma plus a working prototype on the same tokens. It installs as a web app on the Android tablets education
-            leaders already carry.
-          </p>
         </div>
       </section>
 
