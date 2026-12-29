@@ -392,7 +392,7 @@ export function Rail() {
   return (
     <nav
       aria-label="Sections"
-      className="cog-rail group fixed left-6 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-1.5 rounded-[10px] px-3 py-2.5 transition-[background,box-shadow] duration-200 ease-out focus-within:bg-white focus-within:shadow-[0_1px_2px_rgba(22,32,54,.06),0_12px_32px_-8px_rgba(22,32,54,.22)] hover:bg-white hover:shadow-[0_1px_2px_rgba(22,32,54,.06),0_12px_32px_-8px_rgba(22,32,54,.22)] min-[1360px]:flex"
+      className="cog-rail group fixed left-6 top-1/2 z-30 hidden min-w-[56px] -translate-y-1/2 flex-col gap-1 rounded-xl px-4 py-3.5 group-hover:min-w-[240px] hover:min-w-[240px] focus-within:min-w-[240px] transition-[background,box-shadow] duration-200 ease-out focus-within:bg-white focus-within:shadow-[0_1px_2px_rgba(22,32,54,.06),0_12px_32px_-8px_rgba(22,32,54,.22)] hover:bg-white hover:shadow-[0_1px_2px_rgba(22,32,54,.06),0_12px_32px_-8px_rgba(22,32,54,.22)] min-[1360px]:flex"
     >
       {RAIL.map(([id, label]) => {
         const on = id === active;
@@ -402,14 +402,14 @@ export function Rail() {
             href={`#${id}`}
             aria-label={label}
             aria-current={on ? 'true' : undefined}
-            className="flex h-[26px] items-center gap-3 whitespace-nowrap text-[14px] text-[#5b6475] hover:text-text-primary focus-visible:text-text-primary"
+            className="flex h-[34px] items-center gap-4 whitespace-nowrap pr-2 text-[16px] text-[#5b6475] hover:text-text-primary focus-visible:text-text-primary"
           >
-            <span aria-hidden className="block w-6 flex-none">
+            <span aria-hidden className="block w-8 flex-none">
               <i
                 className={`block h-0.5 rounded-sm transition-[width,background-color] duration-200 ease-out group-hover:bg-[#c3cad4] ${
                   on
-                    ? `w-6 ${onNavy ? 'bg-white' : 'bg-[#162036]'} group-hover:!bg-[#162036]`
-                    : `w-3 ${onNavy ? 'bg-white/50' : 'bg-[#c3cad4]'}`
+                    ? `w-8 ${onNavy ? 'bg-white' : 'bg-[#162036]'} group-hover:!bg-[#162036]`
+                    : `w-4 ${onNavy ? 'bg-white/50' : 'bg-[#c3cad4]'}`
                 }`}
               />
             </span>
