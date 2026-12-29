@@ -25,7 +25,7 @@ const SideNote = () => (
     <span className="block pl-9">
       I recently built an AI plugin at{' '}
       <Image src="/images/logos/anthropic.svg" alt="" width={24} height={24} className="mx-[3px] inline h-6 w-6 align-[-5px]" />
-      <b className="font-bold text-text-primary">Anthropic</b>&rsquo;s directory, now used by 200+ orgs worldwide.
+      <b className="font-bold text-text-primary">Anthropic</b>&rsquo;s directory, now used by 500+ orgs worldwide.
     </span>
   </>
 );
@@ -88,8 +88,17 @@ const HomeHero = () => {
       });
     };
 
+    // Play it once on every load, so visitors who never hover still see it.
+    const intro = window.setTimeout(() => {
+      if (busy) return;
+      busy = true;
+      start = performance.now();
+      raf = requestAnimationFrame(frame);
+    }, 1200);
+
     document.addEventListener('mousemove', onMove, { passive: true });
     return () => {
+      window.clearTimeout(intro);
       document.removeEventListener('mousemove', onMove);
       cancelAnimationFrame(raf);
     };
