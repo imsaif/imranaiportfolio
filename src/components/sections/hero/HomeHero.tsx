@@ -88,8 +88,17 @@ const HomeHero = () => {
       });
     };
 
+    // Play it once on every load, so visitors who never hover still see it.
+    const intro = window.setTimeout(() => {
+      if (busy) return;
+      busy = true;
+      start = performance.now();
+      raf = requestAnimationFrame(frame);
+    }, 1200);
+
     document.addEventListener('mousemove', onMove, { passive: true });
     return () => {
+      window.clearTimeout(intro);
       document.removeEventListener('mousemove', onMove);
       cancelAnimationFrame(raf);
     };
