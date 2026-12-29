@@ -83,6 +83,14 @@ public/
 
 ## Recent Sessions
 
+### Session 2026-12-29 (MacBook) - Cognition Rebuild, Title Type, Early Ventures, Résumé
+- **Pattern:** Case study rebuild, homepage type, new case studies, résumé facts
+- **Status:** Complete (PRs #35, #36, #33, #37 merged and live; #34 and #21 closed as superseded)
+- **Files Changed:** 47 (+1,903 / -719)
+- **Tests Added/Modified:** 0
+- **Notes:** `/casestudy/cognition` rebuilt decision-led from the canvas sketch (#35): new `parts.tsx` (Lite/Pro compare, reply cards, voice strip, testing loop, hover rail at ≥1360px), phone demo on phones and desktop demo on desktop, a "How it was made" section with the token handover, Figma phone screens, and the Commissioner's quote in the close. Homepage (#36): section titles now Satoshi 600 at 48/36px, -0.0425em, picked from 500/600/700 previews; static Satoshi stops at 500 and 700, so `.title-600` in `globals.css` loads `public/fonts/satoshi-variable.woff2`. The hero's "engineering" lift now also plays 1.2s after every load. designwithclaude count is 500+ orgs.
+- **Notes:** Servtude and Blue Angels case studies live with an "Earlier: ventures with NGOs" row under Work (#33; Blue Angels still has no pictures, they are in Drive). Résumé (#37): Imran left NewGlobe Jun 2026 and is now an Independent AI Architect (Jul 2026 →); NewGlobe dates closed on the résumé and the homepage timeline, which has no entry for the new role (no logo). aiux figure is 3,000+ monthly *visitors*, never "designers using"; 38 patterns.
+
 ### Session 2026-12-24 (MacBook) - Homepage Revamp from the C7/C8 Canvas
 - **Pattern:** Homepage rebuilt section by section from the Claude Design canvas (C7 hero, C8 below the fold)
 - **Status:** Complete (PRs #26 to #31, all merged and live)
