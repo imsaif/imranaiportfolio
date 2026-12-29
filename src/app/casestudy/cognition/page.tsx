@@ -1,7 +1,7 @@
 'use client';
 
 import { Pull, Readers, Section, Steps } from './sections';
-import { DeviceRow, FileWindow, StagedEmbed, StagedTwoUp } from './visuals';
+import { DeviceRow, StagedEmbed, StagedTwoUp } from './visuals';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 
@@ -25,52 +25,6 @@ const WELCOME = [
     note: 'Greets the education leader by name and asks about their own programme.',
   },
 ];
-
-const AUDIT: { what: string; ratio: string; pass: boolean }[] = [
-  { what: 'White text on the blue', ratio: '10.06:1', pass: true },
-  { what: 'Muted labels and the disclaimer', ratio: '5.16 to 6.65:1', pass: true },
-  { what: 'A white answer card on the blue', ratio: '9.2 to 10.1:1', pass: true },
-  { what: 'A tonal blue chip against the page', ratio: '1.28:1', pass: false },
-  { what: 'A tonal blue input field', ratio: '1.13:1', pass: false },
-  { what: 'NewGlobe\u2019s standard logo ink', ratio: '1.00:1', pass: false },
-  { what: 'Orange as a chart line', ratio: '2.99:1', pass: false },
-  { what: 'Table header bands and zebra rows', ratio: 'about 1.2:1', pass: false },
-];
-
-/** The blue-theme contrast audit, as measured. Thresholds: 4.5:1 text, 3:1 large text and graphics. */
-function ContrastAudit() {
-  return (
-    <div className="!my-8 overflow-hidden rounded-xl border border-gray-200">
-      <table className="w-full border-collapse text-left text-[15px] leading-[1.45]">
-        <caption className="sr-only">Contrast on NewGlobe blue, #1F3B90, against WCAG 2.1 AA</caption>
-        <thead>
-          <tr className="border-b border-gray-200 bg-gray-50 text-sm text-gray-600">
-            <th scope="col" className="px-4 py-3 font-medium">
-              On #1F3B90
-            </th>
-            <th scope="col" className="px-4 py-3 font-medium">
-              Contrast
-            </th>
-            <th scope="col" className="px-4 py-3 font-medium">
-              AA
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {AUDIT.map(({ what, ratio, pass }) => (
-            <tr key={what} className="border-b border-gray-100 last:border-0">
-              <td className="px-4 py-3 text-text-primary">{what}</td>
-              <td className="px-4 py-3 tabular-nums text-text-primary">{ratio}</td>
-              <td className={`px-4 py-3 font-medium ${pass ? 'text-text-primary' : 'text-[#b91c1c]'}`}>
-                {pass ? 'Pass' : 'Fail'}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
 
 const CLIPS: { src: string; who: string; role: string; quote: string }[] = [
   {
@@ -243,33 +197,20 @@ export default function CognitionCaseStudy() {
 
       {/* ================= Part 1: The problem ================= */}
 
-      {/* ---------- 01 ---------- */}
       <Section index="01" title="Data, not answers">
         <p>
           NewGlobe captured data daily across every school, and its dashboards were real and used. But a dashboard
           leaves the work to you: pick the filters, compare two views, work out what moved.
         </p>
         <p>
-          These officials had a question, a meeting in an hour and a phone in hand. They needed a sentence they could
-          say out loud.
+          Education leaders had a question, a meeting in an hour and a phone in hand. None are analysts, and none have
+          time to learn a tool. NewGlobe had persona research on them; my interviews on top of it gave three readers.
         </p>
       </Section>
 
       <Pull cite="Field note from the commercial team">
         A minister doesn&rsquo;t want a dashboard. They want an answer they can repeat in the next room.
       </Pull>
-
-      {/* ---------- 02 ---------- */}
-      <Section index="02" title="Three readers, one accountability">
-        <p>
-          Every decision traced back to who held the phone: senior people whose expertise is education policy. None are
-          analysts, and none have time to learn a tool.
-        </p>
-        <p>
-          NewGlobe already had persona research on this audience. I ran further interviews on top of it, and the three
-          groups below came out of that.
-        </p>
-      </Section>
 
       <Readers
         items={[
@@ -291,8 +232,7 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
-      {/* ---------- 03 ---------- */}
-      <Section index="03" title="What we tried before a conversation">
+      <Section index="02" title="What we tried before a conversation">
         <p>Three other shapes came before a conversation.</p>
         <Steps
           items={[
@@ -342,48 +282,28 @@ export default function CognitionCaseStudy() {
 
       {/* ================= Part 2: The decisions ================= */}
 
-      <Section index="04" title="The decision: two modes, not three">
+      <Section index="03" title="Two modes, not three">
         <p>
           The solution architect proposed three effort levels: low, medium and high. Accurate, but an education leader
-          has no way to judge how hard a model is working.
+          has no way to judge how hard a model is working. I proposed two modes named for the question. Lite answers
+          fast, for a number you can check yourself. Pro checks its own work first, for a decision you plan to act on.
+          Lite was what people used.
         </p>
         <p>
-          I proposed two modes named for the question, and worked it through with the product director and the solution
-          architect. Lite answers fast, for a number you can check yourself. Pro checks its own work first, for a
-          decision you plan to act on. We designed for 30 seconds in Lite and 60 to 90 in Pro.
-        </p>
-        <p>Every answer shows the mode that produced it. We tracked the switch, and Lite was what people used.</p>
-        <p>
-          Pro shows its working: what it compared, and the step where it checks itself. How much to show took three
-          attempts.
+          Pro shows its working, folded to one line once the answer arrives; that took three attempts. Answers read as
+          prose, modelled on a well-set annual report, in each programme&rsquo;s own terms, and I wrote the voice
+          guidelines.
         </p>
         <p>
-          I brought in the patterns I had been recording in{' '}
+          The patterns I had been recording in{' '}
           <a
             href="/casestudy/aiex"
             className="border-b border-gray-400 text-text-primary transition-colors hover:border-gray-900"
           >
             aiuxdesign.guide
           </a>
-          : how an assistant shows its working, declines, and says what it is unsure of. They gave the team shared names
-          for decisions otherwise argued from taste.
+          gave the team shared names for these decisions, instead of arguing from taste.
         </p>
-        <Steps
-          items={[
-            {
-              label: 'Two separate boxes',
-              body: 'A thinking indicator above a list of steps: two containers competing before the answer arrived.',
-            },
-            {
-              label: 'One merged box',
-              body: 'One panel with the active step and a timer. It stayed open afterwards and pushed the answer down.',
-            },
-            {
-              label: 'Collapse on completion',
-              body: 'It folds to one line, how long it thought and how many steps, and opens again on a tap.',
-            },
-          ]}
-        />
       </Section>
 
       {/* The switch itself, from the design file: each mode explains itself on hover, in terms of the job rather
@@ -432,22 +352,7 @@ export default function CognitionCaseStudy() {
         />
       </div>
 
-      <Section index="05" title="What a good answer looks like">
-        <p>
-          Answers read as prose: a chart for a trend, a table where the content is a table, and a sentence saying what
-          it means. No chat bubbles or AI decoration. The model was a well-set annual report, a document this audience
-          already trusts.
-        </p>
-        <p>
-          I wrote the voice guidelines: what it calls things, how much it hedges, how it declines and how long it runs.
-        </p>
-        <p>
-          Terms differ by programme: streams and arms, pupils and students, head teacher and school leader. Cognition
-          maps what you type to one term for the data, then answers in your programme&rsquo;s words.
-        </p>
-      </Section>
-
-      <Section index="06" title="Designing for being wrong">
+      <Section index="04" title="Designing for being wrong">
         <p>
           The floor was 80% accuracy against Spotlight, the dashboard this audience treats as the record. At 80%, one
           answer in five could still be off, and an education leader about to repeat it to a minister needs to know when
@@ -502,77 +407,31 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
-      {/* The feedback control, from the design file at full size. */}
-      <StagedTwoUp
-        variant="bare"
-        size="narrow"
-        sizes="(max-width: 640px) 100vw, 320px"
-        caption="The feedback control. Hover names it, and a marked answer stays marked."
-        items={[
-          {
-            src: '/images/casestudy/cognition/feedback-good-hover.png',
-            alt: 'Under an answer, the thumbs-up control with a Good response label above it',
-            label: 'Hover: the control says what it does',
-            width: 320,
-            height: 159,
-          },
-          {
-            src: '/images/casestudy/cognition/feedback-bad-marked.png',
-            alt: 'The thumbs-down filled in red, with a Bad response label above it',
-            label: 'Marked: the flag stays visible',
-            width: 320,
-            height: 159,
-          },
-        ]}
-      />
-
       {/* ================= Part 3: How it was made ================= */}
 
-      <Section index="07" title="Building it with engineering">
-        <p>A front-end engineer built it, with the engineering leads and the solution architect.</p>
+      <Section index="05" title="How it was made">
         <p>
-          I sat in the engineering stand-up every day and reviewed each day&rsquo;s build. What I found went in as
-          tickets, not chat messages, so nothing depended on someone remembering a conversation.
+          A front-end engineer built it, with the engineering leads and the solution architect. I sat in the daily
+          stand-up and reviewed each day&rsquo;s build, and what I found went in as tickets. The handover was tokens:
+          colour, type and spacing in Figma, and a working prototype in Figma Make on the same tokens.
         </p>
         <p>
-          The handover was tokens. Colour, type and spacing lived in Figma with a component library on top, and I built
-          a working prototype in code with Figma Make, on the same tokens, so engineers could use and inspect it. The
-          front end used those tokens directly.
-        </p>
-      </Section>
-
-      {/* The whole design file, as a window the page scrolls through. Sits mid-page as a break between the
-          failure work in 05 and the language work in 06. */}
-      <FileWindow
-        src="/images/casestudy/cognition/figma-file-clean.png"
-        alt="The Cognition design file zoomed out: rows of desktop screens, mobile and tablet sets with notes beside them, and icon rounds"
-        caption="The design file: about 120 screens, every state and device size, with notes beside each."
-        width={1304}
-        height={1480}
-      />
-
-      <Section index="08" title="Getting it used">
-        <p>
-          Officials work from Android tablets, where an app is an icon on the home screen. So Cognition installs as a
-          web app, on the same shell as NewGlobe&rsquo;s Spotlight dashboard.
+          About 25 people inside NewGlobe tested the first release: 10 asking real questions and 15 checking answers
+          against Spotlight. We met weekly, and fixes went into the next build. Testing removed the programme selector I
+          had designed, made logout always visible, and replaced the sun-and-moon icon with the words Light and Dark.
         </p>
         <p>
-          The design work was around that shell: 15 icon sizes, splash screens held to a 3-second cold start, layouts
-          from 360 pixels to tablet, and a sidebar that becomes a drawer. It still needs a connection.
+          Engineering started dark-first, in brand colours. I argued it would fail contrast, and white became primary.
+          When a blue theme was requested, I measured NewGlobe&rsquo;s blue against WCAG 2.1 AA first: text passed, but
+          chips, inputs and most chart colours failed. The team dropped blue.
         </p>
         <p>
-          Voice lands in the composer as editable text instead of sending. Speech recognition handles these accents
-          poorly, and a misheard question gets a confident answer about the wrong district.
-        </p>
-        <p>
-          We skipped an in-product tour. Marketing ran live online training instead, from material I made, and the
-          narrow scope meant one session covered it.
+          Education leaders work from Android tablets, so Cognition installs as a web app, from 360 pixels up to tablet.
+          Voice lands as editable text instead of sending, because a misheard question gets a confident answer about the
+          wrong district.
         </p>
       </Section>
 
-      {/* One pinned strip for every device screen. The page holds while the row
-          scrolls sideways, and the caption follows whichever set is in view. The
-          PWA tablet exports draw their own bodies; the rest get a drawn bezel. */}
       <DeviceRow
         groups={[
           {
@@ -646,45 +505,13 @@ export default function CognitionCaseStudy() {
         ]}
       />
 
-      <Section index="09" title="Proof over opinion">
-        <p>
-          About 25 people inside NewGlobe tested the first release: 10 asking real questions and 15 checking answers
-          against Spotlight. We met weekly, and what they hit went into the next build. Education leaders followed in a
-          staged rollout, about 20 per programme.
-        </p>
-        <p>What testing changed:</p>
-        <Steps
-          items={[
-            {
-              label: 'The programme selector, removed',
-              body: 'I had designed one at the start. Now each person lands in their own programme.',
-            },
-            {
-              label: 'Logout, always visible',
-              body: 'It sat behind a click, and nobody found it.',
-            },
-            {
-              label: 'Theme, in words',
-              body: 'The sun-and-moon icon meant nothing; it now says Light and Dark.',
-            },
-          ]}
-        />
-        <p>
-          Engineering started dark-first, in NewGlobe&rsquo;s brand colours. I argued it would fail contrast, and white
-          became the primary theme. When a blue theme was requested, I measured NewGlobe&rsquo;s blue (#1F3B90) against
-          WCAG 2.1 AA first. Text passed; most of the rest failed.
-        </p>
-        <ContrastAudit />
-        <p>The team dropped blue. White stayed primary.</p>
-      </Section>
-
       {/* ================= Part 4: The outcome ================= */}
 
       <Pull cite="Hon. Gentle Emelah, Commissioner for Education, Bayelsa State, quoted by NewGlobe">
         This is more powerful than the dashboard. I am talking to my education system.
       </Pull>
 
-      <Section index="10" title="Unveiled in London">
+      <Section index="06" title="Unveiled in London">
         <p>
           Cognition was unveiled at the{' '}
           <a
