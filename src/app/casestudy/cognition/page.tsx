@@ -130,8 +130,8 @@ export default function CognitionCaseStudy() {
           A quiet interface for asking hard questions.
         </h1>
         <p className="mt-5 text-[20px] leading-[1.5] text-[#334155] md:text-[22px]">
-          Conversational AI that answers government education leaders from their own programme data, and never shows
-          one state another&rsquo;s numbers.
+          Conversational AI that answers government education leaders from their own programme data, and never shows one
+          state another&rsquo;s numbers.
         </p>
         <dl className="mt-11 grid gap-6 border-t border-[#e2e5ea] pt-7 sm:grid-cols-3 sm:gap-8">
           {OUTCOME.map(([k, v]) => (
@@ -254,16 +254,34 @@ export default function CognitionCaseStudy() {
       </section>
 
       {/* ---------- Changing course ---------- */}
-      <section id="change" className={`${TEXT} scroll-mt-24 pt-24`}>
-        <h2 className="mb-[18px] text-[26px] font-bold leading-[1.2] text-text-primary md:text-[32px]">
-          I dropped my own design: one address per programme, not a picker.
-        </h2>
-        <p className={BODY}>
-          I designed one Cognition with a programme selector. The data was already split by programme, and the team
-          worried a picker would add friction: leaders might not relate to choosing a programme, or switch easily
-          between them. After feedback from the Product Director, the CTO and the field team, I backed the simpler
-          route: each programme gets its own address, showing only its data.
-        </p>
+      <section
+        id="change"
+        className={`${TEXT} scroll-mt-24 pt-24 md:grid md:grid-cols-[1fr_240px] md:items-center md:gap-12`}
+      >
+        <div>
+          <h2 className="mb-[18px] text-[26px] font-bold leading-[1.2] text-text-primary md:text-[32px]">
+            I dropped my own design: one address per programme, not a picker.
+          </h2>
+          <p className={BODY}>
+            I designed one Cognition with a programme selector. The data was already split by programme, and the team
+            worried a picker would add friction: leaders might not relate to choosing a programme, or switch easily
+            between them. After feedback from the Product Director, the CTO and the field team, I backed the simpler
+            route: each programme gets its own address, showing only its data.
+          </p>
+        </div>
+        <figure className="mx-auto mt-10 w-[240px] md:mt-0">
+          <div className="overflow-hidden rounded-[22px] border-[6px] border-[#162036] bg-white">
+            <Image
+              src="/images/casestudy/cognition/phone-jigawa-home.png"
+              alt="Cognition on a phone for JigawaUNITE: the programme logo, Hello, John, and one suggested question"
+              width={328}
+              height={730}
+              sizes="240px"
+              className="block h-auto w-full"
+            />
+          </div>
+          <figcaption className={`${CAP} text-center`}>JigawaUNITE&rsquo;s own address, in the Figma file.</figcaption>
+        </figure>
       </section>
 
       {/* ---------- Decision 2 ---------- */}
@@ -283,7 +301,10 @@ export default function CognitionCaseStudy() {
               <Ask size="md">Show me the worst performing school in the last term</Ask>
               <Reply>
                 <div className="text-[16px] leading-[1.6]">
-                  <p>I need to clarify what you mean by &ldquo;worst performing.&rdquo; Here are the main indicators available:</p>
+                  <p>
+                    I need to clarify what you mean by &ldquo;worst performing.&rdquo; Here are the main indicators
+                    available:
+                  </p>
                   <ol className="my-3 ml-[22px] list-decimal">
                     <li>
                       <b>Lesson completion</b>: scheduled lessons actually taught
@@ -372,6 +393,20 @@ export default function CognitionCaseStudy() {
           </div>
         </figure>
 
+        <figure className={`${WIDE} mt-24 md:mt-[104px]`}>
+          <Image
+            src="/images/casestudy/cognition/phone-trio.png"
+            alt="Three phone screens from the Figma file: an answer with a lesson completion chart, the menu drawer with history, theme and logout, and the composer listening to voice"
+            width={1812}
+            height={1278}
+            sizes="(min-width: 1200px) 1152px, 100vw"
+            className="h-auto w-full rounded-2xl"
+          />
+          <figcaption className={CAP}>
+            From the Figma file, at phone width: an answer with its chart, the menu, and voice listening.
+          </figcaption>
+        </figure>
+
         <VoiceStrip />
       </section>
 
@@ -393,7 +428,8 @@ export default function CognitionCaseStudy() {
             groups={[
               {
                 frame: 'none',
-                caption: 'Education leaders work from Android tablets, so Cognition installs as a web app, from 360 pixels up to tablet.',
+                caption:
+                  'Education leaders work from Android tablets, so Cognition installs as a web app, from 360 pixels up to tablet.',
                 items: [
                   {
                     src: '/images/casestudy/cognition/tablet-install-prompt.png',
