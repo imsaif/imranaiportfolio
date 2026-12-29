@@ -657,8 +657,8 @@ export function DeviceRow({ groups }: { groups: StripGroup[] }) {
                 alt={item.alt}
                 width={item.width}
                 height={item.height}
-                sizes="200px"
-                className="block h-[220px] w-auto md:h-[260px]"
+                sizes="(min-width: 1024px) 360px, 240px"
+                className="block h-[220px] w-auto md:h-[420px] lg:h-[520px]"
               />
             </button>
             <span className="mt-2 text-xs text-gray-600">{item.label}</span>
