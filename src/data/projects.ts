@@ -102,9 +102,8 @@ export const projects: Project[] = [
     role: 'Design lead, with a product director, solution architect and engineers',
     // Same figures as the case study's opening paragraph.
     figures: [
-      { value: '222', label: 'schools' },
-      { value: '41,000', label: 'pupils' },
-      { value: 'Bayelsa', label: 'State, Nigeria' },
+      { value: '2', label: 'states live' },
+      { value: 'Bayelsa', label: 'and Jigawa, Nigeria' },
     ],
     detail: {
       problem:

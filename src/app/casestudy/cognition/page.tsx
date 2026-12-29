@@ -1,709 +1,566 @@
 'use client';
 
-import { Pull, Readers, Section, Shipped, Steps } from './sections';
-import { DeviceStrip, FileWindow, StagedEmbed, StagedTwoUp } from './visuals';
+import {
+  Ask,
+  BODY,
+  BuildCalls,
+  CAP,
+  Findings,
+  H2,
+  ModesCompare,
+  PatternLink,
+  PhoneDemo,
+  Rail,
+  Reply,
+  ReplyCard,
+  Screen,
+  TAG,
+  TestingLoop,
+  TEXT,
+  VoiceStrip,
+  WIDE,
+} from './parts';
+import { DeviceRow, StagedEmbed } from './visuals';
 import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 
-const META: { label: string; value: string }[] = [
-  { label: 'Role', value: 'Design lead' },
-  { label: 'Scope', value: 'Research, product design, design system' },
-  { label: 'Timeline', value: 'Nov 2025 \u2013 May 2026' },
-  { label: 'Team', value: 'Product director, solution architect, engineers' },
+import Image from 'next/image';
+
+import StoryVideo from './StoryVideo';
+
+const LINK = 'border-b border-gray-400 text-text-primary transition-colors hover:border-gray-900';
+
+const CLIPS: { src: string; who: string; role: string; quote: string }[] = [
+  {
+    src: 'ng-jigawa-delegation',
+    who: 'Jigawa State\u2019s delegation',
+    role: 'asked to stand by Dr Shannon May',
+    quote: 'Some of those people are in the room. From Jigawa State, please stand up.',
+  },
+  {
+    src: 'ng-shannon-cognition',
+    who: 'Jay Kimmelman, co-founder, NewGlobe',
+    role: 'presenting to ministers, with Dr Shannon May speaking',
+    quote: 'They can use Cognition to do deep analysis and have complex reports in seconds.',
+  },
+  {
+    src: 'ng-commissioner-emelah',
+    who: 'HCE Gentle Emelah',
+    role: 'Commissioner of Education, Bayelsa State',
+    quote:
+      'I interact with Cognition, and Cognition gives me what I need in a split second. For me, it\u2019s a great leap educationally.',
+  },
+  {
+    src: 'ng-haruna-musa',
+    who: 'Haruna Musa',
+    role: 'Executive Chairman, Universal Basic Education Board, Jigawa State',
+    quote: 'We have a tool already on NewGlobe, which is called the Cognitive AI.',
+  },
+];
+
+const OUTCOME: [string, string][] = [
+  ['Live', 'in Bayelsa and Jigawa States, Nigeria'],
+  ['Unveiled', 'at the Education World Forum, London, May 2026'],
+  ['Design lead', 'with NewGlobe\u2019s product and engineering leads'],
+];
+
+const READERS: [string, string][] = [
+  ['Ministry leaders', 'A short, defensible answer for cabinet and the press.'],
+  ['Regional directors', 'Their region against last term, before a 9am briefing.'],
+  ['Programme leads', 'Brief upward, intervene downward, fast.'],
+];
+
+const TRIED: [string, string][] = [
+  ['A smarter dashboard', 'The numbers stay somewhere you have to go and find.'],
+  ['A WhatsApp bot', 'A government system in personal WhatsApp, with no owner.'],
+  ['A desktop app', 'Always running felt like being watched.'],
+];
+
+const WELCOME = [
+  {
+    when: 'January 2026',
+    src: '/images/casestudy/cognition/welcome-jan-2026-crop.png',
+    alt: 'January 2026: Welcome to Cognition, a paragraph about the product, and four sample prompts naming KwaraLEARN, JigawaUNITE and BayelsaPRIME',
+    note: 'Explains itself in a paragraph. The prompts read like database queries.',
+    pattern: false,
+  },
+  {
+    when: 'May 2026',
+    src: '/images/casestudy/cognition/welcome-may-2026-crop.png',
+    alt: 'May 2026: Hello, Tosin. Ask anything about your programmes, and three suggested questions about Jigawa',
+    note: 'Greets the education leader by name and asks about their own programme.',
+    pattern: true,
+  },
+];
+
+const FINDINGS: [string, string, string][] = [
+  [
+    'Slow answers',
+    'Early builds took eight to ten minutes to answer. The target was 30 seconds.',
+    'A status line shows each step, so a long wait reads as working, not frozen. Lite became the default.',
+  ],
+  [
+    'Leaky programme lines',
+    'Answers needed firmer walls between one programme\u2019s data and another\u2019s.',
+    'Stricter guardrails: no phrasing returns data from a programme you don\u2019t have.',
+  ],
+  ['Hidden logout', 'It sat behind a click, and nobody found it.', 'Logout always visible.'],
+  [
+    'Blue theme',
+    'A blue theme was requested.',
+    'I measured the brand blue first: text passed, controls and charts failed. White stayed.',
+  ],
 ];
 
 /**
  * Cognition: conversational AI for government education leaders at NewGlobe.
  *
- * The product is public: NewGlobe unveiled it at the Education World Forum in
- * May 2026. Screens are the design files, running on synthetic figures. The
- * partner data behind it is not mine to publish.
+ * Decision-led: the outcome first, a short problem band, then three decisions, each a claim
+ * headline with the screen that proves it. The product is public: NewGlobe unveiled it at the
+ * Education World Forum in May 2026. Screens are design files or rebuilt from the running build,
+ * on synthetic figures; no real school or person is named.
  */
 export default function CognitionCaseStudy() {
   return (
-    <main className="bg-white pb-8 pt-28 md:pt-32">
+    <main className="bg-white pb-8 pt-28 md:pt-32 [&_p]:!mb-0">
+      <Rail />
+
       {/* ---------- Opening ---------- */}
-      <header className="mx-auto w-full max-w-[820px] px-6">
-        <p className="text-sm font-medium text-gray-600">Cognition &middot; NewGlobe</p>
-        <h1 className="mt-5 text-[40px] font-bold leading-[1.05] tracking-[-0.03em] text-text-primary md:text-[56px]">
+      <header className={TEXT}>
+        <p className="text-[17px] text-[#5b6475]">Cognition, NewGlobe, 2026</p>
+        <h1 className="mt-4 text-[40px] font-bold leading-[1.04] tracking-[-0.02em] text-text-primary md:text-[64px]">
           A quiet interface for asking hard questions.
         </h1>
-        <p className="mt-6 text-[20px] leading-[1.6] tracking-[-0.01em] text-text-secondary md:text-[22px]">
-          Conversational AI for officials who run a national education programme and answer to ministers for it. In
-          Bayelsa State, Nigeria, it reports on 222 schools and 41,000 pupils.{' '}
-          <a
-            href="https://newglobe.education/enterprise-ai.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border-b border-gray-400 text-text-primary transition-colors hover:border-gray-900"
-          >
-            NewGlobe
-          </a>{' '}
-          unveiled it at the{' '}
-          <a
-            href="https://www.theewf.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border-b border-gray-400 text-text-primary transition-colors hover:border-gray-900"
-          >
-            Education World Forum
-          </a>{' '}
-          in London, to applause from education ministers of more than 100 nations. I led the design from problem
-          framing to the shipped interface.
+        <p className="mt-5 text-[20px] leading-[1.5] text-[#334155] md:text-[22px]">
+          Conversational AI that answers government education leaders from their own programme data, and never shows one
+          state another&rsquo;s numbers.
         </p>
-
+        <dl className="mt-11 grid gap-6 border-t border-[#e2e5ea] pt-7 sm:grid-cols-3 sm:gap-8">
+          {OUTCOME.map(([k, v]) => (
+            <div key={k}>
+              <dt className="text-[24px] font-bold text-text-primary md:text-[26px]">{k}</dt>
+              <dd className="mt-1 text-[15px] leading-[1.5] text-[#5b6475]">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        {/* Phones and laptops only: on wide screens the rail does this job. */}
+        <p className="mt-6 text-[17px] leading-[1.6] text-[#5b6475] min-[1360px]:hidden">
+          Inside:{' '}
+          <a href="#d1" className={LINK}>
+            two modes named for the question
+          </a>
+          ,{' '}
+          <a href="#d2" className={LINK}>
+            saying so when it can&rsquo;t answer
+          </a>
+          , and{' '}
+          <a href="#d3" className={LINK}>
+            letting testing settle arguments
+          </a>
+          .
+        </p>
       </header>
 
-      <dl className="mx-auto mt-14 grid w-full max-w-6xl grid-cols-2 gap-x-14 gap-y-10 border-t border-gray-200 px-6 pt-10 sm:grid-cols-4">
-        {META.map(({ label, value }) => (
-          <div key={label}>
-            <dt className="text-sm text-gray-600">{label}</dt>
-            <dd className="mt-2 text-[17px] font-medium leading-[1.45] tracking-[-0.01em] text-text-primary md:text-[18px]">
-              {value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <div className="mt-14">
-        {/* The product itself, running, rather than a picture of it. It opens on
-            the welcome screen the case study goes on to describe, then plays one
-            question through both modes.
-            CAPTION IS THE ORIGINAL FIGURE'S. It describes the opening screen
-            only, while the demo now runs past it. Imran to revise. */}
-        <StagedEmbed
-          src="/mockups/cognition/prompt-to-answer/index.html?scene=lite"
-          title="Cognition: a question picked from the opening screen, answered in Lite"
-          ratio="1400 / 720"
-          eager
-          caption="The opening screen. Three example questions do the work an empty text box cannot. Cognition was designed for NewGlobe first, with programme branding applied on top: the same product, themed per state. These are the NewGlobe base screens."
-        />
+      <div className={`${WIDE} mt-14`}>
+        <StoryVideo />
       </div>
 
-      {/* ---------- 01 ---------- */}
-      <Section index="01" title="Data, not answers">
-        <p>
-          NewGlobe held one of the richest education datasets anywhere, captured daily across every school, and the dashboards on top of it were real and used. They answered a different question. A dashboard leaves the interpretation to you: pick the filters, cross-reference two views, work out which district moved and why. That is analyst work, and this audience has no time for it.
-        </p>
-        <p>
-          They had a specific question, a meeting in an hour and a phone in hand. The gap was never access to the data. It was the distance between a chart and a sentence they could say out loud.
-        </p>
-      </Section>
+      {/* ---------- The problem ---------- */}
+      <section id="problem" className="mt-24 scroll-mt-24 bg-[#f5f6f8] py-20 md:mt-[120px] md:py-24">
+        <div className={`${WIDE} grid gap-10 md:grid-cols-[1.1fr_1fr] md:gap-[72px]`}>
+          <blockquote>
+            <p className="text-[28px] font-bold leading-[1.22] text-text-primary md:text-[36px]">
+              &ldquo;A minister doesn&rsquo;t want a dashboard. They want an answer they can repeat in the next
+              room.&rdquo;
+            </p>
+            <cite className={`${CAP} block not-italic`}>Field note from the commercial team</cite>
+          </blockquote>
+          <p className={BODY}>
+            NewGlobe&rsquo;s dashboards were real and used, but they leave the work to you. Education leaders had a
+            question, a meeting in an hour and a phone in hand. My interviews, on top of NewGlobe&rsquo;s persona
+            research, gave three readers.
+          </p>
+        </div>
 
-      <Pull cite="Field note from the commercial team">
-        A minister doesn&rsquo;t want a dashboard. They want an answer they can repeat in the next room.
-      </Pull>
+        <ul className={`${WIDE} mt-16 grid gap-8 sm:grid-cols-3 sm:gap-12`}>
+          {READERS.map(([who, need]) => (
+            <li key={who}>
+              <p className="text-[20px] font-bold text-text-primary">{who}</p>
+              <p className="mt-1.5 text-[17px] leading-[1.6] text-[#334155]">{need}</p>
+            </li>
+          ))}
+        </ul>
 
-      {/* ---------- 02 ---------- */}
-      <Section index="02" title="Three readers, one accountability">
-        <p>
-          Every decision traced back to who was holding the phone: senior people in their forties and fifties whose expertise is education policy, not software. All three groups answer upward, none are analysts, and none have time to learn a tool. The unfamiliarity sits with the tool, not with them.
-        </p>
-        <p>
-          NewGlobe already held extensive persona research on this audience, and I ran a further round of interviews on top of it. The three below came out of that work, so the shape of the product was settled before anything was built.
-        </p>
-      </Section>
+        <div className={`${WIDE} mt-20`}>
+          <h2 className="text-[24px] font-bold text-text-primary">Before chat, we tried three other shapes.</h2>
+          <ul className="mt-[18px] grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {TRIED.map(([t, d]) => (
+              <li key={t} className="rounded-[14px] border border-[#e2e5ea] bg-white p-[22px]">
+                <p className="text-[15px] text-[#5b6475]">Dropped</p>
+                <p className="mt-1.5 text-[18px] font-semibold text-text-primary">{t}</p>
+                <p className={CAP}>{d}</p>
+              </li>
+            ))}
+            <li className="rounded-[14px] border border-[#162036] bg-[#162036] p-[22px] text-white">
+              <p className="text-[15px] text-[#c9d0dc]">Chosen</p>
+              <p className="mt-1.5 text-[18px] font-semibold">A chat behind a NewGlobe login</p>
+              <p className="mt-3 text-[15px] leading-[1.5] text-[#c9d0dc]">
+                Settled who owned it and who could see what.
+              </p>
+            </li>
+          </ul>
 
-      <Readers
-        items={[
-          {
-            who: 'Ministry officials',
-            need: 'Speak about education to cabinet, parliament and the press. Need a short, defensible answer, not a spreadsheet.',
-            constraint: 'Speaks in public, not in software',
-          },
-          {
-            who: 'Regional directors',
-            need: 'Run schools at scale. Want their region compared to last term, before a 9am briefing.',
-            constraint: 'Patchy connectivity',
-          },
-          {
-            who: 'Programme leads',
-            need: 'The bridge between NewGlobe and the partner government. Brief upward, intervene downward, fast.',
-            constraint: 'Multi-stakeholder load',
-          },
-        ]}
-      />
+          <figure className="mt-14 grid gap-10 md:grid-cols-2 md:gap-8">
+            {WELCOME.map(w => (
+              <div key={w.when}>
+                <p className={TAG}>{w.when}</p>
+                <Screen>
+                  <Image
+                    src={w.src}
+                    alt={w.alt}
+                    width={900}
+                    height={562}
+                    sizes="(max-width: 768px) 100vw, 560px"
+                    className="h-auto w-full"
+                  />
+                </Screen>
+                <p className={CAP}>
+                  {w.note}
+                  {w.pattern ? <PatternLink name="Contextual Assistance" slug="contextual-assistance" /> : null}
+                </p>
+              </div>
+            ))}
+          </figure>
+        </div>
+      </section>
 
-      {/* ---------- 03 ---------- */}
-      <Section index="03" title="What we tried before a conversation">
-        <p>
-          A conversation was not the obvious answer. Three other shapes were explored before it.
-        </p>
-        <Steps
-          items={[
-            {
-              label: 'A smarter dashboard',
-              body: 'The cheapest to build, and it kept the original problem: the numbers are still somewhere you have to go and find. A minister does not apply filters, and should not have to.',
-            },
-            {
-              label: 'A WhatsApp bot',
-              body: 'It met officials where they already were, phone in hand. It also put a government system inside a teacher\u2019s personal WhatsApp, and neither the privacy exposure nor who owned that thread had a good answer.',
-            },
-            {
-              label: 'A desktop app built around a teacher\u2019s persona',
-              body: 'The closest to a product with a personality. It ran into a reasonable fear that anything installed and always running was NewGlobe, or the government, watching. We dropped the shape rather than argue with the suspicion.',
-            },
-          ]}
-        />
-        <p>
-          What won was a chat at a URL. It sits behind a login on NewGlobe&rsquo;s own domain, carrying NewGlobe&rsquo;s
-          identity, which answers the ownership and surveillance questions the other three shapes could not.
-        </p>
-        <p>
-          That login carries the access rules. A user cannot retrieve data for a programme they are not cleared for, under any phrasing, and asking sideways returns a refusal that names the programmes they do have. No official sees another state&rsquo;s numbers, or a control hinting they might. Chat history belongs to the individual, so nobody browses a colleague&rsquo;s questions.
-        </p>
-      </Section>
+      {/* ---------- Decision 1 ---------- */}
+      <section id="d1" className="scroll-mt-24 pt-24 md:pt-[120px]">
+        <div className={TEXT}>
+          <H2>Two modes named for the question, not the model.</H2>
+          <p className={BODY}>
+            The proposal was three effort levels, which an education leader has no way to judge. I proposed Lite, for a
+            number you can check yourself, and Pro, which checks its own work first, for a decision you plan to act on.
+            Lite was what people used.
+          </p>
+        </div>
+        <ModesCompare />
+        <div className={`${WIDE} mt-10 hidden md:block`}>
+          <StagedEmbed
+            src="/mockups/cognition/prompt-to-answer/index.html?scene=full"
+            title="Cognition: a question answered in Lite, then a follow-up in Pro"
+            ratio="1400 / 720"
+            caption="One question answered in Lite, then a follow-up in Pro, with its working folded to one line above the answer."
+          />
+        </div>
+        <div className="mt-12 md:hidden">
+          <PhoneDemo />
+        </div>
+      </section>
 
-      <Pull>
-        A conversation was not a familiar form for this audience either. It is why the opening screen leads with
-        example questions instead of an empty box: the blank prompt is the part of chat they cannot use.
-      </Pull>
+      {/* ---------- Changing course ---------- */}
+      <section
+        id="change"
+        className={`${TEXT} scroll-mt-24 pt-24 md:grid md:grid-cols-[1fr_240px] md:items-center md:gap-12`}
+      >
+        <div>
+          <h2 className="mb-[18px] text-[26px] font-bold leading-[1.2] text-text-primary md:text-[32px]">
+            I dropped my own design: one address per programme, not a picker.
+          </h2>
+          <p className={BODY}>
+            I designed one Cognition with a programme selector. The data was already split by programme, and the team
+            worried a picker would add friction: leaders might not relate to choosing a programme, or switch easily
+            between them. After feedback from the Product Director, the CTO and the field team, I backed the simpler
+            route: each programme gets its own address, showing only its data.
+          </p>
+        </div>
+        <figure className="mx-auto mt-10 w-[240px] md:mt-0">
+          <div className="overflow-hidden rounded-[22px] border-[6px] border-[#162036] bg-white">
+            <Image
+              src="/images/casestudy/cognition/phone-jigawa-home.png"
+              alt="Cognition on a phone for JigawaUNITE: the programme logo, Hello, John, and one suggested question"
+              width={328}
+              height={730}
+              sizes="240px"
+              className="block h-auto w-full"
+            />
+          </div>
+          <figcaption className={`${CAP} text-center`}>JigawaUNITE&rsquo;s own address, in the Figma file.</figcaption>
+        </figure>
+      </section>
 
-      {/* ---------- 04 ---------- */}
-      <Section index="04" title="The decision: a tool that says no">
-        <p>
-          The obvious build was a capable assistant that answers whatever it is asked. Leadership decided on the opposite, and it
-          became the shape of the whole product: Cognition answers about programme data and declines everything else.
-          My part was how it says no: out loud, citing its scope.
-        </p>
-        <p>
-          Refusal is usually treated as a failure state to be minimised. Here it was the feature. An assistant that
-          visibly declines is one an official can put in front of a minister without rehearsing it first.
-        </p>
-        <Steps
-          items={[
-            {
-              label: 'Trust',
-              body: 'Officials learn the edges of the tool in one turn. No invented policy, no opinion on a rival programme, no drift into territory nobody signed off.',
-            },
-            {
-              label: 'Procurement',
-              body: 'A narrowly scoped, predictable system is far easier to put through a government IT review than a general-purpose assistant.',
-            },
-            {
-              label: 'Composure',
-              body: 'It refuses in plain language, with no apology and no hedging. An official reading the reply aloud in a meeting is not embarrassed by it.',
-            },
-          ]}
-        />
-      </Section>
+      {/* ---------- Decision 2 ---------- */}
+      <section id="d2" className="scroll-mt-24 pt-24 md:pt-[120px]">
+        <div className={TEXT}>
+          <H2>When it can&rsquo;t answer well, it says so.</H2>
+          <p className={BODY}>
+            At the 80% accuracy floor, one answer in five could be off, and the person reading it may repeat it to a
+            minister. So it answers from programme data only, asks back when a question is vague, and every answer can
+            be marked.
+          </p>
+        </div>
 
-      {/* The refusal, running rather than screenshotted. A still of a decline is the
-          thing a sceptical reader assumes was staged. Narrower than the hero so two
-          desktop frames do not read as the same picture twice. */}
-      <StagedEmbed
-        src="/mockups/cognition/refusal/index.html"
-        title="Cognition declining an out-of-scope question"
-        ratio="1400 / 760"
-        size="wide"
-        caption="Asked who someone is, it says what it is for, declines, and points elsewhere."
-      />
+        <figure className={`${TEXT} mt-12`}>
+          <Screen>
+            <div className="px-5 pb-6 pt-7 sm:px-8">
+              <Ask size="md">Show me the worst performing school in the last term</Ask>
+              <Reply>
+                <div className="text-[16px] leading-[1.6]">
+                  <p>
+                    I need to clarify what you mean by &ldquo;worst performing.&rdquo; Here are the main indicators
+                    available:
+                  </p>
+                  <ol className="my-3 ml-[22px] list-decimal">
+                    <li>
+                      <b>Lesson completion</b>: scheduled lessons actually taught
+                    </li>
+                    <li>
+                      <b>Teacher attendance</b>: teachers present at school
+                    </li>
+                    <li>
+                      <b>Pupils present</b>: pupils in attendance
+                    </li>
+                    <li>
+                      <b>Teacher coverage</b>: classrooms with an assigned teacher
+                    </li>
+                    <li>
+                      <b>School leader present</b>: school leaders at school
+                    </li>
+                  </ol>
+                  <p>Which should I use? Or should I rank schools across several?</p>
+                </div>
+              </Reply>
+              <span className="mt-4 inline-block rounded-full bg-[#eceff3] px-2.5 py-1 text-[13px] font-semibold text-text-primary">
+                &#9889; Lite
+              </span>
+            </div>
+          </Screen>
+          <figcaption className={CAP}>
+            Rebuilt from the running build: asked to rank schools, it asks which measure first.
+            <PatternLink name="Mixed-Initiative Control" slug="mixed-initiative-control" />
+          </figcaption>
+        </figure>
 
-      {/* ---------- 05 ---------- */}
-      <Section index="05" title="When it does not know">
-        <p>
-          Declining a question it was never for is the easy half. The harder half is a fair question it cannot answer well, because that is the answer an official repeats to a minister.
-        </p>
-        <p>
-          Cognition does not search the open internet, speculate or fabricate. Every answer comes from authorised programme data, and where there is none, it says so. Internet access was left out of the release for exactly this reason.
-        </p>
-        <Steps
-          items={[
-            {
-              label: 'No data for the question',
-              body: 'It says what it checked and what it did not find, and it does not present an empty result as a meaningful zero. A period with no data is not a term where nothing happened.',
-            },
-            {
-              label: 'A question it cannot answer',
-              body: 'A plain explanation of why, and a suggestion for rephrasing or narrowing. No fabrication, and no half-answer that leaves the reader to work out which part to trust.',
-            },
-            {
-              label: 'Data outside the user\u2019s programme',
-              body: 'It declines and names the programmes the user does have. It never returns partial data, and never implies a figure exists but is being withheld.',
-            },
-            {
-              label: 'Something goes wrong on our side',
-              body: 'It says so and offers a retry on the same question. Errors do not arrive dressed as answers.',
-            },
-          ]}
-        />
-        <p>
-          The sharpest version was carrying less. Assessment and teacher observation data existed, but had not been prepared well enough to answer accurately, and assessment is the highest-stakes thing this audience asks about. Both were switched off before launch. A narrower product was cheaper than a confident wrong answer about a child&rsquo;s learning.
-        </p>
-      </Section>
+        <figure className={`${WIDE} mt-20 md:mt-[88px]`}>
+          <div className="grid gap-8 md:grid-cols-3">
+            <ReplyCard title="No data" ask="What was teacher attendance on 25 December?">
+              No attendance was recorded for 25 December. It was a non-working day, so there is nothing to report rather
+              than a zero.
+            </ReplyCard>
+            <ReplyCard title={'Can\u2019t answer'} ask="Which schools will fall behind next term?">
+              I can&rsquo;t predict future results. I answer from recorded programme data: attendance, lesson completion
+              and school counts. You could ask how lesson completion changed this term.
+            </ReplyCard>
+            <ReplyCard title="Not your programme" ask="Compare Jigawa with Kwara">
+              You have access to JigawaUNITE only, so I can&rsquo;t include data from other programmes.
+            </ReplyCard>
+          </div>
+          <figcaption className={`${CAP} mt-4`}>Behaviour from the V1 spec I wrote with the team.</figcaption>
+        </figure>
 
-      {/* Before and after, from the build itself. The early answer is a real UAT capture with test data; the error state is the design that replaced it. */}
-      <StagedTwoUp
-        variant="bare"
-        size="full"
-        caption="An early build ran its own debugging in front of the reader: failed queries, retries and the name of the database, all inside the thought trace. The designed version says something went wrong and offers the same question again."
-        items={[
-          {
-            src: '/images/casestudy/cognition/error-before-leak.png',
-            alt: 'An early answer whose thought trace lists failed database queries and retries before the result',
-            label: 'Early build: the retries shown as the answer',
-            tag: 'Before',
-            width: 1530,
-            height: 330,
-          },
-          {
-            src: '/images/casestudy/cognition/error-after-retry.png',
-            alt: 'A red-outlined message reading Something went wrong on our end. Please try again, with a Retry button',
-            label: 'Designed: one line and a retry',
-            tag: 'After',
-            width: 1180,
-            height: 170,
-          },
-        ]}
-      />
+        <figure className={`${WIDE} mt-24 grid gap-10 md:mt-[104px] md:grid-cols-2 md:gap-8`}>
+          <div className="flex flex-col">
+            <p className={TAG}>Before: the working showed every failed query</p>
+            <Screen className="flex-1">
+              <div className="px-6 py-[22px]">
+                <Ask>Compare this school across the last five terms. Is it improving?</Ask>
+                <Reply>
+                  <p className="text-[11px] tracking-[.06em] text-[#5b6475]">THOUGHT &#8963;</p>
+                  <p className="mt-2 font-mono text-[13px] leading-[1.55] text-[#475569]">
+                    Now let me build a query for term-by-term performance&hellip; Let me rewrite the query with a
+                    different approach&hellip; I see the issue: ClickHouse requires a proper equality condition in the
+                    JOIN ON clause. Let me restructure&hellip; Let me remove the null values from the chart&hellip;
+                  </p>
+                </Reply>
+              </div>
+            </Screen>
+            <p className={CAP}>Database errors, retries and table names, shown to an education leader.</p>
+          </div>
+          <div className="flex flex-col">
+            <p className={TAG}>After: one plain line it owns</p>
+            <Screen className="flex-1">
+              <div className="px-6 py-[22px]">
+                <Ask>What was lesson completion in Liberia on Christmas Day?</Ask>
+                <Reply>
+                  <div className="flex items-center justify-between gap-3 rounded-xl border border-[#e2b4b4] px-3.5 py-3">
+                    <p className="text-[15px]">Something went wrong on our end. Please try again.</p>
+                    <span className="whitespace-nowrap rounded-full border border-[#cfd5de] px-3.5 py-1.5 text-[14px] font-semibold">
+                      Retry
+                    </span>
+                  </div>
+                </Reply>
+              </div>
+            </Screen>
+            <p className={CAP}>
+              The machinery stays out of sight. If it can&rsquo;t recover, it says so and offers a retry.
+              <PatternLink name="Error Recovery" slug="error-recovery" />
+            </p>
+          </div>
+        </figure>
 
-      {/* The whole design file, as a window the page scrolls through. Sits mid-page as a break between the
-          failure work in 05 and the language work in 06. */}
-      <FileWindow
-        src="/images/casestudy/cognition/figma-file-clean.png"
-        alt="The Cognition design file zoomed out: rows of desktop screens, mobile and tablet sets with notes beside them, and icon rounds"
-        caption="The design file zoomed out. About 120 screens: every desktop state, each device size with its notes alongside, and the rounds of the icon."
-        width={1304}
-        height={1480}
-      />
+        <figure className={`${WIDE} mt-24 md:mt-[104px]`}>
+          <Image
+            src="/images/casestudy/cognition/phone-trio.png"
+            alt="Three phone screens from the Figma file: an answer with a lesson completion chart, the menu drawer with history, theme and logout, and the composer listening to voice"
+            width={1812}
+            height={1278}
+            sizes="(min-width: 1200px) 1152px, 100vw"
+            className="h-auto w-full rounded-2xl"
+          />
+          <figcaption className={CAP}>
+            From the Figma file, at phone width: an answer with its chart, the menu, and voice listening.
+          </figcaption>
+        </figure>
 
-      {/* ---------- 06 ---------- */}
-      <Section index="06" title="What a good answer looks like">
-        <p>
-          Answers are set as prose at a comfortable measure: a chart for a trend, a table for genuinely tabular content, and a sentence after either saying what it means. No chat bubbles, gradients or chrome signalling &ldquo;AI&rdquo;. The register borrows from a well-set annual report, the document this audience already trusts.
-        </p>
-        <p>
-          The voice was mine to set. I read what good practice looked like for assistants of this kind and wrote the guidelines the answers are held to: what it calls things, how much it hedges, how it declines, and how long it runs.
-        </p>
-        <p>
-          What it calls things changes by programme. Streams in one are arms in another, pupils in one are students in another, and head teacher, head master and school leader name a single role. Cognition maps what you type to a canonical term before it reaches the data, then answers in your own programme&rsquo;s vocabulary. Without that, everyone outside the programme that set the terms would translate twice: once to ask, and again to read the answer.
-        </p>
-      </Section>
+        <VoiceStrip />
+      </section>
 
-      {/* No visual here on purpose. This section is about language: register, who
-          owned the voice, and the vocabulary mapping. A screenshot of an answer
-          evidences none of that, the hero already plays one, and section 07 shows
-          the table. The rest between two running demos is worth having. */}
+      {/* ---------- Decision 3 ---------- */}
+      <section id="d3" className="scroll-mt-24 pt-24 md:pt-[120px]">
+        <div className={TEXT}>
+          <H2>Testing settled what opinion couldn&rsquo;t.</H2>
+          <p className={BODY}>
+            Before any education leader saw it, about 25 people inside NewGlobe used it for real. Ten leaders asked the
+            questions they would normally send to an analyst. Fifteen of the team checked every answer against
+            Spotlight, the dashboard Cognition had to match. Each week we went through the log together and turned what
+            we found into tickets for the next sprint.
+          </p>
+        </div>
+        <TestingLoop />
+        <Findings rows={FINDINGS} />
+      </section>
 
-      {/* ---------- 06 ---------- */}
-      <Section index="07" title="The second decision: two modes, not three">
-        <p>
-          The solution architect&rsquo;s model was three modes: fast, medium and deep. It described the system accurately and told an official nothing, because they have no way to judge how hard a model is working.
-        </p>
-        <p>
-          I argued for two, named for the question rather than the machine, and sat down with the product director and the solution architect until we agreed. The difference is whether the answer is checked before anyone sees it. Lite returns what it generates, which suits the arithmetic most officials ask for. Pro takes a further pass to verify it first. We designed against 30 seconds for Lite and 60 to 90 for Pro. Lite is for a question you can sanity-check yourself; Pro is for one you intend to act on.
-        </p>
-        <p>
-          The system picks the mode itself, and we instrumented the switch to see which one people used. Lite was the default in practice.
-        </p>
-        <p>
-          Every answer carries the mode that produced it. Pro shows its working: what was compared, against which baseline, and the step where it checks itself. How much of that to show, and when, took three attempts.
-        </p>
-        <Steps
-          items={[
-            {
-              label: 'Two separate boxes',
-              body: 'A thinking indicator above a list of steps. Accurate, and visually noisy: two containers competing before the answer had even arrived.',
-            },
-            {
-              label: 'One merged box',
-              body: 'Collapsed into a single panel showing the active step and a live timer. Better, but it sat open after completion and pushed the answer down the page.',
-            },
-            {
-              label: 'Collapse on completion',
-              body: 'It now folds itself away shortly after finishing, leaving one quiet line: how long it thought, and how many steps. The steps persist on the message, so anyone who wants the working can reopen it.',
-            },
-          ]}
-        />
-      </Section>
+      {/* ---------- How it was made ---------- */}
+      <section id="made" className="scroll-mt-24 pt-24 md:pt-[120px]">
+        <div className={TEXT}>
+          <H2>How it was made</H2>
+          <p className={BODY}>
+            A front-end engineer built it, with the engineering leads and the solution architect. I sat in the daily
+            stand-up and reviewed each day&rsquo;s build, and what I found went in as tickets.
+          </p>
+        </div>
+        <figure className={`${WIDE} mt-12 grid items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-12`}>
+          <Screen bar={false}>
+            <Image
+              src="/images/casestudy/cognition/figma-file-clean.png"
+              alt="The Cognition Figma file zoomed out: rows of desktop, phone and tablet screens, and the app icon at every size"
+              width={1304}
+              height={1480}
+              sizes="(min-width: 1024px) 620px, 100vw"
+              className="h-auto w-full"
+            />
+          </Screen>
+          <figcaption>
+            <h3 className="text-[20px] font-bold text-text-primary">The handover was tokens</h3>
+            <p className="mt-3 text-[17px] leading-[1.6] text-[#334155]">
+              Colour, type and spacing in Figma, and a working prototype in Figma Make on the same tokens.
+            </p>
+            <p className={CAP}>The Figma file at handover: desktop, phone and tablet screens, and the app icon.</p>
+          </figcaption>
+        </figure>
+        <BuildCalls />
+        <div className="mt-10">
+          <DeviceRow
+            groups={[
+              {
+                frame: 'none',
+                caption:
+                  'Education leaders work from Android tablets, so Cognition installs as a web app, from 360 pixels up to tablet.',
+                items: [
+                  {
+                    src: '/images/casestudy/cognition/tablet-install-prompt.png',
+                    alt: 'Cognition on a tablet in portrait, with an Install Cognition prompt above the composer',
+                    label: 'Tablet, install prompt',
+                    width: 1200,
+                    height: 1848,
+                  },
+                ],
+              },
+              {
+                frame: 'device',
+                caption: 'With the keyboard up, the suggestions and the composer stay visible.',
+                items: [
+                  {
+                    src: '/images/casestudy/cognition/screen-360.png',
+                    alt: 'The opening screen at 360 by 800, a budget Android phone',
+                    label: '360px phone',
+                    width: 360,
+                    height: 800,
+                  },
+                  {
+                    src: '/images/casestudy/cognition/phone-typing.png',
+                    alt: 'The opening screen on a phone with the keyboard open and a question typed into the composer',
+                    label: 'Typing',
+                    width: 366,
+                    height: 813,
+                  },
+                ],
+              },
+            ]}
+          />
+        </div>
+      </section>
 
-      {/* The switch itself, from the design file: each mode explains itself on hover, in terms of the job rather
-          than the model. */}
-      <StagedTwoUp
-        variant="bare"
-        sizes="(max-width: 640px) 100vw, 480px"
-        caption="The switch sits in the composer, and each side says what it is for when you hover it. Lite is for quick answers and everyday questions. Pro is for briefs, reports and anything complex. Neither label mentions the model."
-        items={[
-          {
-            src: '/images/casestudy/cognition/mode-lite-tooltip.png',
-            alt: 'The Lite and Pro switch with a tooltip over Lite reading Quick answers and short summaries. Best for everyday questions.',
-            label: 'Lite',
-            width: 520,
-            height: 195,
-          },
-          {
-            src: '/images/casestudy/cognition/mode-pro-tooltip.png',
-            alt: 'The same switch with a tooltip over Pro reading Deeper analysis and longer responses. Best for briefs, reports, and complex questions.',
-            label: 'Pro',
-            width: 520,
-            height: 195,
-          },
-        ]}
-      />
+      {/* ---------- Unveiled ---------- */}
+      <section
+        id="close"
+        className="mt-24 scroll-mt-24 bg-[#162036] pb-[104px] pt-24 text-white md:mt-[120px]"
+        style={{ colorScheme: 'only light' }}
+      >
+        <div className={TEXT}>
+          <H2 light>Unveiled in London, live in two states.</H2>
+          <p className="text-[18px] leading-[1.6] text-[#d5dae3] md:text-[19px]">
+            NewGlobe presented Cognition at the{' '}
+            <a
+              href="https://newglobe.education/enterprise-ai.html#unveiling"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-b border-white/40 text-white transition-colors hover:border-white"
+            >
+              Education World Forum
+            </a>{' '}
+            in May 2026, and ministers queried live systems.
+          </p>
+        </div>
+        <blockquote className={`${TEXT} mt-12`}>
+          <p className="text-[26px] font-bold leading-[1.25] text-white md:text-[34px]">
+            &ldquo;This is more powerful than the dashboard. I am talking to my education system.&rdquo;
+          </p>
+          <cite className="mt-4 block text-[15px] not-italic text-[#aab3c2]">
+            Hon. Gentle Emelah, Commissioner for Education, Bayelsa State, quoted by NewGlobe
+          </cite>
+        </blockquote>
+        <figure className="mx-auto mt-12 w-full max-w-[1200px] px-6">
+          <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5" role="list">
+            {CLIPS.map(({ src, who, role, quote }) => (
+              <li key={src} className="flex flex-col">
+                <video
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={`/videos/casestudy/cognition/${src}.jpg`}
+                  className="aspect-[9/16] w-full rounded-xl bg-black object-cover"
+                  aria-label={`${who}: ${quote}`}
+                >
+                  <source src={`/videos/casestudy/cognition/${src}.mp4`} type="video/mp4" />
+                </video>
+                <p className="mt-4 text-[16px] font-medium leading-[1.45] text-white">&ldquo;{quote}&rdquo;</p>
+                <p className="mt-2 text-[14px] leading-[1.45] text-[#aab3c2]">
+                  <span className="font-medium text-white">{who}</span>, {role}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <figcaption className="mt-6 text-sm text-[#aab3c2]">
+            Footage: NewGlobe, Education World Forum, London, May 2026. Quotes transcribed from the film.
+          </figcaption>
+        </figure>
+      </section>
 
-      <Pull>Show the working when someone asks for it. Hide it when they don&rsquo;t.</Pull>
-
-      {/* The Pro half, running. It opens with the Lite exchange already on screen,
-          placed rather than replayed, so this is a follow-up rather than a repeat
-          of the hero. */}
-      <StagedEmbed
-        src="/mockups/cognition/prompt-to-answer/index.html?scene=pro"
-        title="Cognition in Pro: the working shown while it thinks, then folded away"
-        ratio="1400 / 720"
-        caption="Pro, once it has finished. The working is folded to a single line saying how long it thought and how many steps, above the comparison it was asked for."
-      />
-
-      {/* The wait in Pro, frame by frame from the design file. */}
-      <StagedTwoUp
-        variant="frame"
-        size="wide"
-        sizes="(max-width: 640px) 100vw, 340px"
-        caption="Pro takes longer, so the wait was designed in steps. For the first second it only says it is reading the question. By seven it lists the steps it is working through, and by ten the reasoning is open for anyone who wants it. It folds away once the answer lands."
-        items={[
-          {
-            src: '/images/casestudy/cognition/pro-thinking-7s.png',
-            alt: 'The thinking panel open with three steps, the third still in progress',
-            label: '7 seconds',
-            width: 660,
-            height: 340,
-          },
-          {
-            src: '/images/casestudy/cognition/pro-thinking-10s.png',
-            alt: 'The thinking panel with all three steps done and the reasoning text visible',
-            label: '10 seconds',
-            width: 660,
-            height: 340,
-          },
-        ]}
-      />
-
-      {/* The composer while an answer is being worked on. */}
-      <StagedTwoUp
-        variant="bare"
-        stacked
-        sizes="(max-width: 1024px) 100vw, 1024px"
-        caption="While an answer is being worked on, send turns into stop, so a long answer to the wrong question can be cut short. The mode it is running in stays visible beside it."
-        items={[
-          {
-            src: '/images/casestudy/cognition/composer-stop.png',
-            alt: 'The composer with a red stop button in place of send, and Pro selected',
-            label: 'Stop, while an answer is in progress',
-            width: 2168,
-            height: 184,
-          },
-        ]}
-      />
-
-      {/* ---------- 08 ---------- */}
-      <Section index="08" title="Getting it used">
-        <p>
-          The officials work from Android tablets, where an app is an icon on the home screen rather than a URL, so Cognition ships as an installable PWA.
-        </p>
-        <p>
-          NewGlobe already ran a PWA for Spotlight, its dashboard product, so Cognition took the same shell. The work was everything around it: 15 icon sizes, splash screens held to a 3.0-second cold start and a 1.8-second warm start, breakpoints from 360 pixels to tablet, and a sidebar that becomes a drawer below 1024. It still needs a connection.
-        </p>
-        <p>
-          Voice lands in the composer as editable text instead of sending straight away. Speech recognition is trained mostly on other accents, and a misheard question returns a confident answer about a district nobody asked about. Showing the transcript first puts the correction in the user&rsquo;s hands.
-        </p>
-        <p>
-          An in-product tour would have cost time we did not have, for an audience unlikely to follow one. So we taught it outside the product: Marketing ran live online training on what Cognition is, what it is not and what to ask it. I made the material they taught from.
-        </p>
-        <p>
-          The scope decision made that possible. A tool defined as much by what it declines as by what it answers can be taught in one session, because the boundary is the lesson.
-        </p>
-      </Section>
-
-      {/* One pinned strip for every device screen. The page holds while the row
-          scrolls sideways, and the caption follows whichever set is in view. The
-          PWA tablet exports draw their own bodies; the rest get a drawn bezel. */}
-      <DeviceStrip
-        groups={[
-          {
-            frame: 'none',
-            caption:
-              "The whole reason it is a PWA. These officials work from Android tablets, where an app means an icon on the home screen rather than a URL in a browser. Below tablet width the sidebar stops being a rail and becomes a drawer.",
-            items: [
-          {
-            src: '/images/casestudy/cognition/tablet-install-prompt.png',
-            alt: 'Cognition on a tablet in portrait, with an Install Cognition prompt above the composer',
-            label: 'Install prompt',
-            width: 1200,
-            height: 1848,
-          },
-          {
-            src: '/images/casestudy/cognition/tablet-installed.png',
-            alt: 'A tablet home screen with Cognition installed alongside the built-in apps',
-            label: 'Installed',
-            width: 1200,
-            height: 1848,
-          },
-          {
-            src: '/images/casestudy/cognition/tablet-drawer.png',
-            alt: 'The sidebar opened as a full-height drawer with new chat, history, theme and logout',
-            label: 'Sidebar as a drawer',
-            width: 1200,
-            height: 1848,
-          },
-            ],
-          },
-          {
-            frame: 'device',
-            caption:
-              "Every screen was drawn from a 360 pixel budget Android phone up to an iPad, with notes beside each size. Tablets get larger touch targets than phones because they are used at arm's length, and the install hint on iPad reads Share, then Add to Home Screen, because iOS has no install button.",
-            items: [
-          {
-            src: '/images/casestudy/cognition/screen-360.png',
-            alt: 'The opening screen at 360 by 800, a budget Android phone',
-            label: '360 × 800 budget Android',
-            width: 360,
-            height: 800,
-          },
-          {
-            src: '/images/casestudy/cognition/screen-600.png',
-            alt: 'The opening screen at 600 by 960, a small Android tablet',
-            label: '600 × 960 Android tablet',
-            width: 600,
-            height: 960,
-          },
-          {
-            src: '/images/casestudy/cognition/screen-820.png',
-            alt: 'The opening screen at 820 by 1180, an iPad, with an install hint above the composer',
-            label: '820 × 1180 iPad',
-            width: 820,
-            height: 1180,
-          },
-            ],
-          },
-          {
-            frame: 'device',
-            caption:
-              "On a phone, a question typed with the keyboard up: the suggestions and the composer stay above it. On a tablet, the install prompt sits above the composer instead of covering the conversation.",
-            items: [
-          {
-            src: '/images/casestudy/cognition/phone-typing.png',
-            alt: 'The opening screen on a phone with the keyboard open and a question typed into the composer',
-            label: 'Phone, typing',
-            width: 366,
-            height: 813,
-          },
-          {
-            src: '/images/casestudy/cognition/tablet-install.png',
-            alt: 'The opening screen on a tablet with an Install Cognition prompt above the composer',
-            label: 'Tablet, install prompt',
-            width: 519,
-            height: 831,
-          },
-            ],
-          },
-        ]}
-      />
-
-      {/* Three versions of the home-screen icon from the design file. */}
-      <StagedTwoUp
-        variant="bare"
-        outline={false}
-        size="narrow"
-        sizes="(max-width: 640px) 60vw, 220px"
-        caption="Three rounds of the home-screen icon, the first thing an official sees of Cognition on a crowded tablet."
-        items={[
-          {
-            src: '/images/casestudy/cognition/icon-v1.png',
-            alt: 'App icon: a teal C with a dot on dark blue',
-            label: 'Round 1',
-            width: 512,
-            height: 512,
-          },
-          {
-            src: '/images/casestudy/cognition/icon-v2.png',
-            alt: 'App icon: a white C with a dot on dark blue',
-            label: 'Round 2',
-            width: 512,
-            height: 512,
-          },
-          {
-            src: '/images/casestudy/cognition/icon-v3.png',
-            alt: 'App icon: a dark blue C with a dot on white',
-            label: 'Round 3',
-            width: 512,
-            height: 512,
-          },
-        ]}
-      />
-
-      {/* The voice interaction, running: the mic is tapped, speech lands in the
-          composer as editable text, and nothing is sent until send is pressed.
-          CAPTION IS THE ORIGINAL FIGURE'S. Imran to revise now that it moves. */}
-      <StagedEmbed
-        src="/mockups/cognition/voice/index.html"
-        title="Cognition on a phone: asking a question by voice"
-        ratio="488 / 991"
-        device="phone"
-        maxWidth="340px"
-        caption="Speech lands in the composer as text the official can correct. The keyboard is up and nothing has been sent yet, which is the whole point: a mis-heard question gets fixed before it becomes an answer about the wrong district."
-      />
-
-      {/* This block is making a point about a state change, which two still frames
-          make the reader reconstruct. It runs instead. Kept wide and short, the
-          shape of the crops it replaces. */}
-      <StagedEmbed
-        src="/mockups/cognition/send-state/index.html"
-        title="Cognition: the send button stays disabled until there is text to check"
-        ratio="1260 / 150"
-        size="full"
-        caption="Closer in. While it is listening the send button is disabled, so the only thing the official can do is finish speaking and read back what was heard. It only becomes available once there is text to check."
-      />
-
-      {/* ---------- 08 ---------- */}
-      <Section index="09" title="Where the research ran out">
-        <p>
-          The persona research, and the interviews I ran on top of it, said these officials would not meet a blank chat box halfway. I proposed leading with example questions, and the team agreed. That call held.
-        </p>
-        <p>
-          What the research missed was more ordinary. An early version put logout behind a click, as most interfaces do. Watching officials use it, nobody found it: their habits formed when logout was always on screen. It is permanently visible now.
-        </p>
-        <p>
-          Two neighbouring controls had the same problem. The sun-and-moon theme switch meant nothing here, so it became the words Light and Dark under a heading that says Theme, and the control that collapses the sidebar was made explicit alongside them.
-        </p>
-        <p>
-          The parts I had reasoned about hardest held. What broke was the conventional furniture around them.
-        </p>
-      </Section>
-
-      {/* Cropped to the corner where the changes are, at the same slice of the
-          screen in each, rather than two full screens where the difference is a
-          few pixels the reader has to hunt for. */}
-      <StagedTwoUp
-        variant="bare"
-        size="narrow"
-        sizes="(max-width: 640px) 100vw, 280px"
-        caption="The whole finding, in one corner. Sign out moved out of a menu and onto the sidebar, and the theme switch stopped being a moon and started saying which theme you are in."
-        items={[
-          {
-            src: '/images/casestudy/cognition/sidebar-footer-before.png',
-            alt: 'The old sidebar footer: an account name and a small moon icon, with no sign out',
-            label: 'A moon, and no way out',
-            tag: 'Before',
-            width: 280,
-            height: 241,
-          },
-          {
-            src: '/images/casestudy/cognition/sidebar-footer-after.png',
-            alt: 'The same corner after: a theme control labelled Light and Dark, and a labelled Logout row',
-            label: 'Both spelled out',
-            tag: 'After',
-            width: 280,
-            height: 241,
-          },
-        ]}
-      />
-
-      {/* ---------- 10 ---------- */}
-      <Section index="10" title="How accurate it had to be">
-        <p>
-          The floor was 80% accuracy against Spotlight, the dashboard this audience already treats as the record, with 85% as the aim. The test was whether an answer matched the number the organisation had already agreed on.
-        </p>
-        <p>
-          The first release went to about 25 people inside NewGlobe: 10 from the executive and commercial side asking the questions they would really ask, and 15 from the technology and Cognition teams checking answers against Spotlight and filing the ones that did not match. Staff attendance took longest to reach standard. Officials followed in a staged rollout, roughly 20 per programme across Bayelsa and Jigawa states in Nigeria, and Liberia.
-        </p>
-        <p>
-          80% means 1 answer in 5 is wrong, and the interface has to carry that honestly. Every answer shows its mode and can be marked useful or not, and nothing on screen claims more confidence than the system has earned. The feedback control was the point of that first release: without it, wrong answers arrive as screenshots in chat threads, stripped of which question, mode and session produced them.
-        </p>
-        <p>
-          Those 25 people were also the usability test. There is no clean protocol for an interface around an answer that differs every run, so we ran a weekly loop: the group met, what they hit became tickets, and fixes went into the next build. My job was to turn that hour into design fast enough to be in it. Underneath ran a daily conversation with the solution architect and the product director about what went out next and what waited.
-        </p>
-        <p>
-          Most of what the product became came out of those weeks. Three of the larger changes:
-        </p>
-        <Steps
-          items={[
-            {
-              label: 'Search, and how history is grouped',
-              body: 'Grouping history by day, week or month, and what search needed to match, were both settled by watching people fail to find something they had asked before.',
-            },
-            {
-              label: 'The programme selector, removed',
-              body: 'I had designed Cognition in every programme\u2019s brand colours, NewGlobe\u2019s included, with a selector in a modal at the start. The loop killed it. The programme now lives in the URL and each person is sent to theirs, so most users never see a control.',
-            },
-            {
-              label: 'Dark mode, argued down',
-              body: 'The proposal was a dark theme built from NewGlobe\u2019s brand colours. I argued it would fail on contrast before it reached anyone, and we shipped a conventional dark theme instead. Every screen was redrawn for it.',
-            },
-          ]}
-        />
-        <p>
-          The same weeks produced the smaller fixes: the feedback control itself, and tooltips for people meeting these options for the first time. Starring and renaming a conversation came out of the loop too, designed and not built before I left.
-        </p>
-      </Section>
-
-      {/* The feedback control, from the design file at full size. */}
-      <StagedTwoUp
-        variant="bare"
-        size="narrow"
-        sizes="(max-width: 640px) 100vw, 320px"
-        caption="The feedback control that carried the first release. Hovering names it, so nobody has to guess what a thumb means, and a marked answer stays marked so the reviewer can see what they already flagged."
-        items={[
-          {
-            src: '/images/casestudy/cognition/feedback-good-hover.png',
-            alt: 'Under an answer, the thumbs-up control with a Good response label above it',
-            label: 'Hover: the control says what it does',
-            width: 320,
-            height: 159,
-          },
-          {
-            src: '/images/casestudy/cognition/feedback-bad-marked.png',
-            alt: 'The thumbs-down filled in red, with a Bad response label above it',
-            label: 'Marked: the flag stays visible',
-            width: 320,
-            height: 159,
-          },
-        ]}
-      />
-
-      <Section index="11" title="What shipped, and what did not">
-        <p>
-          Cognition was unveiled at the{' '}
-          <a
-            href="https://newglobe.education/enterprise-ai.html#unveiling"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border-b border-gray-400 text-gray-900 transition-colors hover:border-gray-900"
-          >
-            Education World Forum
-          </a>{' '}
-          in London in May 2026, the largest annual gathering of education ministers in the world, as part of
-          NewGlobe&rsquo;s enterprise AI suite. Their announcement page carries the film of the unveiling.
-        </p>
-        <p>
-          At the point it was shown, the interface, the streaming, the sessions and the design system were real and
-          stable, with the data layer held behind a single swap-in point. What follows is what existed then.
-        </p>
-        <Shipped
-          built={[
-            'Conversational surface with token-by-token streaming',
-            'Persistent sessions with search and auto-titling',
-            'Lite and Pro modes with reasoning disclosure',
-            'Scope guard: out-of-scope questions decline and redirect',
-            'Voice input for use between school visits',
-            'Self-generating follow-up suggestions',
-            'Programme isolation: a user cannot reach data they are not cleared for, under any phrasing',
-            'Light and dark themes on a shared token set, WCAG AA contrast in both',
-            'Published design system with an accessibility gate: keyboard reachable, screen-reader labelled, never colour alone',
-          ]}
-          notBuilt={[
-            'Surfacing low confidence on a single answer, beyond the mode label',
-            'Assessment and teacher observation data, switched off rather than answered badly',
-            'Offline. It installs like an app but still needs a connection',
-            'Citations on the face of an answer. Designed, not shipped',
-            'Local languages. The interface is English, and speech recognition is the weaker half of that',
-            'Starring and renaming a conversation, so a piece of analysis can be found again',
-          ]}
-        />
-      </Section>
-
-      <div className="mx-auto w-full max-w-[820px] px-6 pb-8">
+      <div className={`${TEXT} mt-12 pb-8`}>
         <p className="border-t border-gray-200 pt-8 text-base leading-relaxed text-gray-600">
-          Every figure in these screens is synthetic, and the screens are the design files rather than a running
-          build. The partner data behind them is not mine to publish.
+          Most screens are design files or rebuilt from the running build, on synthetic figures, so no school or person
+          is named. NewGlobe&rsquo;s names and the quotes are from NewGlobe.
         </p>
       </div>
 

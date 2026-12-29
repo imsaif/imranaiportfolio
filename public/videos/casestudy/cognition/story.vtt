@@ -1,0 +1,182 @@
+WEBVTT
+
+00:00:00.090 --> 00:00:02.000
+How do you give an education minister an answer
+
+00:00:02.000 --> 00:00:04.830
+they can say with confidence in their next meeting?
+
+00:00:04.890 --> 00:00:07.080
+At NewGlobe, the data was already there,
+
+00:00:07.080 --> 00:00:10.090
+captured every day across every school.
+
+00:00:10.090 --> 00:00:12.360
+But a dashboard leaves the work to you: pick
+
+00:00:12.360 --> 00:00:16.160
+the filters, compare two views, work out what moved.
+
+00:00:16.160 --> 00:00:18.730
+The education leaders asking have a question, a meeting
+
+00:00:18.730 --> 00:00:21.240
+in an hour, and a phone in hand.
+
+00:00:21.350 --> 00:00:23.510
+I was the design lead on Cognition, working with
+
+00:00:23.510 --> 00:00:27.550
+our product director, solution architect and engineering leads.
+
+00:00:27.550 --> 00:00:28.960
+Cognition looks like a chat.
+
+00:00:28.960 --> 00:00:31.610
+The difference is underneath: it answers only from the
+
+00:00:31.610 --> 00:00:34.380
+programme's own data, is held to the official record,
+
+00:00:34.380 --> 00:00:37.780
+and never shows one state another state's numbers.
+
+00:00:37.850 --> 00:00:39.870
+I didn't start from a blank page, though.
+
+00:00:39.870 --> 00:00:42.390
+I brought the AI design patterns I had been recording
+
+00:00:42.390 --> 00:00:44.590
+in aiux design guide, and used them to give the
+
+00:00:44.590 --> 00:00:47.870
+team a shared language for the decisions that followed.
+
+00:00:47.920 --> 00:00:50.540
+The first big call was how hard it should think.
+
+00:00:50.540 --> 00:00:52.050
+The proposal on the table was three
+
+00:00:52.050 --> 00:00:55.040
+effort levels: low, medium and high.
+
+00:00:55.040 --> 00:00:57.010
+Accurate, but an education leader has no way
+
+00:00:57.010 --> 00:00:59.310
+to judge how hard a model is working.
+
+00:00:59.310 --> 00:01:01.580
+I proposed two modes to the team, named
+
+00:01:01.580 --> 00:01:03.600
+for the question instead of the machine.
+
+00:01:03.600 --> 00:01:05.600
+Lite answers fast, for a quick
+
+00:01:05.600 --> 00:01:07.840
+check like last week's lesson completion.
+
+00:01:07.840 --> 00:01:10.800
+Pro checks its own work first, for something you'll
+
+00:01:10.800 --> 00:01:12.990
+act on, like a brief for the minister.
+
+00:01:13.040 --> 00:01:14.730
+The second was designing for being wrong.
+
+00:01:14.730 --> 00:01:16.750
+AI can get things wrong.
+
+00:01:16.750 --> 00:01:19.340
+Before launch, Cognition had to match the official
+
+00:01:19.340 --> 00:01:21.130
+figures at least eight times out of ten.
+
+00:01:21.130 --> 00:01:23.530
+So up to one answer in five could still be
+
+00:01:23.530 --> 00:01:25.870
+off, and an education leader about to repeat it to
+
+00:01:25.870 --> 00:01:28.350
+a minister needed to know when to double-check.
+
+00:01:28.350 --> 00:01:31.500
+Every answer shows the mode that produced it, can be marked
+
+00:01:31.500 --> 00:01:34.700
+useful or not, and never sounds more certain than it is.
+
+00:01:34.830 --> 00:01:37.890
+I built it alongside engineering every day: in their daily
+
+00:01:37.890 --> 00:01:41.230
+stand-up, reviewing each day's build, and handing over a working
+
+00:01:41.230 --> 00:01:44.700
+prototype, in code, built on our own design system.
+
+00:01:44.840 --> 00:01:47.060
+The third call was proof over opinion.
+
+00:01:47.060 --> 00:01:49.550
+We tested every week with twenty five people inside
+
+00:01:49.550 --> 00:01:51.870
+NewGlobe, and what they hit went into the next
+
+00:01:51.870 --> 00:01:54.840
+build, including removing a programme selector I had designed.
+
+00:01:54.840 --> 00:01:56.950
+When a blue brand theme was proposed, I measured
+
+00:01:56.950 --> 00:01:59.690
+it against accessibility standards before anyone drew it.
+
+00:01:59.690 --> 00:02:01.200
+The numbers ended the debate.
+
+00:02:01.200 --> 00:02:03.610
+Light and dark both stayed, with light as
+
+00:02:03.610 --> 00:02:07.030
+the default, because education leaders are not developers.
+
+00:02:07.080 --> 00:02:10.850
+Today Cognition runs in Bayelsa and Jigawa States, in Nigeria.
+
+00:02:10.850 --> 00:02:14.780
+In May 2026, NewGlobe unveiled it at the Education World
+
+00:02:14.780 --> 00:02:17.700
+Forum in London, to some one hundred and fifty ministers
+
+00:02:17.700 --> 00:02:20.950
+of education from more than a hundred nations.
+
+00:02:21.000 --> 00:02:24.900
+Dr Shannon May: “…and receive real-time analysis of millions of children’s progress.”
+
+00:02:25.200 --> 00:02:29.900
+Dr Shannon May: “And then in the next breath, trigger a personalised intervention for each and every one of them.”
+
+00:02:30.400 --> 00:02:33.850
+Dr Shannon May: “This isn’t a dream. This is already happening.”
+
+00:02:33.900 --> 00:02:39.850
+HCE Gentle Emelah: “I interact with Cognition, and Cognition gives me what I need in a split second.”
+
+00:02:39.900 --> 00:02:43.850
+HCE Gentle Emelah: “So, for me, it’s a great leap educationally.”
+
+00:02:43.900 --> 00:02:48.350
+Read the full story below.
+
