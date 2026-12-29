@@ -36,11 +36,11 @@ const ROLES = [
   {
     company: 'NewGlobe',
     role: 'Senior Product Designer',
-    dates: 'Feb 2023 → now',
+    dates: 'Feb 2023 → Jun 2026',
     desc: 'AI products for teachers and school leaders. Design lead on Cognition.',
     logo: '/images/logos/timeline/newglobe.png',
     left: 75.52,
-    width: 24.38,
+    width: 20.83,
   },
 ];
 const YEARS = Array.from({ length: 16 }, (_, i) => 2011 + i);
