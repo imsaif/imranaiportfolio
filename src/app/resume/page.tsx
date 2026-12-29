@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 
-import { AboutSection } from './sections/AboutSection';
 import { EducationSkillsSection } from './sections/EducationSkillsSection';
 import { ExperienceSection } from './sections/ExperienceSection';
 import { ProjectsSection } from './sections/ProjectsSection';
@@ -10,12 +9,11 @@ import { RecommendationsSection } from './sections/RecommendationsSection';
 export const metadata: Metadata = {
   title: 'Resume | Imran Mohammed',
   description:
-    'Senior AI product designer and design engineer. 10+ years across AI, edtech, healthcare, and Google. Independent AI architect. Founder of aiuxdesign.guide; built designwithclaude, used by 500+ organisations. Ships production React, TypeScript, and Tailwind.',
+    'Independent AI architect and design engineer. 10+ years across AI, edtech, healthcare, and Google. Founder of aiuxdesign.guide; built designwithclaude, used by 500+ organisations. Ships production React, TypeScript, and Tailwind.',
   alternates: { canonical: '/resume' },
 };
 
 const resumeData = {
-  about: `Senior product designer with 10+ years working at the intersection of software and human behavior. A designer who ships production code (React, TypeScript, Tailwind). Now an independent AI architect, helping teams deploy sensible interfaces beyond vibe code. I founded aiuxdesign.guide, a free AI UX guide and audit tool with 3,000+ monthly visitors, cited by Claude and Perplexity, and built designwithclaude, a Claude plugin in Anthropic's directory used by 500+ organisations. Previously embedded with Google News, led enterprise UX at UnitedHealth Group for 5+ years, and designed AI tools reaching 10,000+ schools at NewGlobe.`,
   projects: [
     {
       name: 'aiuxdesign.guide',
@@ -46,7 +44,7 @@ const resumeData = {
       duration: 'Feb 2023 – Jun 2026',
       location: 'Hyderabad',
       description:
-        'Led AI product design for an edtech platform deployed across 10,000+ schools and government programs. Designed core tools for teachers and school heads powering daily instructional workflows.',
+        'Led AI product design for an edtech platform deployed across 10,000+ schools and government programs. Designed core tools for teachers and school heads. Design lead on Cognition, now live in two Nigerian states.',
     },
     {
       title: 'UX Designer',
@@ -149,18 +147,15 @@ const ResumePage = () => {
       <section className="pt-12 pb-14 md:pt-16 md:pb-20 bg-background-grain">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-accent-primary font-medium text-sm uppercase tracking-wide mb-4">
-            Senior AI Product Designer · Design Engineer
+            Independent AI Architect · Design Engineer
           </p>
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-text-primary leading-tight mb-6">
             A designer who ships.
           </h1>
           <p className="text-text-secondary text-lg md:text-xl leading-relaxed max-w-3xl">
-            10+ years at the intersection of software and human behavior, and I write the production code, not
-            just the specs. I founded aiuxdesign.guide, a free AI-UX guide with 3,000+ visitors a month, cited by
-            Claude and Perplexity. I built designwithclaude, a Claude plugin in Anthropic&rsquo;s directory used by
-            500+ organisations. Most recently, I designed AI tools reaching 10,000+ schools at NewGlobe, and led
-            design on Cognition, now live in two Nigerian states. Now I work independently as an AI architect,
-            helping teams deploy sensible interfaces beyond vibe code.
+            Product designer who writes the production code. I built aiuxdesign.guide, cited by Claude and
+            Perplexity, and designwithclaude, a Claude plugin used by 500+ organisations. Now independent, helping
+            teams deploy sensible interfaces beyond vibe code.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
             <a
@@ -192,10 +187,6 @@ const ResumePage = () => {
       </section>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 space-y-16 md:space-y-20">
-        <section id="about">
-          <h2 className="text-2xl md:text-3xl font-semibold text-text-primary mb-6">About</h2>
-          <AboutSection about={resumeData.about} />
-        </section>
 
         <section id="projects">
           <h2 className="text-2xl md:text-3xl font-semibold text-text-primary mb-6">Projects</h2>
