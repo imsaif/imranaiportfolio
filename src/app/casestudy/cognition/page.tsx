@@ -522,6 +522,14 @@ export default function CognitionCaseStudy() {
             in May 2026, and ministers queried live systems.
           </p>
         </div>
+        <blockquote className={`${TEXT} mt-12`}>
+          <p className="text-[26px] font-bold leading-[1.25] text-white md:text-[34px]">
+            &ldquo;This is more powerful than the dashboard. I am talking to my education system.&rdquo;
+          </p>
+          <cite className="mt-4 block text-[15px] not-italic text-[#aab3c2]">
+            Hon. Gentle Emelah, Commissioner for Education, Bayelsa State, quoted by NewGlobe
+          </cite>
+        </blockquote>
         <figure className="mx-auto mt-12 w-full max-w-[1200px] px-6">
           <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5" role="list">
             {CLIPS.map(({ src, who, role, quote }) => (
