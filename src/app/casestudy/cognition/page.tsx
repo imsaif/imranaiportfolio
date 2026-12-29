@@ -8,6 +8,7 @@ import {
   H2,
   ModesCompare,
   PatternLink,
+  PhoneDemo,
   Rail,
   Reply,
   ReplyCard,
@@ -243,13 +244,16 @@ export default function CognitionCaseStudy() {
           </p>
         </div>
         <ModesCompare />
-        <div className={`${WIDE} mt-10`}>
+        <div className={`${WIDE} mt-10 hidden md:block`}>
           <StagedEmbed
             src="/mockups/cognition/prompt-to-answer/index.html?scene=full"
             title="Cognition: a question answered in Lite, then a follow-up in Pro"
             ratio="1400 / 720"
             caption="One question answered in Lite, then a follow-up in Pro, with its working folded to one line above the answer."
           />
+        </div>
+        <div className="mt-12 md:hidden">
+          <PhoneDemo />
         </div>
       </section>
 

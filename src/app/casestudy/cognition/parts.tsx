@@ -238,6 +238,27 @@ function VoiceBox({ children, send = false, micOn = false }: { children: ReactNo
   );
 }
 
+/** The phone layout of the live demo, for small screens where the desktop one is too small to read.
+ *  Drawn at 360 x 800 and scaled to 300px wide. */
+export function PhoneDemo() {
+  return (
+    <figure className="mx-auto w-[312px]">
+      <div className="overflow-hidden rounded-[30px] border-[6px] border-[#162036] bg-white">
+        <div className="relative w-[300px]" style={{ aspectRatio: '360 / 800' }}>
+          <iframe
+            src="/mockups/cognition/prompt-to-answer-phone/index.html"
+            title="Cognition on a phone, answering a question"
+            loading="lazy"
+            className="absolute left-0 top-0 border-0"
+            style={{ width: 360, height: 800, transform: 'scale(0.8333)', transformOrigin: '0 0' }}
+          />
+        </div>
+      </div>
+      <figcaption className={`${CAP} text-center`}>A question answered in Lite, in the phone layout.</figcaption>
+    </figure>
+  );
+}
+
 /** The voice change in four frames: what was heard lands in the box to be checked before sending. */
 export function VoiceStrip() {
   const steps: { label: string; box: ReactNode }[] = [
@@ -266,8 +287,8 @@ export function VoiceStrip() {
       label: 'The words land in the box',
       box: (
         <VoiceBox>
-          Which ten schools in <mark className="rounded-[3px] bg-[#fde9c8] px-0.5 text-inherit">Yanagowa</mark> have
-          the lowest lesson completion?
+          Which ten schools in <mark className="rounded-[3px] bg-[#fde9c8] px-0.5 text-inherit">Yanagowa</mark> have the
+          lowest lesson completion?
         </VoiceBox>
       ),
     },
@@ -282,7 +303,10 @@ export function VoiceStrip() {
     },
   ];
   return (
-    <figure className={`${WIDE} mt-[72px]`}>
+    <figure className={`${WIDE} mt-24 md:mt-[104px]`}>
+      <h3 className="mb-6 max-w-[880px] text-[22px] font-bold leading-[1.25] text-text-primary md:text-[26px]">
+        A misheard question gets a confident answer about the wrong district.
+      </h3>
       <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Voice input, step by step">
         {steps.map((s, i) => (
           <li key={s.label}>
@@ -336,10 +360,7 @@ export function Findings({ rows }: { rows: [string, string, string][] }) {
       <h3 className="mb-2 text-[20px] font-bold text-text-primary">What it found</h3>
       <dl className="border-b border-[#e3e7ed]">
         {rows.map(([t, hit, changed]) => (
-          <div
-            key={t}
-            className="grid gap-3 border-t border-[#e3e7ed] py-[22px] md:grid-cols-[200px_1fr_1fr] md:gap-6"
-          >
+          <div key={t} className="grid gap-3 border-t border-[#e3e7ed] py-[22px] md:grid-cols-[200px_1fr_1fr] md:gap-6">
             <dt className="text-[17px] font-semibold text-text-primary">{t}</dt>
             <dd>
               <p className="text-[13px] text-[#5b6475]">What testers hit</p>
