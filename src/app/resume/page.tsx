@@ -10,33 +10,40 @@ import { RecommendationsSection } from './sections/RecommendationsSection';
 export const metadata: Metadata = {
   title: 'Resume | Imran Mohammed',
   description:
-    'Senior AI product designer and design engineer. 10+ years across AI, edtech, healthcare, and Google. Founder of aiuxdesign.guide. Ships production React, TypeScript, and Tailwind.',
+    'Senior AI product designer and design engineer. 10+ years across AI, edtech, healthcare, and Google. Independent AI architect. Founder of aiuxdesign.guide; built designwithclaude, used by 500+ organisations. Ships production React, TypeScript, and Tailwind.',
   alternates: { canonical: '/resume' },
 };
 
 const resumeData = {
-  about: `Senior product designer with 10+ years working at the intersection of software and human behavior. A designer who ships production code (React, TypeScript, Tailwind). I founded aiuxdesign.guide, a free AI-UX audit tool used by 3,000+ designers monthly and cited by Claude and Perplexity. Previously embedded with Google News, led enterprise UX at UnitedHealth Group for 5+ years, and now design AI tools impacting 10,000+ schools at NewGlobe.`,
+  about: `Senior product designer with 10+ years working at the intersection of software and human behavior. A designer who ships production code (React, TypeScript, Tailwind). Now an independent AI architect, helping teams deploy sensible interfaces beyond vibe code. I founded aiuxdesign.guide, a free AI UX guide and audit tool with 3,000+ monthly visitors, cited by Claude and Perplexity, and built designwithclaude, a Claude plugin in Anthropic's directory used by 500+ organisations. Previously embedded with Google News, led enterprise UX at UnitedHealth Group for 5+ years, and designed AI tools reaching 10,000+ schools at NewGlobe.`,
   projects: [
     {
       name: 'aiuxdesign.guide',
       role: 'AI-UX audit tool · founder, built end-to-end',
       url: 'https://aiuxdesign.guide',
       description:
-        'Upload any AI-interface screenshot and get instant feedback scored against 36 patterns drawn from 50+ shipped products including Claude, Copilot, and Notion. 3,000+ monthly users, referenced by Claude and Perplexity, 300+ daily newsletter subscribers. Designed and shipped end-to-end in Next.js, React, TypeScript, and Tailwind with Postgres/Prisma, including evidence-first grading and evals.',
+        'Upload any AI-interface screenshot and get instant feedback scored against 38 patterns drawn from 50+ shipped products including Claude, Copilot, and Notion. The site gets 3,000+ monthly visitors, is referenced by Claude and Perplexity, and has 300+ daily newsletter subscribers. Designed and shipped end-to-end in Next.js, React, TypeScript, and Tailwind with Postgres/Prisma, including evidence-first grading and evals.',
     },
     {
       name: 'dwic · designwithclaude.com',
-      role: 'MCP server for design systems',
+      role: 'Claude plugin · builder',
       url: 'https://designwithclaude.com',
       description:
-        'An MCP server that audits your design system from inside Claude Code, catching contrast failures, token drift, and pattern misuse before they ship.',
+        'A Claude plugin in Anthropic\u2019s directory, used by 500+ organisations. 49 design specialists (accessibility, typography, spacing, critique and more) that review and fix UI from inside Claude Code.',
     },
   ],
   experience: [
     {
+      title: 'AI Architect',
+      company: 'Independent',
+      duration: 'Jul 2026 – Present',
+      location: 'Hyderabad',
+      description: 'Helping teams deploy sensible interfaces beyond vibe code.',
+    },
+    {
       title: 'Senior Product Designer',
       company: 'NewGlobe',
-      duration: 'Feb 2023 – Present',
+      duration: 'Feb 2023 – Jun 2026',
       location: 'Hyderabad',
       description:
         'Led AI product design for an edtech platform deployed across 10,000+ schools and government programs. Designed core tools for teachers and school heads powering daily instructional workflows.',
@@ -149,8 +156,11 @@ const ResumePage = () => {
           </h1>
           <p className="text-text-secondary text-lg md:text-xl leading-relaxed max-w-3xl">
             10+ years at the intersection of software and human behavior, and I write the production code, not
-            just the specs. I founded aiuxdesign.guide, a free AI-UX audit tool used by 3,000+ designers a month
-            and cited by Claude and Perplexity. Today I design AI tools reaching 10,000+ schools at NewGlobe.
+            just the specs. I founded aiuxdesign.guide, a free AI-UX guide with 3,000+ visitors a month, cited by
+            Claude and Perplexity. I built designwithclaude, a Claude plugin in Anthropic&rsquo;s directory used by
+            500+ organisations. Most recently, I designed AI tools reaching 10,000+ schools at NewGlobe, and led
+            design on Cognition, now live in two Nigerian states. Now I work independently as an AI architect,
+            helping teams deploy sensible interfaces beyond vibe code.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
             <a
