@@ -38,7 +38,7 @@ const LEVELS = [
 ];
 const level = (n: number) => (n === 0 ? 0 : n <= 3 ? 1 : n <= 8 ? 2 : n <= 19 ? 3 : 4);
 
-const h2 = '!mb-0 text-[36px] font-medium leading-[1.1] tracking-[-0.04em] text-text-primary sm:text-[48px]';
+const h2 = '!mb-0 title-600 text-[36px] leading-[1.1] tracking-[-0.0425em] text-text-primary sm:text-[48px]';
 const link = 'text-[15px] font-medium leading-[1.4] text-text-primary underline underline-offset-4';
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 

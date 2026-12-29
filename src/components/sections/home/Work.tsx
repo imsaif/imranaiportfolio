@@ -117,7 +117,7 @@ export default function Work() {
     <section id="work" aria-labelledby="h-work" className="mx-auto w-full max-w-[920px] px-6 pt-24">
       <div className="flex flex-col gap-6 border-t border-border pt-20">
         <div ref={headRef} className="flex flex-wrap items-baseline gap-4">
-          <h2 id="h-work" className="!mb-0 text-[36px] font-medium leading-[1.1] tracking-[-0.04em] text-text-primary sm:text-[48px]">
+          <h2 id="h-work" className="!mb-0 title-600 text-[36px] leading-[1.1] tracking-[-0.0425em] text-text-primary sm:text-[48px]">
             Work
           </h2>
           <HandNote>the ones I&apos;m proudest of</HandNote>
