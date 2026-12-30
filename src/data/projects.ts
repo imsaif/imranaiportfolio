@@ -111,7 +111,7 @@ export const projects: Project[] = [
       // Imran's own call, in the case study's words (section 07). Scoping to
       // programme data was an executive decision, so it is not claimed here.
       chose:
-        'Two modes named for the question, not the machine: Lite for a question you can sanity-check yourself, Pro for one you intend to act on.',
+        'Two modes, named for the kind of question: Lite for a question you can sanity-check yourself, Pro for one you intend to act on.',
       over: "The solution architect's three modes (fast, medium and deep), which told an official nothing.",
       moreHref: '/casestudy/cognition',
       moreLabel: 'Read how I designed it',

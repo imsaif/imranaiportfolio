@@ -10,7 +10,9 @@ import CaseStudyFooter from '@/components/case-studies/CaseStudyFooter';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 
 const IMG = '/images/casestudy/designwithclaude';
-const LINK = 'border-b border-gray-400 text-text-primary transition-colors hover:border-gray-900';
+// Inline on purpose: the site's 44px minimum for links on phones pulls a line of text apart.
+const LINK =
+  '!inline !min-h-0 text-text-primary underline decoration-gray-400 underline-offset-4 transition-colors hover:decoration-gray-900';
 const SECTION = 'mt-24 scroll-mt-24 md:mt-[120px]';
 
 const RAIL: [string, string][] = [
@@ -137,7 +139,7 @@ function Session({
  */
 export default function CaseStudy() {
   return (
-    <main className="bg-white pb-8 pt-28 md:pt-32 [&_p]:!mb-0">
+    <main className="bg-white pb-8 pt-28 md:pt-32 [&_h2]:[text-wrap:balance] [&_p]:!mb-0">
       <Rail items={RAIL} />
 
       <header className={TEXT}>

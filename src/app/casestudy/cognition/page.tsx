@@ -97,7 +97,7 @@ const FINDINGS: [string, string, string][] = [
   [
     'Slow answers',
     'Early builds took eight to ten minutes to answer. The target was 30 seconds.',
-    'A status line shows each step, so a long wait reads as working, not frozen. Lite became the default.',
+    'A status line shows each step, so people can see it is still working during a long wait. Lite became the default.',
   ],
   [
     'Leaky programme lines',
@@ -237,7 +237,7 @@ export default function CognitionCaseStudy() {
       {/* ---------- Decision 1 ---------- */}
       <section id="d1" className="scroll-mt-24 pt-24 md:pt-[120px]">
         <div className={TEXT}>
-          <H2>Two modes named for the question, not the model.</H2>
+          <H2>Two modes, named for the kind of question.</H2>
           <p className={BODY}>
             The proposal was three effort levels, which an education leader has no way to judge. I proposed Lite, for a
             number you can check yourself, and Pro, which checks its own work first, for a decision you plan to act on.
@@ -265,7 +265,7 @@ export default function CognitionCaseStudy() {
       >
         <div>
           <h2 className="mb-[18px] text-[26px] font-bold leading-[1.2] text-text-primary md:text-[32px]">
-            I dropped my own design: one address per programme, not a picker.
+            I dropped my programme picker so each programme could have its own address.
           </h2>
           <p className={BODY}>
             I designed one Cognition with a programme selector. The data was already split by programme, and the team
@@ -418,7 +418,7 @@ export default function CognitionCaseStudy() {
       {/* ---------- Decision 3 ---------- */}
       <section id="d3" className="scroll-mt-24 pt-24 md:pt-[120px]">
         <div className={TEXT}>
-          <H2>Testing settled what opinion couldn&rsquo;t.</H2>
+          <H2>About 25 colleagues tested it first.</H2>
           <p className={BODY}>
             Before any education leader saw it, about 25 people inside NewGlobe used it for real. Ten leaders asked the
             questions they would normally send to an analyst. Fifteen of the team checked every answer against

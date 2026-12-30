@@ -369,13 +369,13 @@ export function BuildCalls() {
   );
   const calls: { title: string; text: string; before: ReactNode; after: ReactNode }[] = [
     {
-      title: 'White, not dark-first',
+      title: 'White as the main theme',
       text: 'Engineering started dark-first, in brand colours. I argued it would fail contrast, and white became primary.',
       before: composer(true),
       after: composer(false),
     },
     {
-      title: 'Words, not a moon',
+      title: 'A theme switch in words',
       text: 'Testing replaced the sun-and-moon icon with the words Light and Dark.',
       before: theme(false),
       after: theme(true),
