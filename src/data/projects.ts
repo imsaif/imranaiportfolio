@@ -111,7 +111,7 @@ export const projects: Project[] = [
       // Imran's own call, in the case study's words (section 07). Scoping to
       // programme data was an executive decision, so it is not claimed here.
       chose:
-        'Two modes named for the question, not the machine: Lite for a question you can sanity-check yourself, Pro for one you intend to act on.',
+        'Two modes, named for the kind of question: Lite for a question you can sanity-check yourself, Pro for one you intend to act on.',
       over: "The solution architect's three modes (fast, medium and deep), which told an official nothing.",
       moreHref: '/casestudy/cognition',
       moreLabel: 'Read how I designed it',
@@ -121,7 +121,8 @@ export const projects: Project[] = [
     id: 101,
     slug: 'designwithclaude',
     title: 'designwithclaude',
-    description: 'An MCP server that audits design systems from inside Claude Code.',
+    description:
+      'A free plugin of written design knowledge. Claude uses it to judge whether a design is heading the right way, and to help improve it.',
     statLabel: '48 design specialists inside Claude Code',
     detail: {
       problem:
@@ -202,6 +203,7 @@ export const projects: Project[] = [
     // else on the site, so matching them beats capitalising them into line.
     links: [
       { label: 'cognition', href: '/casestudy/cognition' },
+      { label: 'designwithclaude', href: '/casestudy/designwithclaude' },
       { label: 'aiuxdesign.guide', href: '/casestudy/aiex' },
       { label: 'dwic design decisions', href: '/decisions/dwic' },
     ],

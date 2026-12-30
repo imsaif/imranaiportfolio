@@ -369,13 +369,13 @@ export function BuildCalls() {
   );
   const calls: { title: string; text: string; before: ReactNode; after: ReactNode }[] = [
     {
-      title: 'White, not dark-first',
+      title: 'White as the main theme',
       text: 'Engineering started dark-first, in brand colours. I argued it would fail contrast, and white became primary.',
       before: composer(true),
       after: composer(false),
     },
     {
-      title: 'Words, not a moon',
+      title: 'A theme switch in words',
       text: 'Testing replaced the sun-and-moon icon with the words Light and Dark.',
       before: theme(false),
       after: theme(true),
@@ -460,12 +460,12 @@ const RAIL: [string, string][] = [
 /**
  * Section rail: short dashes pinned in the left margin, labels on hover or focus. Only on screens
  * 1360px and wider, where the margin beside the 1200px figures can hold it; below that the
- * "Inside" line under the title does the job.
+ * "Inside" line under the title does the job. The Design with Claude page passes its own `items`.
  */
-export function Rail() {
+export function Rail({ items = RAIL }: { items?: [string, string][] }) {
   const [active, setActive] = useState('');
   useEffect(() => {
-    const els = RAIL.map(([id]) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const els = items.map(([id]) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const pick = () => {
       const line = window.innerHeight * 0.35;
       let current = '';
@@ -479,14 +479,14 @@ export function Rail() {
       window.removeEventListener('scroll', pick);
       window.removeEventListener('resize', pick);
     };
-  }, []);
+  }, [items]);
   const onNavy = active === 'close';
   return (
     <nav
       aria-label="Sections"
       className="cog-rail group fixed left-6 top-1/2 z-30 hidden min-w-[56px] -translate-y-1/2 flex-col gap-1 rounded-xl px-4 py-3.5 group-hover:min-w-[240px] hover:min-w-[240px] focus-within:min-w-[240px] transition-[background,box-shadow] duration-200 ease-out focus-within:bg-white focus-within:shadow-[0_1px_2px_rgba(22,32,54,.06),0_12px_32px_-8px_rgba(22,32,54,.22)] hover:bg-white hover:shadow-[0_1px_2px_rgba(22,32,54,.06),0_12px_32px_-8px_rgba(22,32,54,.22)] min-[1360px]:flex"
     >
-      {RAIL.map(([id, label]) => {
+      {items.map(([id, label]) => {
         const on = id === active;
         return (
           <a

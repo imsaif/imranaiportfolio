@@ -139,7 +139,7 @@ export default function Work() {
         </div>
 
         <div ref={gridRef} className="grid grid-cols-1 gap-6 md:grid-cols-3 md:grid-rows-[280px_240px]">
-          {/* Cognition: the only card with a case study for now, so the whole card links. */}
+          {/* Cognition and designwithclaude have case studies, so the whole card links. */}
           <Link
             href="/casestudy/cognition"
             className={`${card} block bg-background-grain no-underline transition-shadow hover:shadow-md focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring-focus)] md:col-span-2 md:row-start-1 md:pr-[280px]`}
@@ -170,8 +170,10 @@ export default function Work() {
             </span>
           </Link>
 
-          {/* designwithclaude: no case study yet, so no link. */}
-          <div className={`${card} flex flex-col md:col-start-3 md:row-span-2 md:row-start-1 md:!px-6`}>
+          <Link
+            href="/casestudy/designwithclaude"
+            className={`${card} flex flex-col no-underline transition-shadow hover:shadow-md focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring-focus)] md:col-start-3 md:row-span-2 md:row-start-1 md:!px-6`}
+          >
             <p className={eyebrow}>designwithclaude · Claude plugin</p>
             <p className="!mb-0 mt-4 text-[44px] font-bold leading-none tracking-[-0.03em] text-text-primary">500+</p>
             <p className="!mb-0 mt-4 text-base leading-[1.65]">organisations use it, from its listing in Claude&apos;s plugin directory</p>
@@ -192,7 +194,8 @@ export default function Work() {
                 + more specialists
               </span>
             </span>
-          </div>
+            <span className={`${cta} self-start`}>Read the case study</span>
+          </Link>
 
           {/* Optum Bank: no case study yet, so no link. */}
           <div className={`${card} flex flex-col md:col-span-2 md:row-start-2`}>
