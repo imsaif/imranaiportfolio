@@ -139,12 +139,14 @@ function Session({
  */
 export default function CaseStudy() {
   return (
-    <main className="bg-white pb-8 pt-28 md:pt-32 [&_h2]:!tracking-[-0.02em] [&_h2]:[text-wrap:balance] [&_p]:!mb-0">
+    <main className="bg-white pb-8 pt-28 md:pt-32 [&_h2]:!tracking-[-0.02em] [&_h2]:[text-wrap:pretty] [&_p]:!mb-0">
       <Rail items={RAIL} />
 
+      {/* The title is sized to hold one line from 880px up; from 1200px it runs past the text column,
+          still inside the width of the pictures below. */}
       <header className={TEXT}>
         <p className="text-[17px] text-[#5b6475]">Design with Claude, 2025 to now</p>
-        <h1 className="mt-4 text-[40px] font-bold leading-[1.04] tracking-[-0.02em] text-text-primary [text-wrap:balance] md:text-[64px]">
+        <h1 className="mt-4 text-[40px] font-bold leading-[1.04] tracking-[-0.02em] text-text-primary [text-wrap:pretty] md:text-[48px] min-[880px]:whitespace-nowrap min-[1200px]:text-[56px]">
           Giving Claude a designer&rsquo;s judgement
         </h1>
         <p className="mt-5 text-[20px] leading-[1.5] text-[#334155] md:text-[22px]">
@@ -190,7 +192,7 @@ export default function CaseStudy() {
 
       <section id="idea" className="mt-24 scroll-mt-24 bg-[#f5f6f8] py-20 md:mt-[120px] md:py-24">
         <div className={`${WIDE} grid items-start gap-10 md:grid-cols-2 md:gap-14`}>
-          <h2 className="!mb-0 text-[28px] font-bold leading-[1.22] text-text-primary [text-wrap:balance] md:text-[36px]">
+          <h2 className="!mb-0 text-[28px] font-bold leading-[1.22] text-text-primary md:text-[36px]">
             The idea was for Claude to judge the direction of a design the way a designer would.
           </h2>
           <p className={BODY}>
@@ -283,7 +285,7 @@ export default function CaseStudy() {
 
       <section id="canvas" className={SECTION}>
         <div className={TEXT}>
-          <H2>The paid canvas competed with Figma and Cursor</H2>
+          <H2>The paid canvas competed with Figma</H2>
           <p className={BODY}>
             In April I designed a paid version. Claude worked in the terminal while a page filled with your colours,
             type and spacing. I took the canvas out after two weeks, and payment never opened.
