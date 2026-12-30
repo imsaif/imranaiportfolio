@@ -139,7 +139,7 @@ function Session({
  */
 export default function CaseStudy() {
   return (
-    <main className="bg-white pb-8 pt-28 md:pt-32 [&_h2]:[text-wrap:balance] [&_p]:!mb-0">
+    <main className="bg-white pb-8 pt-28 md:pt-32 [&_h2]:!tracking-[-0.02em] [&_h2]:[text-wrap:balance] [&_p]:!mb-0">
       <Rail items={RAIL} />
 
       <header className={TEXT}>
