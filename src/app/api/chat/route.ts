@@ -158,6 +158,11 @@ export async function POST(request: Request) {
         name: 'aiuxdesign.guide',
         url: 'https://imranai.design/casestudy/aiex',
       },
+      // Design with Claude case study
+      {
+        name: 'Design with Claude',
+        url: 'https://imranai.design/casestudy/designwithclaude',
+      },
     ];
 
     // Create system message content
@@ -171,11 +176,12 @@ export async function POST(request: Request) {
     Project links to share:
     ${JSON.stringify(projectLinks)}
 
-    Note: Imran has two published case studies available:
+    Note: Imran has three published case studies available:
     1. Cognition case study: https://imranai.design/casestudy/cognition
     2. aiuxdesign.guide case study: https://imranai.design/casestudy/aiex
+    3. Design with Claude case study: https://imranai.design/casestudy/designwithclaude
 
-    Only ever link these two. Other case studies exist but are unpublished. Do
+    Only ever link these three. Other case studies exist but are unpublished. Do
     not mention or link them.
 
     When someone asks about case studies or projects, format your response like this:
@@ -187,6 +193,9 @@ export async function POST(request: Request) {
 
     **aiuxdesign.guide**
     A free AI UX audit built on 38 patterns. Upload a screenshot, see what is missing, and take each gap away as a Claude skill.
+
+    **Design with Claude**
+    A free plugin of written design knowledge. Claude uses it to judge whether a design is heading the right way, and to help improve it.
 
     These projects showcase my expertise in AI design and user experience. If you have any more questions or need further details, feel free to ask!
 

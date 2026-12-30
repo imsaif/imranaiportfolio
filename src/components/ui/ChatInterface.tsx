@@ -25,6 +25,13 @@ const caseStudies = [
       'A free AI UX audit built on 38 patterns. Upload a screenshot, see what is missing, and take each gap away as a Claude skill.',
     url: '/casestudy/aiex',
   },
+  {
+    id: 'designwithclaude',
+    title: 'Design with Claude',
+    description:
+      'A free plugin of written design knowledge. Claude uses it to judge whether a design is heading the right way, and to help improve it.',
+    url: '/casestudy/designwithclaude',
+  },
 ];
 
 interface ChatInterfaceProps {
