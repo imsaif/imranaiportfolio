@@ -29,8 +29,6 @@ export interface Project {
   ctaLabel?: string;
   /** Optional logo treatment for live products (rendered in place of images). */
   logo?: ProjectLogo;
-  /** Optional internal decision-record page, linked beneath the card. */
-  decisionsUrl?: string;
   /** Short factual number shown as a label on the card. Omit when there isn't one worth showing. */
   statLabel?: string;
   /** Role and team, as the case study states them. One quiet line under the description. */
@@ -124,15 +122,6 @@ export const projects: Project[] = [
     description:
       'A free plugin of written design knowledge. Claude uses it to judge whether a design is heading the right way, and to help improve it.',
     statLabel: '48 design specialists inside Claude Code',
-    detail: {
-      problem:
-        'Claude Code will happily generate UI that breaks your design system. Contrast failures, token drift and off-grid spacing ship silently, and the review that would catch them lands too late.',
-      chose:
-        'Every finding cites its evidence: the token name, the computed contrast ratio, the off-grid value, the offending selector.',
-      over: 'A severity label and a vague description, the way most linters do.',
-      moreHref: '/decisions/dwic',
-      moreLabel: 'Read the full decision record',
-    },
     fullDescription: '',
     technologies: [],
     liveUrl: 'https://designwithclaude.com',
@@ -142,7 +131,6 @@ export const projects: Project[] = [
     external: true,
     ctaLabel: 'Visit site',
     logo: { type: 'image', src: '/images/logos/dwic-icon.svg' },
-    decisionsUrl: '/decisions/dwic',
     tagline: 'AI DESIGN TOOLING',
   },
   {
@@ -205,7 +193,6 @@ export const projects: Project[] = [
       { label: 'cognition', href: '/casestudy/cognition' },
       { label: 'designwithclaude', href: '/casestudy/designwithclaude' },
       { label: 'aiuxdesign.guide', href: '/casestudy/aiex' },
-      { label: 'dwic design decisions', href: '/decisions/dwic' },
     ],
     fullDescription: '',
     technologies: [],

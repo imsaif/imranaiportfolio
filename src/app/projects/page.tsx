@@ -30,16 +30,6 @@ const caseStudies: Entry[] = CASE_STUDY_SLUGS.map(slug => {
   };
 });
 
-const decisionRecords: Entry[] = [
-  {
-    title: 'dwic',
-    meta: 'AI DESIGN TOOLING',
-    description:
-      'The interaction decisions behind an MCP server that audits design systems inside Claude Code. What I chose, what I chose it over, and the one I have not settled.',
-    href: '/decisions/dwic',
-  },
-];
-
 const EntryList = ({ entries }: { entries: Entry[] }) => (
   <ul className="divide-y divide-border-secondary border-t border-border-secondary">
     {entries.map(entry => (
@@ -96,13 +86,6 @@ export default function ProjectsPage() {
             Product work
           </h2>
           <EntryList entries={caseStudies} />
-        </section>
-
-        <section>
-          <h2 className="mb-6 text-sm font-semibold uppercase tracking-[0.08em] text-text-secondary">
-            Design decisions
-          </h2>
-          <EntryList entries={decisionRecords} />
         </section>
 
         <section className="max-w-3xl">
