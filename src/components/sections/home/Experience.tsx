@@ -46,6 +46,9 @@ const ROLES = [
 const YEARS = Array.from({ length: 16 }, (_, i) => 2011 + i);
 const NOW = ROLES.length - 1;
 
+// Set once the timeline has drawn, so it plays once per visit, even after coming back from another page.
+let hasDrawn = false;
+
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export default function Experience() {
@@ -53,23 +56,23 @@ export default function Experience() {
   const drawRef = useRef<HTMLDivElement>(null);
 
   // Once the whole timeline is on screen, the scale draws in from left to right, 2011 to now.
-  // Time-based, so it never races ahead of the reader while they scroll. Replays on return.
+  // Time-based, so it never races ahead of the reader while they scroll. Plays once, then stays drawn.
   useEffect(() => {
     const el = drawRef.current;
-    if (!el) return;
+    if (!el || hasDrawn) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const DURATION = 2400;
     const clip = (p: number) => {
       el.style.clipPath = p >= 1 ? '' : `inset(-260px ${(1 - p) * 100}% -40px -20px)`;
     };
-    let state: 'waiting' | 'playing' | 'done' = 'waiting';
+    let state: 'waiting' | 'playing' = 'waiting';
     let raf = 0;
     let t0 = 0;
     const tick = () => {
       const t = Math.min(1, (performance.now() - t0) / DURATION);
       clip(easeOut(t));
       if (t < 1) raf = requestAnimationFrame(tick);
-      else state = 'done';
+      else hasDrawn = true;
     };
     const check = () => {
       const r = el.getBoundingClientRect();
@@ -77,14 +80,10 @@ export default function Experience() {
       const h = window.innerHeight;
       // The labels sit up to 240px above the scale, so "in view" means all of it, below the header.
       const inView = r.top >= 64 && r.bottom <= h;
-      const gone = r.top >= h || r.bottom <= 0;
       if (state === 'waiting' && inView) {
         state = 'playing';
         t0 = performance.now();
         tick();
-      } else if (state === 'done' && gone) {
-        state = 'waiting';
-        clip(0);
       }
     };
     clip(0);

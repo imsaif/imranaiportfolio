@@ -27,14 +27,14 @@ export default function ServtudeCaseStudy() {
         lead={
           <p>
             Servtude was an online community I started so that volunteers and NGOs could find each other and work
-            together. I ran it as founder, designer, builder and community manager, with the NGO SAFA as partner. This
+            together. I ran it as founder, designer, builder and community manager. This
             account comes from copies of the site saved by the Internet Archive, and says where it relies on my memory
             instead.
           </p>
         }
         meta={[
           { label: 'Role', value: 'Founder, designer, builder' },
-          { label: 'Partner', value: 'SAFA, Hyderabad' },
+          { label: 'Venture', value: 'My own' },
           { label: 'Timeline', value: 'Late 2011 to 2013' },
           { label: 'Members', value: '106 by March 2013' },
         ]}
@@ -47,7 +47,7 @@ export default function ServtudeCaseStudy() {
           two.
         </p>
         <p>
-          I was volunteering at SAFA, and SAFA became the partner NGO. Working with them taught me which NGOs actually
+          I was volunteering at SAFA, an NGO in Hyderabad. Working with them taught me which NGOs actually
           needed volunteers, how volunteering works in practice and how to find volunteers.
         </p>
       </Section>

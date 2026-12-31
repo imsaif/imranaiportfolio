@@ -298,14 +298,6 @@ const Panel = ({ project }: { project: Project }) => {
       {!detail?.moreHref && (
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 sm:mt-8">
         <PrimaryLink project={project} />
-        {project.decisionsUrl && (
-          <Link
-            href={project.decisionsUrl}
-            className="text-sm font-medium text-text-secondary transition-colors hover:text-accent"
-          >
-            Design decisions
-          </Link>
-        )}
       </div>
       )}
     </article>

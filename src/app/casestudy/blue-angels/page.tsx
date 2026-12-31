@@ -152,7 +152,7 @@ export default function BlueAngelsCaseStudy() {
           <a className={link} href="/casestudy/servtude">
             Servtude
           </a>
-          , the volunteer network I ran with SAFA from 2011.
+          , the volunteer network I started on my own in 2011.
         </p>
       </SourceNote>
 

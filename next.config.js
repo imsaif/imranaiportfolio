@@ -29,6 +29,12 @@ const nextConfig = {
   webpack(config) {
     return config;
   },
+  // The dwic decisions page was replaced by the Design with Claude case study.
+  async redirects() {
+    return [
+      { source: '/decisions/:path*', destination: '/casestudy/designwithclaude', permanent: true },
+    ];
+  },
   // Disable source maps in production to reduce build size
   productionBrowserSourceMaps: false,
   // Performance optimizations
