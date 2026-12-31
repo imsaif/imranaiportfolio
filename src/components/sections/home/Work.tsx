@@ -9,6 +9,10 @@ const card =
 const eyebrow = '!mb-0 text-[13px] font-medium leading-[1.4] text-text-tertiary';
 const cta = 'mt-3 inline-block text-[15px] font-semibold leading-[1.4] text-text-primary underline underline-offset-[3px]';
 
+const name = '!mb-0 mt-2 text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-text-primary';
+const impact = '!mb-0 mt-3 text-[18px] font-bold leading-[1.4] text-text-primary';
+const about = '!mb-0 mt-1 text-[15px] leading-[1.55]';
+
 const VENTURES = [
   {
     href: '/casestudy/servtude',
@@ -44,11 +48,13 @@ export default function Work() {
             href="/casestudy/cognition"
             className={`${card} block bg-background-grain no-underline transition-shadow hover:shadow-md focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring-focus)] md:col-span-2 md:row-start-1 md:pr-[280px]`}
           >
-            <p className={eyebrow}>Cognition · NewGlobe</p>
-            <p className="!mb-0 mt-3 text-[44px] font-bold leading-none tracking-[-0.03em] text-text-primary">2 states</p>
-            <p className="!mb-0 mt-2 text-base leading-[1.5]">run it today: Bayelsa and Jigawa, Nigeria</p>
-            <p className="!mb-0 mt-2 text-[13px] font-medium leading-[1.5] text-text-tertiary">
-              Unveiled at the Education World Forum, London, May 2026
+            <p className={eyebrow}>NewGlobe · 2026</p>
+            <h3 className={name}>Cognition</h3>
+            {/* 222 BayelsaPRIME schools plus 250 JigawaUNITE schools (public reports, 2023 to January 2026).
+                Imran confirmed on 31 December 2026 that Cognition covers both programmes. */}
+            <p className={impact}>Covers about 470 schools</p>
+            <p className={about}>
+              Conversational AI for education leaders in Bayelsa and Jigawa, Nigeria. Unveiled in London, May 2026.
             </p>
             <span className={cta}>Read the case study</span>
             {/* The phone peeks up from the card's lower edge: the case study's drawn bezel, scaled down. */}
@@ -70,13 +76,15 @@ export default function Work() {
             </span>
           </Link>
 
+          {/* The alignment is forced because globals.css centres every link's content on touch screens. */}
           <Link
             href="/casestudy/designwithclaude"
-            className={`${card} flex flex-col no-underline transition-shadow hover:shadow-md focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring-focus)] md:col-start-3 md:row-span-2 md:row-start-1 md:!px-6`}
+            className={`${card} flex flex-col !items-stretch !justify-start no-underline transition-shadow hover:shadow-md focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring-focus)] md:col-start-3 md:row-span-2 md:row-start-1 md:!px-6`}
           >
-            <p className={eyebrow}>designwithclaude · Claude plugin</p>
-            <p className="!mb-0 mt-4 text-[44px] font-bold leading-none tracking-[-0.03em] text-text-primary">500+</p>
-            <p className="!mb-0 mt-4 text-base leading-[1.65]">organisations use it, from its listing in Claude&apos;s plugin directory</p>
+            <p className={eyebrow}>Claude plugin · 2025 to now</p>
+            <h3 className={name}>Design with Claude</h3>
+            <p className={impact}>500+ organisations use it</p>
+            <p className={about}>A designer&apos;s judgement, inside Claude.</p>
             <span
               aria-hidden="true"
               className="mt-6 block rounded-xl border border-border bg-background-grain whitespace-nowrap px-4 pb-3.5 pt-4 font-mono text-[13px] leading-[1.9]"
@@ -100,8 +108,8 @@ export default function Work() {
           {/* Optum Bank: no case study yet, so no link. */}
           <div className={`${card} flex flex-col md:col-span-2 md:row-start-2`}>
             <p className={eyebrow}>Optum Bank · healthcare payments</p>
-            <p className="!mb-0 mt-3 text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-text-primary">HSA reimbursement redesign</p>
-            <p className="!mb-0 mt-2 text-base leading-[1.5]">A healthcare payments product used by patients and employers</p>
+            <h3 className={name}>HSA reimbursement redesign</h3>
+            <p className="!mb-0 mt-3 text-[15px] leading-[1.55]">A healthcare payments product used by patients and employers</p>
           </div>
         </div>
 
