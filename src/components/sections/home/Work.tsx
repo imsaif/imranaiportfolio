@@ -1,13 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
 
 import HandNote from '@/components/ui/HandNote';
-
-const clamp = (v: number) => Math.max(0, Math.min(1, v));
-const ease = (t: number) => 1 - Math.pow(1 - t, 3);
-const ROTS = [-6, 4, -9];
 
 const card =
   'relative overflow-hidden rounded-2xl border border-border bg-white p-6 text-text-secondary shadow-sm md:p-8';
@@ -31,114 +26,19 @@ const VENTURES = [
 
 const SPECIALISTS = ['design-empathy', 'information-architect', 'accessibility-specialist', 'design-critic', 'anti-slop-designer'];
 
-/**
- * "Work": three projects in a mixed grid. On wide screens, once the section is fully in view,
- * the cards land one by one on a small tilted pile, then the pile grows into the grid. Phones and reduced
- * motion get the grid as it is.
- */
+/** "Work": three projects in a mixed grid, with the earlier ventures below. */
 export default function Work() {
-  const gridRef = useRef<HTMLDivElement>(null);
-  const headRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const grid = gridRef.current;
-    const head = headRef.current;
-    if (!grid || !head) return;
-    const wide = window.matchMedia('(min-width: 768px)');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const cards = Array.from(grid.children) as HTMLElement[];
-    const DURATION = 2400;
-    const reset = () =>
-      cards.forEach(c => {
-        c.style.transform = '';
-        c.style.opacity = '';
-        c.style.zIndex = '';
-        c.style.transition = '';
-      });
-    const hide = () =>
-      cards.forEach(c => {
-        c.style.transition = 'none';
-        c.style.opacity = '0';
-      });
-
-    // Time-based: nothing moves while scrolling in. Once the heading and the whole grid are on
-    // screen, the cards land one by one on a tilted pile, then the pile grows into the grid.
-    const draw = (raw: number) => {
-      const expand = ease(clamp((raw - 0.5) / 0.5));
-      const q = 1 - expand;
-      if (q < 0.001) return reset();
-      const g = grid.getBoundingClientRect();
-      const gx = g.left + g.width / 2;
-      const gy = g.top + g.height / 2;
-      cards.forEach((c, i) => {
-        c.style.transition = 'none';
-        c.style.transform = 'none';
-        const r = c.getBoundingClientRect();
-        const dx = gx - (r.left + r.width / 2);
-        const dy = gy - (r.top + r.height / 2);
-        const land = ease(clamp((raw - i * 0.14) / 0.16));
-        const pile = 0.5 + i * 0.02;
-        const sc = pile + (1 - pile) * expand;
-        c.style.transform = `translate(${dx * q}px, ${dy * q + (1 - land) * 40}px) rotate(${ROTS[i % 3]! * q}deg) scale(${sc})`;
-        c.style.opacity = String(land);
-        c.style.zIndex = String(10 + i);
-      });
-    };
-
-    let state: 'waiting' | 'playing' | 'done' = 'waiting';
-    let raf = 0;
-    let t0 = 0;
-    const tick = () => {
-      const raw = clamp((performance.now() - t0) / DURATION);
-      draw(raw);
-      if (raw < 1) raf = requestAnimationFrame(tick);
-      else state = 'done';
-    };
-    const check = () => {
-      if (!wide.matches) {
-        cancelAnimationFrame(raf);
-        state = 'done';
-        return reset();
-      }
-      const h = window.innerHeight;
-      const top = head.getBoundingClientRect().top;
-      const g = grid.getBoundingClientRect();
-      // In full view: heading below the fixed header and the grid's bottom edge on screen.
-      // On a screen too short for both, starting once the grid's top is in the upper quarter.
-      const inView = (top >= 64 && g.bottom <= h) || (g.height + 140 > h && g.top <= h * 0.25 && g.bottom > 0);
-      const gone = g.top >= h || g.bottom <= 0;
-      if (state === 'waiting' && inView) {
-        state = 'playing';
-        t0 = performance.now();
-        tick();
-      } else if (state === 'done' && gone) {
-        state = 'waiting';
-        hide();
-      }
-    };
-    hide();
-    check();
-    window.addEventListener('scroll', check, { passive: true });
-    window.addEventListener('resize', check);
-    return () => {
-      window.removeEventListener('scroll', check);
-      window.removeEventListener('resize', check);
-      cancelAnimationFrame(raf);
-      reset();
-    };
-  }, []);
-
   return (
     <section id="work" aria-labelledby="h-work" className="mx-auto w-full max-w-[920px] px-6 pt-24">
       <div className="flex flex-col gap-6 border-t border-border pt-20">
-        <div ref={headRef} className="flex flex-wrap items-baseline gap-4">
+        <div className="flex flex-wrap items-baseline gap-4">
           <h2 id="h-work" className="!mb-0 title-600 text-[36px] leading-[1.1] tracking-[-0.0425em] text-text-primary sm:text-[48px]">
             Work
           </h2>
           <HandNote>the ones I&apos;m proudest of</HandNote>
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-1 gap-6 md:grid-cols-3 md:grid-rows-[280px_240px]">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:grid-rows-[280px_240px]">
           {/* Cognition and designwithclaude have case studies, so the whole card links. */}
           <Link
             href="/casestudy/cognition"
@@ -205,7 +105,7 @@ export default function Work() {
           </div>
         </div>
 
-        {/* Earlier ventures: smaller and quieter than the grid, outside the pile effect. */}
+        {/* Earlier ventures: smaller and quieter than the grid. */}
         <div className="mt-10">
           <h3 className="!mb-0 text-[17px] font-semibold leading-[1.4] text-text-primary">Earlier: ventures with NGOs</h3>
           <p className="!mb-0 mt-1 text-[15px] leading-[1.5] text-text-tertiary">
