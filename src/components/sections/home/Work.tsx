@@ -48,14 +48,12 @@ export default function Work() {
             href="/casestudy/cognition"
             className={`${card} block bg-background-grain no-underline transition-shadow hover:shadow-md focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring-focus)] md:col-span-2 md:row-start-1 md:pr-[280px]`}
           >
-            <p className={eyebrow}>NewGlobe · 2026</p>
+            <p className={eyebrow}>NewGlobe · Nigeria · 2026</p>
             <h3 className={name}>Cognition</h3>
             {/* 222 BayelsaPRIME schools plus 250 JigawaUNITE schools (public reports, 2023 to January 2026).
                 Imran confirmed on 31 December 2026 that Cognition covers both programmes. */}
             <p className={impact}>Covers about 470 schools</p>
-            <p className={about}>
-              Conversational AI for education leaders in Bayelsa and Jigawa, Nigeria. Unveiled in London, May 2026.
-            </p>
+            <p className={about}>Conversational AI for education leaders</p>
             <span className={cta}>Read the case study</span>
             {/* The phone peeks up from the card's lower edge: the case study's drawn bezel, scaled down. */}
             <span
@@ -84,7 +82,7 @@ export default function Work() {
             <p className={eyebrow}>Claude plugin · 2025 to now</p>
             <h3 className={name}>Design with Claude</h3>
             <p className={impact}>500+ organisations use it</p>
-            <p className={about}>A designer&apos;s judgement, inside Claude.</p>
+            <p className={about}>Design judgement for Claude</p>
             <span
               aria-hidden="true"
               className="mt-6 block rounded-xl border border-border bg-background-grain whitespace-nowrap px-4 pb-3.5 pt-4 font-mono text-[13px] leading-[1.9]"
@@ -115,9 +113,9 @@ export default function Work() {
 
         {/* Earlier ventures: smaller and quieter than the grid. */}
         <div className="mt-10">
-          <h3 className="!mb-0 text-[17px] font-semibold leading-[1.4] text-text-primary">Earlier: ventures with NGOs</h3>
+          <h3 className="!mb-0 text-[17px] font-semibold leading-[1.4] text-text-primary">Earlier ventures</h3>
           <p className="!mb-0 mt-1 text-[15px] leading-[1.5] text-text-tertiary">
-            Long before Cognition, I built two ventures with SAFA, an NGO in Hyderabad.
+            Long before Cognition, I built Servtude as my own venture, then Blue Angels in partnership with SAFA, an NGO in Hyderabad.
           </p>
           <ul className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
             {VENTURES.map(v => (
