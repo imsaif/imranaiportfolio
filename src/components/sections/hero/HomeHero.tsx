@@ -115,7 +115,8 @@ const HomeHero = () => {
   };
 
   return (
-    <section className="w-full bg-background-grain px-6 pb-24" aria-labelledby="hero-title">
+    // Clipped sideways: the "Imran" cursor flies in from the right, which would otherwise widen the page on phones.
+    <section className="w-full overflow-x-clip bg-background-grain px-6 pb-24" aria-labelledby="hero-title">
       <div className="relative mx-auto max-w-[1160px] pt-28 md:pt-[150px] lg:pl-[150px]">
         <div
           className={`${caveat.className} absolute -top-0 left-0 hidden items-center gap-1.5 text-[26px] leading-tight text-text-tertiary lg:flex lg:top-[104px] lg:-left-2.5`}
