@@ -27,8 +27,8 @@ const RAIL: [string, string][] = [
 ];
 
 const OUTCOME: [string, string][] = [
-  ['2,156 installs', 'in its first two weeks in Claude’s plugin directory'],
-  ['500+ organisations', 'using it by 27 December 2026'],
+  ['2,880 installs', 'since it joined Claude’s plugin directory on 14 December'],
+  ['1,000+ organisations', 'using it by 30 December 2026'],
   ['Designed and built', 'by me, since September 2025'],
 ];
 
@@ -135,7 +135,7 @@ function Session({
 /**
  * Design with Claude, September 2025 to now. Copy and structure follow the canvas Imran approved on
  * 30 December 2026. Figures are from his export of the plugin directory's Usage page, 14 to 27
- * December. Both conversations are real and shortened; the captions say so.
+ * December, and his screenshot of it with data through 30 December. Both conversations are real and shortened; the captions say so.
  */
 export default function CaseStudy() {
   return (
@@ -428,7 +428,7 @@ export default function CaseStudy() {
             {(
               [
                 ['1 in 3', 'people who installed it have used it'],
-                ['37%', 'of new users came back within a week'],
+                ['41%', 'of new users came back within a week'],
               ] as const
             ).map(([k, v]) => (
               <div key={k}>
@@ -438,7 +438,7 @@ export default function CaseStudy() {
             ))}
           </dl>
           <p className="mt-9 text-[18px] leading-[1.6] text-[#d5dae3] md:text-[19px]">
-            These are the numbers after two weeks. It&rsquo;s too early to say whether people will keep using it.
+            These are the numbers after 17 days. It&rsquo;s too early to say whether people will keep using it.
           </p>
           <a
             href="https://www.designwithclaude.com"
@@ -453,7 +453,7 @@ export default function CaseStudy() {
 
       <div className={`${TEXT} mt-12 pb-8`}>
         <p className="text-base leading-relaxed text-gray-600">
-          Figures are from Claude&rsquo;s plugin directory, 14 to 27 December 2026. The seven older screens were rebuilt
+          Figures are from Claude&rsquo;s plugin directory, 14 to 30 December 2026. The seven older screens were rebuilt
           from the project&rsquo;s saved history.
         </p>
       </div>

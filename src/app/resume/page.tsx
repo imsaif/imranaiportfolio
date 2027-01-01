@@ -9,7 +9,7 @@ import { RecommendationsSection } from './sections/RecommendationsSection';
 export const metadata: Metadata = {
   title: 'Resume | Imran Mohammed',
   description:
-    'Independent AI architect and design engineer. 10+ years across AI, edtech, healthcare, and Google. Founder of aiuxdesign.guide; built designwithclaude, used by 500+ organisations. Ships production React, TypeScript, and Tailwind.',
+    'Independent AI architect and design engineer. 10+ years across AI, edtech, healthcare, and Google. Founder of aiuxdesign.guide; built designwithclaude, used by 1,000+ organisations. Ships production React, TypeScript, and Tailwind.',
   alternates: { canonical: '/resume' },
 };
 
@@ -27,7 +27,7 @@ const resumeData = {
       role: 'Claude plugin · builder',
       url: 'https://designwithclaude.com',
       description:
-        'A Claude plugin in Anthropic\u2019s directory, used by 500+ organisations. 49 design specialists (accessibility, typography, spacing, critique and more) that review and fix UI from inside Claude Code.',
+        'A Claude plugin in Anthropic\u2019s directory, used by 1,000+ organisations. 49 design specialists (accessibility, typography, spacing, critique and more) that review and fix UI from inside Claude Code.',
     },
   ],
   experience: [
@@ -154,7 +154,7 @@ const ResumePage = () => {
           </h1>
           <p className="text-text-secondary text-lg md:text-xl leading-relaxed max-w-3xl">
             Product designer who writes the production code. I built aiuxdesign.guide, cited by Claude and
-            Perplexity, and designwithclaude, a Claude plugin used by 500+ organisations. Now independent, helping
+            Perplexity, and designwithclaude, a Claude plugin used by 1,000+ organisations. Now independent, helping
             teams deploy sensible interfaces beyond vibe code.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">

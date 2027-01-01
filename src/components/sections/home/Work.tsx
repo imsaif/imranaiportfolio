@@ -85,7 +85,7 @@ export default function Work() {
             <p className={eyebrow}>Claude plugin · 2025 to now</p>
             <h3 className={name}>Design with Claude</h3>
             <p className={about}>Design judgement for Claude</p>
-            <p className={impact}>500+ organisations use it</p>
+            <p className={impact}>1,000+ organisations use it</p>
             <span
               aria-hidden="true"
               className="mt-6 block rounded-xl border border-border bg-background-grain whitespace-nowrap px-4 pb-3.5 pt-4 font-mono text-[13px] leading-[1.9]"
