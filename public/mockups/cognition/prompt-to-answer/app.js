@@ -566,11 +566,20 @@
         });
 
         var rows = list.querySelectorAll('.reasoning-step');
-        var started = Date.now();
+        // Counts only time the page was awake. Each step is capped, so a sleeping laptop or a
+        // hidden tab cannot add hours to the count.
+        var elapsed = 0;
+        var lastTick = Date.now();
+        function countUp() {
+          var now = Date.now();
+          elapsed += Math.min(now - lastTick, 500);
+          lastTick = now;
+        }
 
         // The header counts up while it works, the way the built component does.
         var ticker = setInterval(function () {
-          var secs = Math.floor((Date.now() - started) / 1000);
+          countUp();
+          var secs = Math.floor(elapsed / 1000);
           var active = list.querySelector('.reasoning-step.is-active');
           var name = active ? active.querySelector('.step-label').textContent : 'Thinking';
           label.textContent = secs > 0 ? name + ' \u00b7 ' + secs + 's' : name + '\u2026';
@@ -602,7 +611,8 @@
             row.classList.add('is-done');
             row.querySelector('.dot').innerHTML = ICON_TICK;
           });
-          var secs = Math.max(1, Math.round((Date.now() - started) / 1000));
+          countUp();
+          var secs = Math.max(1, Math.round(elapsed / 1000));
           label.textContent = 'Thought for ' + secs + 's \u00b7 ' + PRO.steps.length + ' steps';
           mark.className = 'reasoning-mark tick';
           mark.innerHTML = ICON_TICK;
