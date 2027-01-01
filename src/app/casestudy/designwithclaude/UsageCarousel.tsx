@@ -14,6 +14,7 @@ const DAYS: [number, string][] = [
   [22, '1,274'],
   [25, '1,778'],
   [27, '2,156'],
+  [30, '2,880'],
 ];
 
 const ARROW =
@@ -45,7 +46,7 @@ export default function UsageCarousel() {
         </div>
       </div>
       <Screen>
-        {/* All seven stay stacked in one cell, so changing day never moves the page. */}
+        {/* All the days stay stacked in one cell, so changing day never moves the page. */}
         <div className="grid overflow-hidden p-3">
           {DAYS.map(([d, n], k) => (
             <Image
